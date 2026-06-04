@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte de Análisis Estático · HU_REG_01 · QASL Framework</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:        #1B5BB8;
+    --blue-dark:   #134591;
+    --blue-soft:   #E8F0FB;
+    --blue-line:   #B8D0EE;
+    --ink:         #0E0E14;
+    --text:        #1F1F28;
+    --muted:       #6B6B78;
+    --bg:          #FFFFFF;
+    --bg-alt:      #FAFAFC;
+    --raised:      #F2F4F8;
+    --border:      #E2E5EC;
+    --green:       #1F7A3A;
+    --green-soft:  #E8F5EC;
+    --orange:      #C2540C;
+    --orange-soft: #FBEEDF;
+    --red:         #C81E2C;
+    --red-soft:    #FBE4E6;
+    --yellow:      #B07900;
+    --yellow-soft: #FAF3E0;
+    --font-d:      'Manrope', system-ui, sans-serif;
+    --font-b:      'Inter Tight', system-ui, sans-serif;
+    --font-m:      'JetBrains Mono', monospace;
+  }
+  html, body { background: var(--bg-alt); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-d); color: var(--ink); letter-spacing: -.011em; }
+  a { color: var(--blue); text-decoration: none; font-weight: 500; }
+  a:hover { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+  header.top {
+    background: var(--ink); color: #fff;
+    padding: 20px 36px; border-bottom: 4px solid var(--blue);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  header .brand { font-family: var(--font-d); font-weight: 800; font-size: 1rem; letter-spacing: -.01em; }
+  header .brand span { color: var(--blue); }
+  header .back-link {
+    color: rgba(255,255,255,.8); font-size: .82rem;
+    background: rgba(255,255,255,.08); padding: 6px 14px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,.15); transition: all .15s ease;
+  }
+  header .back-link:hover { background: var(--blue); color: #fff; border-color: var(--blue); text-decoration: none; }
+
+  .hero {
+    background: linear-gradient(135deg, #FAFAFC 0%, var(--blue-soft) 100%);
+    padding: 48px 36px 40px; border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--blue-line); color: var(--blue);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  .hero h1 { font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 10px; letter-spacing: -.025em; }
+  .hero p.subtitle { font-size: .98rem; color: var(--text); max-width: 800px; line-height: 1.65; }
+
+  .header-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; margin-top: 22px;
+  }
+  .header-grid .cell {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    border-top: 3px solid var(--blue);
+  }
+  .header-grid .cell .label { color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .header-grid .cell .value { color: var(--ink); font-size: .94rem; font-family: var(--font-d); font-weight: 700; margin-top: 4px; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 40px 36px 32px; }
+  section.block { margin-bottom: 38px; }
+
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--blue); font-size: .68rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .sec-eyebrow::before { content: ''; width: 22px; height: 1.5px; background: var(--blue); }
+  h2.sec-title {
+    font-size: 1.4rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border); letter-spacing: -.02em;
+  }
+  p.sec-lead { color: var(--text); font-size: .94rem; line-height: 1.75; margin-bottom: 18px; }
+
+  /* SEMÁFORO */
+  .semaforo {
+    background: var(--yellow-soft);
+    border: 2px solid var(--yellow);
+    border-left-width: 6px;
+    border-radius: 10px; padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(176,121,0,.10);
+  }
+  .semaforo .estado {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--font-d); font-size: 1.4rem; font-weight: 800;
+    color: var(--yellow); margin-bottom: 8px;
+  }
+  .semaforo .estado .dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 0 6px rgba(176,121,0,.22);
+  }
+  .semaforo p { color: var(--text); margin-top: 6px; }
+  .progress {
+    background: #fff; border: 1px solid var(--yellow);
+    border-radius: 100px; height: 22px;
+    overflow: hidden; margin-top: 14px;
+    position: relative;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, var(--yellow) 0%, var(--orange) 100%);
+    height: 100%; width: 25%;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 10px;
+    color: #fff; font-weight: 700; font-size: .82rem; font-family: var(--font-d);
+  }
+
+  /* GAPS RESUMEN */
+  .gaps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-top: 16px;
+  }
+  .gap-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 18px;
+    box-shadow: 0 1px 3px rgba(14,14,20,.05);
+    border-left: 4px solid var(--muted);
+  }
+  .gap-card.critico { border-left-color: var(--red); }
+  .gap-card.alto    { border-left-color: var(--orange); }
+  .gap-card.medio   { border-left-color: var(--yellow); }
+  .gap-card.bajo    { border-left-color: var(--green); }
+  .gap-card.total   { border-left-color: var(--blue); background: var(--blue-soft); }
+  .gap-card .label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .gap-card .value { font-family: var(--font-d); font-size: 1.8rem; font-weight: 800; color: var(--ink); line-height: 1; margin-top: 4px; }
+
+  /* MÉTRICAS */
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .metric-card {
+    background: #fff; border: 1px solid var(--border);
+    border-top: 3px solid var(--blue);
+    border-radius: 8px; padding: 14px 18px;
+    box-shadow: 0 1px 3px rgba(14,14,20,.05);
+  }
+  .metric-card h4 {
+    font-size: .82rem; color: var(--muted);
+    font-weight: 600; text-transform: uppercase;
+    letter-spacing: .04em; margin-bottom: 6px;
+  }
+  .metric-card .val {
+    font-family: var(--font-d); font-size: 1.6rem; font-weight: 800;
+    color: var(--ink); line-height: 1;
+  }
+  .metric-card .formula {
+    font-size: .76rem; color: var(--muted);
+    margin-top: 6px; font-family: var(--font-m);
+  }
+
+  /* TABLES */
+  table.data {
+    width: 100%; border-collapse: collapse;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(14,14,20,.05);
+    margin: 14px 0; font-size: .88rem;
+  }
+  table.data thead { background: var(--ink); }
+  table.data th {
+    padding: 12px 16px; text-align: left;
+    color: #fff; font-weight: 700; font-size: .72rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    font-family: var(--font-d); border-bottom: 2px solid var(--blue);
+  }
+  table.data td {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    color: var(--text); vertical-align: top; line-height: 1.55;
+  }
+  table.data tr:nth-child(even) td { background: var(--bg-alt); }
+  table.data tr:hover td { background: var(--blue-soft); }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data b, table.data strong { color: var(--ink); font-weight: 700; }
+  table.data td.center { text-align: center; font-weight: 700; }
+
+  /* PILLS */
+  .pill {
+    display: inline-block; font-weight: 700; font-size: .74rem;
+    padding: 3px 9px; border-radius: 100px; font-family: var(--font-d);
+  }
+  .pill.critico { background: var(--red-soft); color: var(--red); border: 1px solid rgba(200,30,44,.3); }
+  .pill.alto    { background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(194,84,12,.3); }
+  .pill.medio   { background: var(--yellow-soft); color: var(--yellow); border: 1px solid rgba(176,121,0,.3); }
+  .pill.bajo    { background: var(--green-soft); color: var(--green); border: 1px solid rgba(31,122,58,.3); }
+
+  /* COVERAGE INDICATOR */
+  .coverage {
+    display: inline-block; font-weight: 700; font-family: var(--font-d);
+    padding: 3px 10px; border-radius: 100px; font-size: .78rem;
+  }
+  .coverage.c100 { background: var(--green-soft); color: var(--green); border: 1px solid rgba(31,122,58,.3); }
+  .coverage.c50  { background: var(--yellow-soft); color: var(--yellow); border: 1px solid rgba(176,121,0,.3); }
+  .coverage.c0   { background: var(--red-soft); color: var(--red); border: 1px solid rgba(200,30,44,.3); }
+  .check-yes { color: var(--green); font-weight: 800; font-size: 1.1rem; }
+  .check-no  { color: var(--red); font-weight: 800; font-size: 1.1rem; }
+
+  /* GAP DETAIL */
+  .gap-detail {
+    background: #fff; border: 1px solid var(--border);
+    border-left: 5px solid var(--orange);
+    border-radius: 8px; padding: 18px 22px;
+    margin: 14px 0; box-shadow: 0 1px 3px rgba(14,14,20,.04);
+  }
+  .gap-detail.medio { border-left-color: var(--yellow); }
+  .gap-detail.alto  { border-left-color: var(--orange); }
+  .gap-detail.critico { border-left-color: var(--red); }
+  .gap-detail .gap-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+  }
+  .gap-detail .gap-id {
+    font-family: var(--font-d); font-weight: 800; font-size: .9rem;
+    color: var(--blue); background: var(--blue-soft);
+    padding: 4px 10px; border-radius: 6px;
+  }
+  .gap-detail .gap-title {
+    font-family: var(--font-d); font-weight: 700; font-size: 1rem; color: var(--ink);
+  }
+  .gap-detail .gap-meta {
+    background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 14px; margin: 10px 0;
+    font-size: .85rem;
+  }
+  .gap-detail .gap-meta .row {
+    display: grid; grid-template-columns: 130px 1fr;
+    gap: 12px; padding: 4px 0;
+  }
+  .gap-detail .gap-meta .row .k { color: var(--muted); font-weight: 600; font-size: .8rem; }
+  .gap-detail .gap-meta .row .v { color: var(--ink); }
+
+  /* GHERKIN BLOCK */
+  .gherkin {
+    background: #1a1f2e; color: #e8edf5;
+    border-radius: 8px; padding: 16px 18px;
+    margin: 12px 0; font-family: var(--font-m);
+    font-size: .85rem; line-height: 1.7;
+    border-left: 4px solid var(--green);
+    overflow-x: auto; white-space: pre-wrap;
+    box-shadow: 0 2px 8px rgba(14,14,20,.15);
+  }
+  .gherkin .kw { color: #ffd54f; font-weight: 700; }
+  .gherkin .and { color: #5cb6ff; font-weight: 700; }
+
+  /* OWASP TAG */
+  .owasp-tag {
+    display: inline-block;
+    background: var(--red-soft); color: var(--red);
+    border: 1px solid rgba(200,30,44,.3);
+    padding: 3px 10px; border-radius: 100px;
+    font-family: var(--font-d); font-weight: 700;
+    font-size: .76rem; margin-top: 10px;
+  }
+  .owasp-tag::before { content: '🔒 '; }
+
+  /* NORMA CALLOUT */
+  .norm-callout {
+    background: linear-gradient(135deg, var(--blue-soft) 0%, #fff 100%);
+    border: 1px solid var(--blue-line); border-left: 5px solid var(--blue);
+    border-radius: 8px; padding: 22px 26px; margin: 24px 0;
+    box-shadow: 0 2px 8px rgba(27, 91, 184, .05); position: relative;
+  }
+  .norm-callout::before {
+    content: 'NORMA APLICADA';
+    position: absolute; top: -10px; left: 18px;
+    background: var(--blue); color: #fff;
+    font-family: var(--font-d); font-size: .65rem; font-weight: 800;
+    padding: 4px 12px; border-radius: 100px; letter-spacing: .12em;
+  }
+  .norm-callout h4 { color: var(--blue-dark); font-size: 1.02rem; margin-top: 4px; margin-bottom: 8px; font-family: var(--font-d); font-weight: 700; }
+  .norm-callout p { color: var(--text); font-size: .9rem; line-height: 1.7; }
+  .norm-callout b { color: var(--ink); font-weight: 600; }
+
+  footer.bottom {
+    background: var(--ink); color: rgba(255,255,255,.7);
+    padding: 36px 36px 24px; margin-top: 60px;
+    border-top: 4px solid var(--blue); font-size: .82rem;
+  }
+  footer.bottom .inner { max-width: 1200px; margin: 0 auto; }
+  footer.bottom h4 { color: #fff; font-size: .8rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .14em; }
+  footer.bottom a { color: #fff; }
+  footer.bottom .copy {
+    margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    text-align: center; font-size: .74rem; color: rgba(255,255,255,.4);
+  }
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 1.5rem; }
+    main { padding: 28px 18px; }
+    table.data { font-size: .8rem; }
+    .gap-detail .gap-meta .row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">QASL · Quality Automation <span>Shift Left</span></div>
+  <a href="PRESENTACION-PROPUESTA-AUTOMATION-UPM.html" class="back-link">← Volver a la presentación</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Capa 0 · Pruebas Estáticas · Salida del análisis</span>
+    <h1>Reporte de Análisis Estático</h1>
+    <p class="subtitle">
+      Resultado del análisis estático automatizado sobre la Historia de Usuario,
+      ejecutado antes del desarrollo. Mapea cada Regla de Negocio hacia sus Criterios
+      de Aceptación, detecta brechas y genera escenarios sugeridos para alcanzar
+      cobertura completa.
+    </p>
+
+    <div class="header-grid">
+      <div class="cell"><div class="label">Historia analizada</div><div class="value">HU_REG_01 · Registro de Nuevo Usuario</div></div>
+      <div class="cell"><div class="label">Épica</div><div class="value">Módulo de Onboarding</div></div>
+      <div class="cell"><div class="label">Fecha del análisis</div><div class="value">30 de Abril de 2026 · 22:14</div></div>
+      <div class="cell"><div class="label">Estado</div><div class="value" style="color: var(--yellow);">⚠ WARNING</div></div>
+      <div class="cell"><div class="label">Analizador</div><div class="value">Static Analyzer · QASL Framework</div></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section class="block">
+    <div class="sec-eyebrow">Semáforo de estado</div>
+    <h2 class="sec-title">Resultado global del análisis</h2>
+
+    <div class="semaforo">
+      <div class="estado"><span class="dot"></span> AMARILLO · Advertencia</div>
+      <p>
+        <b>Cobertura: 25 %.</b> Se detectaron brechas de severidad alta o cobertura
+        insuficiente. La Historia <b>requiere completar Criterios de Aceptación</b>
+        antes de habilitarla para desarrollo.
+      </p>
+      <div class="progress">
+        <div class="progress-bar">25 %</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-top: 24px; margin-bottom: 12px;">Resumen de brechas por severidad</h3>
+    <div class="gaps-grid">
+      <div class="gap-card critico"><div class="label">Crítico · Bloqueante</div><div class="value">0</div></div>
+      <div class="gap-card alto"><div class="label">Alto · Importante</div><div class="value">3</div></div>
+      <div class="gap-card medio"><div class="label">Medio · Moderado</div><div class="value">2</div></div>
+      <div class="gap-card bajo"><div class="label">Bajo · Menor</div><div class="value">0</div></div>
+      <div class="gap-card total"><div class="label">Total de brechas</div><div class="value">5</div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Dashboard de métricas</div>
+    <h2 class="sec-title">Métricas del análisis estático</h2>
+
+    <div class="metrics-grid">
+      <div class="metric-card"><h4>Reglas de Negocio (BR)</h4><div class="val">4</div><div class="formula">—</div></div>
+      <div class="metric-card"><h4>Escenarios necesarios</h4><div class="val">8</div><div class="formula">BR × 2 (positivo + negativo)</div></div>
+      <div class="metric-card"><h4>Escenarios documentados</h4><div class="val">2</div><div class="formula">—</div></div>
+      <div class="metric-card"><h4>Escenarios positivos</h4><div class="val">1</div><div class="formula">—</div></div>
+      <div class="metric-card"><h4>Escenarios negativos</h4><div class="val">0</div><div class="formula">—</div></div>
+      <div class="metric-card"><h4>Gaps (escenarios faltantes)</h4><div class="val" style="color: var(--orange);">5</div><div class="formula">Necesarios − Documentados</div></div>
+      <div class="metric-card"><h4>BR con 100 % cobertura</h4><div class="val" style="color: var(--green);">0</div><div class="formula">Tiene positivo y negativo</div></div>
+      <div class="metric-card"><h4>BR con 50 % cobertura</h4><div class="val" style="color: var(--yellow);">3</div><div class="formula">Solo positivo o solo negativo</div></div>
+      <div class="metric-card"><h4>BR sin cobertura</h4><div class="val" style="color: var(--red);">1</div><div class="formula">Sin escenarios documentados</div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Brechas detectadas</div>
+    <h2 class="sec-title">Listado consolidado de brechas</h2>
+    <p class="sec-lead">5 brechas detectadas a corregir antes del desarrollo. Cada una con su Regla de Negocio afectada, tipo y severidad.</p>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:5%;">#</th><th style="width:8%;">BR</th><th style="width:18%;">Tipo de brecha</th><th style="width:14%;">Severidad</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="center">1</td><td><b>BR1</b></td><td>Falta escenario negativo</td><td><span class="pill alto">Alto</span></td><td>Falta escenario negativo para BR1</td></tr>
+        <tr><td class="center">2</td><td><b>BR2</b></td><td>Falta escenario negativo</td><td><span class="pill alto">Alto</span></td><td>Falta escenario negativo para BR2</td></tr>
+        <tr><td class="center">3</td><td><b>BR3</b></td><td>Falta escenario negativo</td><td><span class="pill alto">Alto</span></td><td>Falta escenario negativo para BR3</td></tr>
+        <tr><td class="center">4</td><td><b>BR4</b></td><td>Falta escenario positivo</td><td><span class="pill medio">Medio</span></td><td>Falta escenario positivo para BR4</td></tr>
+        <tr><td class="center">5</td><td><b>BR4</b></td><td>Falta escenario negativo</td><td><span class="pill medio">Medio</span></td><td>Falta escenario negativo para BR4</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Matriz de cobertura</div>
+    <h2 class="sec-title">Cobertura por Regla de Negocio</h2>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:8%;">BR</th><th>Descripción</th><th style="width:10%;" class="center">Positivo</th><th style="width:10%;" class="center">Negativo</th><th style="width:14%;">Cobertura</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>BR1</b></td><td>El email del usuario debe ser único en el sistema</td><td class="center"><span class="check-yes">✓</span></td><td class="center"><span class="check-no">✗</span></td><td><span class="coverage c50">50 %</span></td></tr>
+        <tr><td><b>BR2</b></td><td>El password debe tener un mínimo de 6 caracteres alfanuméricos</td><td class="center"><span class="check-yes">✓</span></td><td class="center"><span class="check-no">✗</span></td><td><span class="coverage c50">50 %</span></td></tr>
+        <tr><td><b>BR3</b></td><td>Los campos email, nombre y password son obligatorios</td><td class="center"><span class="check-yes">✓</span></td><td class="center"><span class="check-no">✗</span></td><td><span class="coverage c50">50 %</span></td></tr>
+        <tr><td><b>BR4</b></td><td>Tras un registro exitoso debe mostrarse un mensaje de confirmación</td><td class="center"><span class="check-no">✗</span></td><td class="center"><span class="check-no">✗</span></td><td><span class="coverage c0">0 %</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Detalle de cada brecha</div>
+    <h2 class="sec-title">Análisis detallado por brecha</h2>
+
+    <div class="gap-detail alto">
+      <div class="gap-head"><span class="gap-id">GAP-001</span><span class="pill alto">Alto</span><span class="gap-title">Falta escenario negativo para BR1</span></div>
+      <div class="gap-meta">
+        <div class="row"><div class="k">Regla afectada</div><div class="v"><b>BR1</b></div></div>
+        <div class="row"><div class="k">Texto de la Regla</div><div class="v">El email del usuario debe ser único en el sistema. No se permiten registros duplicados con el mismo email.</div></div>
+        <div class="row"><div class="k">Razón de la brecha</div><div class="v">falta_negativo</div></div>
+      </div>
+      <span class="owasp-tag">OWASP A03:2021 · Injection</span>
+    </div>
+
+    <div class="gap-detail alto">
+      <div class="gap-head"><span class="gap-id">GAP-002</span><span class="pill alto">Alto</span><span class="gap-title">Falta escenario negativo para BR2</span></div>
+      <div class="gap-meta">
+        <div class="row"><div class="k">Regla afectada</div><div class="v"><b>BR2</b></div></div>
+        <div class="row"><div class="k">Texto de la Regla</div><div class="v">El password debe tener un mínimo de 6 caracteres alfanuméricos.</div></div>
+        <div class="row"><div class="k">Razón de la brecha</div><div class="v">falta_negativo</div></div>
+      </div>
+      <span class="owasp-tag">OWASP A07:2021 · Identification and Authentication Failures</span>
+    </div>
+
+    <div class="gap-detail alto">
+      <div class="gap-head"><span class="gap-id">GAP-003</span><span class="pill alto">Alto</span><span class="gap-title">Falta escenario negativo para BR3</span></div>
+      <div class="gap-meta">
+        <div class="row"><div class="k">Regla afectada</div><div class="v"><b>BR3</b></div></div>
+        <div class="row"><div class="k">Texto de la Regla</div><div class="v">Los campos email, nombre y password son obligatorios para completar el registro.</div></div>
+        <div class="row"><div class="k">Razón de la brecha</div><div class="v">falta_negativo</div></div>
+      </div>
+      <span class="owasp-tag">OWASP A03:2021 · Injection</span>
+    </div>
+
+    <div class="gap-detail medio">
+      <div class="gap-head"><span class="gap-id">GAP-004</span><span class="pill medio">Medio</span><span class="gap-title">Falta escenario positivo para BR4</span></div>
+      <div class="gap-meta">
+        <div class="row"><div class="k">Regla afectada</div><div class="v"><b>BR4</b></div></div>
+        <div class="row"><div class="k">Texto de la Regla</div><div class="v">Tras un registro exitoso debe mostrarse un mensaje de confirmación visible para el usuario.</div></div>
+        <div class="row"><div class="k">Razón de la brecha</div><div class="v">falta_positivo</div></div>
+      </div>
+    </div>
+
+    <div class="gap-detail medio">
+      <div class="gap-head"><span class="gap-id">GAP-005</span><span class="pill medio">Medio</span><span class="gap-title">Falta escenario negativo para BR4</span></div>
+      <div class="gap-meta">
+        <div class="row"><div class="k">Regla afectada</div><div class="v"><b>BR4</b></div></div>
+        <div class="row"><div class="k">Texto de la Regla</div><div class="v">Tras un registro exitoso debe mostrarse un mensaje de confirmación visible para el usuario.</div></div>
+        <div class="row"><div class="k">Razón de la brecha</div><div class="v">falta_negativo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Escenarios sugeridos</div>
+    <h2 class="sec-title">Escenarios generados para cerrar las brechas</h2>
+    <p class="sec-lead">
+      El motor sugiere los siguientes escenarios en formato Gherkin para cerrar las
+      5 brechas identificadas. Estos escenarios se incorporan a la Historia de
+      Usuario actualizada como Criterios de Aceptación nuevos.
+    </p>
+
+    <h4 style="font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 22px; margin-bottom: 8px;">GAP-001 · BR1 · Escenario negativo</h4>
+    <div class="gherkin"><span class="kw">DADO</span> que estoy en el formulario de registro y ya existe un usuario registrado con el email 'usuario@ejemplo.com'
+<span class="kw">CUANDO</span> intento registrarme ingresando el mismo email 'usuario@ejemplo.com', un nombre y una contraseña válidos
+<span class="kw">ENTONCES</span> el sistema muestra un mensaje de error indicando que el email ya está registrado
+<span class="and">Y</span> el sistema no crea una cuenta duplicada y mantiene el formulario visible para corregir el email</div>
+    <span class="owasp-tag">OWASP A03:2021</span>
+
+    <h4 style="font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 26px; margin-bottom: 8px;">GAP-002 · BR2 · Escenario negativo</h4>
+    <div class="gherkin"><span class="kw">DADO</span> que estoy en el formulario de registro
+<span class="kw">CUANDO</span> ingreso un email válido, un nombre válido y una contraseña con menos de 6 caracteres (ejemplo: '12abc') y envío el formulario
+<span class="kw">ENTONCES</span> el sistema muestra un mensaje de error indicando que la contraseña debe tener mínimo 6 caracteres alfanuméricos
+<span class="and">Y</span> el sistema no crea la cuenta y mantiene el formulario visible para corregir la contraseña</div>
+    <span class="owasp-tag">OWASP A07:2021</span>
+
+    <h4 style="font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 26px; margin-bottom: 8px;">GAP-003 · BR3 · Escenario negativo</h4>
+    <div class="gherkin"><span class="kw">DADO</span> que estoy en el formulario de registro
+<span class="kw">CUANDO</span> dejo uno o más campos obligatorios (email, nombre o password) vacíos e intento enviar el formulario
+<span class="kw">ENTONCES</span> el sistema muestra mensajes de error indicando qué campos obligatorios faltan por completar
+<span class="and">Y</span> el sistema no crea la cuenta y mantiene el formulario visible con los campos marcados como requeridos</div>
+    <span class="owasp-tag">OWASP A03:2021</span>
+
+    <h4 style="font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 26px; margin-bottom: 8px;">GAP-004 · BR4 · Escenario positivo</h4>
+    <div class="gherkin"><span class="kw">DADO</span> que estoy en el formulario de registro
+<span class="kw">CUANDO</span> ingreso un email único, un nombre y una contraseña válidos y envío el formulario
+<span class="kw">ENTONCES</span> el sistema muestra un mensaje de confirmación visible indicando que el registro fue exitoso
+<span class="and">Y</span> el mensaje de confirmación contiene información clara sobre el éxito de la operación</div>
+
+    <h4 style="font-size: 1rem; font-weight: 700; color: var(--ink); margin-top: 26px; margin-bottom: 8px;">GAP-005 · BR4 · Escenario negativo</h4>
+    <div class="gherkin"><span class="kw">DADO</span> que estoy en el formulario de registro
+<span class="kw">CUANDO</span> ingreso datos inválidos (email duplicado o contraseña menor a 6 caracteres) y envío el formulario
+<span class="kw">ENTONCES</span> el sistema NO muestra el mensaje de confirmación de registro exitoso
+<span class="and">Y</span> el sistema muestra mensajes de error específicos en lugar del mensaje de confirmación</div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Resultado del análisis</div>
+    <h2 class="sec-title">Historia de Usuario actualizada</h2>
+    <p class="sec-lead">
+      El motor generó una versión actualizada de la Historia de Usuario incorporando
+      los 5 escenarios sugeridos como Criterios de Aceptación adicionales,
+      llevando la cobertura del 25 % al 100 %.
+    </p>
+    <div class="norm-callout">
+      <h4>Ver Historia de Usuario actualizada</h4>
+      <p>
+        El motor de Pruebas Estáticas entrega la Historia actualizada lista para que
+        el Analista Funcional la apruebe y pase a desarrollo. <b>Cobertura proyectada
+        tras incorporar los escenarios: 100 %</b>.
+        <br><br>
+        <a href="HU_REG_01_ACTUALIZADA.html" target="_blank" style="font-weight: 700;">
+          → Abrir Historia de Usuario HU_REG_01 actualizada
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cierre</div>
+    <h2 class="sec-title">Referencias normativas</h2>
+
+    <div class="norm-callout">
+      <h4>Marco normativo del Análisis Estático</h4>
+      <p>
+        Esta capa está respaldada por las siguientes normas y estándares internacionales:
+        <br>· <b>ISO/IEC/IEEE 29119-3:2021</b> · Test Documentation
+        <br>· <b>ISO/IEC/IEEE 29148:2018</b> · Requirements Engineering
+        <br>· <b>ISTQB CTFL v4.0 (2023)</b> · Certified Tester Foundation Level · Static Testing
+        <br>· <b>OWASP Top 10:2021</b> · Web Application Security Risks
+        <br>· <b>IEEE 1028-2008</b> · Software Reviews and Audits
+        <br><br>
+        Metodología completa pública en
+        <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">https://e-gregorio.github.io/qa-shiftleft-methodology/</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="inner">
+    <h4>Static Analyzer · QASL Framework</h4>
+    <p>
+      Análisis automatizado de cobertura de Reglas de Negocio sobre Historias de
+      Usuario, parte de la Capa 0 (Pruebas Estáticas Shift-Left) del modelo QASL
+      Framework para Practia × UPM Forestal Oriental.
+      <a href="PRESENTACION-PROPUESTA-AUTOMATION-UPM.html">Volver a la presentación principal</a>.
+    </p>
+    <div class="copy">
+      QASL · Quality Automation Shift Left · Elyer Gregorio Maldonado · 2026-04-30 22:14:08
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

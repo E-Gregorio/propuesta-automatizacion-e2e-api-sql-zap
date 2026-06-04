@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QASL Framework · Setup de Pruebas · Elyer Maldonado 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0C2340;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #9FE1CB;
+    --amber: #BA7517;
+    --amber-light: #FFF3DC;
+    --amber-mid: #FAC775;
+    --green-light: #EAF3DE;
+    --blue-light: #E6F1FB;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --white: #FFFFFF;
+    --gray-100: #F5F5F3;
+    --gray-200: #E8E8E5;
+    --gray-400: #888780;
+    --gray-700: #3d3d3a;
+    --font-main: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--white);
+    color: var(--gray-700);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  .doc-header {
+    background: var(--navy);
+    color: white;
+    padding: 48px 64px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .doc-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+  }
+  .doc-header .badge {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+  }
+  .doc-header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .doc-header h1 span { color: var(--teal-mid); }
+  .doc-header .subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .meta-item .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    font-family: var(--font-mono);
+    margin-bottom: 4px;
+  }
+  .meta-item .value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+  .meta-item a { color: var(--teal-mid); text-decoration: none; }
+
+  .doc-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 64px 80px;
+  }
+
+  .section { margin-bottom: 56px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--teal);
+  }
+  .section-number {
+    background: var(--navy);
+    color: white;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+
+  .subsection { margin: 28px 0; }
+  .subsection-title {
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 12px;
+  }
+
+  .box {
+    padding: 16px 20px;
+    border-radius: 6px;
+    border-left: 4px solid;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .box-teal { background: var(--teal-light); border-color: var(--teal); }
+  .box-amber { background: var(--amber-light); border-color: var(--amber); }
+  .box-green { background: var(--green-light); border-color: #3B6D11; }
+  .box-navy { background: var(--blue-light); border-color: var(--navy); }
+  .box strong { font-weight: 600; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 16px 0;
+  }
+  .data-table th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .data-table th:first-child { border-radius: 4px 0 0 0; }
+  .data-table th:last-child { border-radius: 0 4px 0 0; }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:nth-child(even) td { background: var(--gray-100); }
+  .data-table .highlight td { background: var(--green-light) !important; }
+
+  ul.qasl-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  ul.qasl-list li {
+    padding: 6px 0 6px 22px;
+    position: relative;
+    font-size: 14px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  ul.qasl-list li:last-child { border-bottom: none; }
+  ul.qasl-list li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 12px;
+    top: 8px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .metric-card {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    border-top: 3px solid var(--teal);
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .metric-card .number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    font-family: var(--font-mono);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .metric-card .desc {
+    font-size: 12px;
+    color: var(--gray-400);
+    font-weight: 500;
+  }
+
+  .pipeline {
+    display: flex;
+    gap: 0;
+    margin: 20px 0;
+    overflow-x: auto;
+  }
+  .pipe-step {
+    flex: 1;
+    background: var(--blue-light);
+    border: 1px solid #B5D4F4;
+    padding: 12px 14px;
+    position: relative;
+    min-width: 100px;
+  }
+  .pipe-step:not(:last-child)::after {
+    content: '\25B6';
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--navy);
+    font-size: 12px;
+    z-index: 2;
+    background: white;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .pipe-step:first-child { border-radius: 4px 0 0 4px; }
+  .pipe-step:last-child { border-radius: 0 4px 4px 0; }
+  .pipe-step .step-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .pipe-step .step-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .pipe-step .step-tool {
+    font-size: 11px;
+    color: var(--gray-400);
+    font-family: var(--font-mono);
+  }
+  .pipe-step .step-dod {
+    font-size: 10px;
+    color: #3B6D11;
+    font-weight: 600;
+    margin-top: 6px;
+    background: var(--green-light);
+    padding: 3px 6px;
+    border-radius: 3px;
+  }
+
+  .doc-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    padding: 24px 64px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-footer a { color: var(--teal-mid); text-decoration: none; }
+
+  .diagram-container {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 24px 16px;
+    margin: 24px 0;
+    overflow-x: auto;
+  }
+  .diagram-container svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  .chip {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+  }
+  .chip-dor { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-mid); }
+  .chip-dod { background: var(--teal-light); color: #0F6E56; border: 1px solid var(--teal-mid); }
+  .chip-tomex { background: #EEEDFE; color: #534AB7; border: 1px solid #AFA9EC; }
+  .chip-vcr { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-mid); }
+
+  @media print {
+    .doc-body { padding: 24px; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="badge">QASL Framework · Documento oficial · 2026</div>
+  <h1>Setup de Pruebas · <span>Mejores Practicas</span></h1>
+  <div class="subtitle">Arquitectura DoR/DoD · Ecosistema QASL · Elyer Gregorio Maldonado</div>
+  <div class="meta-grid">
+    <div class="meta-item">
+      <div class="label">Autor</div>
+      <div class="value">Elyer Gregorio Maldonado</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Rol</div>
+      <div class="value">QA Automation Architect · 7+ Years</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Estandares</div>
+      <div class="value">ISTQB v4.0 · IEEE 829/830 · ISO 29119</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Version</div>
+      <div class="value">QASL v4.0 · 2026</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">LinkedIn</div>
+      <div class="value"><a href="https://linkedin.com/in/elyergmaldonado" target="_blank">linkedin.com/in/elyergmaldonado</a></div>
+    </div>
+    <div class="meta-item">
+      <div class="label">GitHub</div>
+      <div class="value"><a href="https://github.com/E-Gregorio" target="_blank">github.com/E-Gregorio</a></div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Email</div>
+      <div class="value">elyergmaldonado@gmail.com</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Plataforma</div>
+      <div class="value"><a href="https://github.com/E-Gregorio/QASL-NEXUS-LLM" target="_blank">QASL NEXUS LLM</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="doc-body">
+
+<!-- 01 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-title">Introduccion y Metricas de Impacto</div>
+  </div>
+  <p style="margin-bottom:16px;">El framework QASL (Quality Assurance Shift-Left) es un ecosistema propietario de mas de 12 herramientas de calidad diseñado, construido y operado por Elyer Gregorio Maldonado con mas de 7 años de experiencia en QA Automation. Cubre el ciclo de vida completo: desde el analisis estatico de requisitos hasta el diagnostico autonomo con inteligencia artificial.</p>
+  <div class="box box-teal">
+    <strong>Principio fundacional:</strong> El DoD de cada etapa es el DoR de la siguiente. La calidad no es una fase — es una cadena continua desde el requisito hasta el despliegue.
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="number">55-60%</div>
+      <div class="desc">Reduccion de defectos criticos documentada</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">600+</div>
+      <div class="desc">Casos de prueba generados pre-codigo por proyecto</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">66s</div>
+      <div class="desc">40 gaps detectados por IA (Claude Opus)</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">100</div>
+      <div class="desc">Issues encontrados en Binance en 6 minutos (TOMEX)</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">36/36</div>
+      <div class="desc">Assertions PASS · 163ms promedio · pipeline completo</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">15min</div>
+      <div class="desc">De User Story a bug en Jira — full pipeline automatizado</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-title">Arquitectura de Calidad · DoR / DoD en Cascada</div>
+  </div>
+
+  <div style="display:flex;gap:16px;margin-bottom:20px;">
+    <div class="box box-amber" style="flex:1;margin:0;">
+      <strong><span class="chip chip-dor">DoR</span> Definicion de Listo:</strong><br>
+      Condiciones que una HU debe cumplir <strong>ANTES</strong> de entrar a la etapa. Si no cumple, se devuelve.
+    </div>
+    <div class="box box-teal" style="flex:1;margin:0;">
+      <strong><span class="chip chip-dod">DoD</span> Definicion de Terminado:</strong><br>
+      Condiciones que una tarea debe cumplir para considerarse <strong>CERRADA</strong>. Sin importar la presion del negocio.
+    </div>
+  </div>
+
+  <!-- DIAGRAMA SVG -->
+  <div class="diagram-container">
+    <svg viewBox="0 0 900 1820" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:860px;font-family:'IBM Plex Sans',sans-serif;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- ETIQUETAS LATERALES -->
+      <text x="22" y="88" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">TOMEX</text>
+      <text x="22" y="240" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">ESTATICO</text>
+      <text x="22" y="460" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">SHIFT-LEFT</text>
+      <text x="22" y="620" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">EXPLORAT.</text>
+      <text x="22" y="770" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">VCR</text>
+      <text x="22" y="940" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">EJECUCION</text>
+      <text x="22" y="1220" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">INTEGRAC.</text>
+      <text x="22" y="1440" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">REPORTES</text>
+      <text x="22" y="1570" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">CI/CD</text>
+      <text x="22" y="1690" font-size="11" fill="#888" font-weight="600" font-family="'IBM Plex Mono',monospace">TOMEX</text>
+
+      <!-- TOMEX INICIAL -->
+      <rect x="240" y="20" width="420" height="52" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1.5"/>
+      <text x="450" y="42" font-size="13" font-weight="700" fill="#3C3489" text-anchor="middle">QASL TOMEX — Diagnostico inicial</text>
+      <text x="450" y="62" font-size="11" fill="#534AB7" text-anchor="middle">3D Scanner · estado front + backend · antes de automatizar</text>
+      <line x1="450" y1="72" x2="450" y2="96" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- HU ORIGINAL -->
+      <rect x="270" y="96" width="250" height="44" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1"/>
+      <text x="395" y="114" font-size="13" font-weight="700" fill="#3C3489" text-anchor="middle">HU Original</text>
+      <text x="395" y="130" font-size="11" fill="#534AB7" text-anchor="middle">Analista funcional (.docx)</text>
+
+      <!-- VIA 3 entrada alternativa -->
+      <rect x="580" y="96" width="200" height="44" rx="8" fill="#EAF3DE" stroke="#97C459" stroke-width="1"/>
+      <text x="680" y="114" font-size="12" font-weight="700" fill="#27500A" text-anchor="middle">Via 3: Import Spec</text>
+      <text x="680" y="130" font-size="10" fill="#27500A" text-anchor="middle">Playwright spec existente</text>
+      <path d="M680 140 L680 700 L682 700" fill="none" stroke="#97C459" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arr-green)"/>
+      <text x="694" y="420" font-size="10" fill="#3B6D11" font-weight="600" transform="rotate(90,694,420)">skip to execution</text>
+
+      <line x1="395" y1="140" x2="395" y2="162" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- DoR ESTATICO -->
+      <rect x="140" y="162" width="420" height="38" rx="6" fill="#FFF3DC" stroke="#FAC775" stroke-width="1.5"/>
+      <text x="200" y="176" font-size="10" font-weight="700" fill="#854F0B" font-family="'IBM Plex Mono',monospace">DoR</text>
+      <text x="350" y="176" font-size="12" font-weight="600" fill="#854F0B" text-anchor="middle">Definicion de Listo — Estatico</text>
+      <text x="350" y="192" font-size="11" fill="#854F0B" text-anchor="middle">CA escritos · diseño aprobado · casos borde · ambiente · datos</text>
+      <line x1="350" y1="200" x2="350" y2="220" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- PRUEBAS ESTATICAS -->
+      <rect x="230" y="220" width="340" height="52" rx="8" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1"/>
+      <text x="400" y="242" font-size="13" font-weight="600" fill="#2C2C2A" text-anchor="middle">Pruebas estaticas (MS-02 + MS-09 Opus)</text>
+      <text x="400" y="260" font-size="11" fill="#5F5E5A" text-anchor="middle">Gaps · BR · camino positivo · camino negativo</text>
+      <line x1="400" y1="272" x2="400" y2="294" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- DoD ESTATICO -->
+      <rect x="140" y="294" width="420" height="38" rx="6" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="200" y="308" font-size="10" font-weight="700" fill="#085041" font-family="'IBM Plex Mono',monospace">DoD</text>
+      <text x="350" y="308" font-size="12" font-weight="600" fill="#085041" text-anchor="middle">Terminado Estatico = Listo Shift-Left</text>
+      <text x="350" y="324" font-size="11" fill="#085041" text-anchor="middle">HU actualizada · gaps cerrados · 2 escenarios por BR</text>
+      <line x1="350" y1="332" x2="350" y2="352" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- flecha rechazo gap -->
+      <path d="M140 313 L100 313 L100 242 L228 242" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+      <text x="88" y="280" font-size="10" fill="#E24B4A" text-anchor="middle" font-weight="600">Gap</text>
+
+      <!-- SHIFT-LEFT -->
+      <rect x="230" y="352" width="340" height="52" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+      <text x="400" y="374" font-size="13" font-weight="600" fill="#0F6E56" text-anchor="middle">Shift-Left Testing</text>
+      <text x="400" y="392" font-size="11" fill="#0F6E56" text-anchor="middle">Trazabilidad + casos antes del codigo</text>
+      <line x1="400" y1="404" x2="400" y2="426" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- DoD SHIFT = DoR EXPLORAT -->
+      <rect x="140" y="426" width="420" height="38" rx="6" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="200" y="440" font-size="10" font-weight="700" fill="#085041" font-family="'IBM Plex Mono',monospace">DoD</text>
+      <text x="350" y="440" font-size="12" font-weight="600" fill="#085041" text-anchor="middle">Terminado Shift-Left = Listo Exploratorias</text>
+      <text x="350" y="456" font-size="11" fill="#085041" text-anchor="middle">Casos diseñados · trazabilidad completa · aprobados</text>
+      <line x1="350" y1="464" x2="350" y2="484" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- EXPLORATORIAS + DOM SCAN -->
+      <rect x="230" y="484" width="340" height="66" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+      <text x="400" y="504" font-size="13" font-weight="600" fill="#0F6E56" text-anchor="middle">Pruebas exploratorias + DOM Scan</text>
+      <text x="400" y="522" font-size="11" fill="#0F6E56" text-anchor="middle">Via 2: Playwright escanea DOM real</text>
+      <text x="400" y="538" font-size="11" fill="#0F6E56" text-anchor="middle">Opus genera tests con selectores verificados</text>
+      <line x1="400" y1="550" x2="400" y2="572" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- DoD EXPLORAT -->
+      <rect x="140" y="572" width="420" height="38" rx="6" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="200" y="586" font-size="10" font-weight="700" fill="#085041" font-family="'IBM Plex Mono',monospace">DoD</text>
+      <text x="350" y="586" font-size="12" font-weight="600" fill="#085041" text-anchor="middle">Terminado Explorat. = Listo Backlog</text>
+      <text x="350" y="602" font-size="11" fill="#085041" text-anchor="middle">Hallazgos documentados · backlog actualizado</text>
+      <line x1="350" y1="610" x2="350" y2="630" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- VCR -->
+      <rect x="140" y="630" width="420" height="58" rx="8" fill="#FFF3DC" stroke="#FAC775" stroke-width="1.5"/>
+      <text x="350" y="652" font-size="13" font-weight="700" fill="#633806" text-anchor="middle">Refinamiento + Backlog + Estimacion VCR</text>
+      <text x="350" y="670" font-size="11" fill="#633806" text-anchor="middle">R = P x I · VCR = V + C + R (rango 3-15)</text>
+      <text x="350" y="684" font-size="11" fill="#633806" font-weight="700" text-anchor="middle">VCR >= 9 AUTOMATIZAR · VCR &lt; 9 MANUAL</text>
+      <line x1="350" y1="688" x2="350" y2="710" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- DECISION -->
+      <rect x="170" y="710" width="460" height="44" rx="8" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1.5"/>
+      <text x="400" y="730" font-size="13" font-weight="700" fill="#2C2C2A" text-anchor="middle">Decision de estrategia</text>
+      <text x="400" y="746" font-size="11" fill="#5F5E5A" text-anchor="middle">Manual | Automatizacion | Mobile | AI | Import Spec</text>
+
+      <!-- DoR EJECUCION -->
+      <line x1="400" y1="754" x2="400" y2="774" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+      <rect x="140" y="774" width="520" height="38" rx="6" fill="#FFF3DC" stroke="#FAC775" stroke-width="1.5"/>
+      <text x="200" y="788" font-size="10" font-weight="700" fill="#854F0B" font-family="'IBM Plex Mono',monospace">DoR</text>
+      <text x="400" y="788" font-size="12" font-weight="600" fill="#854F0B" text-anchor="middle">Definicion de Listo — Ejecucion</text>
+      <text x="400" y="804" font-size="11" fill="#854F0B" text-anchor="middle">Casos listos · ambiente disponible · datos de prueba preparados</text>
+
+      <!-- 4 FLECHAS -->
+      <line x1="240" y1="812" x2="130" y2="840" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="330" y1="812" x2="300" y2="840" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="470" y1="812" x2="500" y2="840" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="560" y1="812" x2="670" y2="840" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+
+      <!-- 4 RAMAS -->
+      <rect x="50" y="840" width="160" height="50" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+      <text x="130" y="862" font-size="12" font-weight="700" fill="#0C447C" text-anchor="middle">QASL MTP</text>
+      <text x="130" y="878" font-size="10" fill="#185FA5" text-anchor="middle">Manual</text>
+
+      <rect x="220" y="840" width="160" height="50" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+      <text x="300" y="858" font-size="12" font-weight="700" fill="#0C447C" text-anchor="middle">QASL Framework</text>
+      <text x="300" y="876" font-size="10" fill="#185FA5" text-anchor="middle">E2E · API · K6 · ZAP</text>
+
+      <rect x="390" y="840" width="160" height="50" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+      <text x="470" y="862" font-size="12" font-weight="700" fill="#0C447C" text-anchor="middle">QASL Mobile</text>
+      <text x="470" y="878" font-size="10" fill="#185FA5" text-anchor="middle">Maestro · MobSF</text>
+
+      <rect x="560" y="840" width="160" height="50" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+      <text x="640" y="858" font-size="12" font-weight="700" fill="#0C447C" text-anchor="middle">QASL INGRID</text>
+      <text x="640" y="876" font-size="10" fill="#185FA5" text-anchor="middle">Claude · Garak · AI</text>
+
+      <!-- DoD E2E interno -->
+      <rect x="220" y="898" width="340" height="30" rx="4" fill="#EAF3DE" stroke="#97C459" stroke-width="1"/>
+      <text x="390" y="908" font-size="10" font-weight="600" fill="#27500A" text-anchor="middle">DoD E2E: captura HAR durante Playwright</text>
+      <text x="390" y="922" font-size="10" fill="#27500A" text-anchor="middle">= DoR para Newman · K6 · Seguridad</text>
+
+      <!-- Grafana debajo -->
+      <line x1="130" y1="890" x2="130" y2="938" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="300" y1="890" x2="300" y2="938" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="470" y1="890" x2="470" y2="938" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="640" y1="890" x2="640" y2="938" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+
+      <rect x="60" y="938" width="140" height="36" rx="5" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1"/>
+      <text x="130" y="951" font-size="11" font-weight="600" fill="#444441" text-anchor="middle">Grafana</text>
+      <text x="130" y="966" font-size="10" fill="#888780" text-anchor="middle">Metricas manual</text>
+
+      <rect x="230" y="938" width="140" height="36" rx="5" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1"/>
+      <text x="300" y="951" font-size="11" font-weight="600" fill="#444441" text-anchor="middle">Grafana</text>
+      <text x="300" y="966" font-size="10" fill="#888780" text-anchor="middle">K6 · E2E · API · ZAP</text>
+
+      <rect x="400" y="938" width="140" height="36" rx="5" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1"/>
+      <text x="470" y="951" font-size="11" font-weight="600" fill="#444441" text-anchor="middle">Grafana</text>
+      <text x="470" y="966" font-size="10" fill="#888780" text-anchor="middle">Metricas mobile</text>
+
+      <rect x="570" y="938" width="140" height="36" rx="5" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1"/>
+      <text x="640" y="951" font-size="11" font-weight="600" fill="#444441" text-anchor="middle">Grafana</text>
+      <text x="640" y="966" font-size="10" fill="#888780" text-anchor="middle">Metricas AI</text>
+
+      <!-- Convergencia -->
+      <line x1="130" y1="974" x2="130" y2="1004" stroke="#666" stroke-width="1"/>
+      <line x1="300" y1="974" x2="300" y2="1004" stroke="#666" stroke-width="1"/>
+      <line x1="470" y1="974" x2="470" y2="1004" stroke="#666" stroke-width="1"/>
+      <line x1="640" y1="974" x2="640" y2="1004" stroke="#666" stroke-width="1"/>
+      <line x1="130" y1="1004" x2="640" y2="1004" stroke="#B4B2A9" stroke-width="1"/>
+      <line x1="400" y1="1004" x2="400" y2="1024" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="140" y="1024" width="520" height="38" rx="6" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="200" y="1038" font-size="10" font-weight="700" fill="#085041" font-family="'IBM Plex Mono',monospace">DoD</text>
+      <text x="400" y="1038" font-size="12" font-weight="600" fill="#085041" text-anchor="middle">Definicion de Terminado — Ejecucion</text>
+      <text x="400" y="1054" font-size="11" fill="#085041" text-anchor="middle">Pruebas ejecutadas · evidencia · metricas generadas</text>
+      <line x1="400" y1="1062" x2="400" y2="1082" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- flecha bug -->
+      <path d="M140 1043 L80 1043 L80 865 L48 865" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arr-red)"/>
+      <text x="68" y="956" font-size="10" fill="#E24B4A" text-anchor="middle" font-weight="600">Bug</text>
+
+      <!-- CORRELATOR -->
+      <rect x="230" y="1082" width="340" height="44" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+      <text x="400" y="1100" font-size="13" font-weight="600" fill="#0F6E56" text-anchor="middle">QASL Correlator</text>
+      <text x="400" y="1116" font-size="11" fill="#0F6E56" text-anchor="middle">Coleccion Postman dinamica · JWT · UUID</text>
+      <line x1="400" y1="1126" x2="400" y2="1146" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- BACKEND LIVE + SCANNER -->
+      <rect x="50" y="1146" width="320" height="58" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+      <text x="210" y="1168" font-size="12" font-weight="700" fill="#0F6E56" text-anchor="middle">QASL Backend Live</text>
+      <text x="210" y="1184" font-size="10" fill="#0F6E56" text-anchor="middle">Newman tiempo real · WebSocket</text>
+      <text x="210" y="1198" font-size="10" fill="#0F6E56" text-anchor="middle">Dashboard cinematografico</text>
+
+      <rect x="400" y="1146" width="320" height="58" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+      <text x="560" y="1164" font-size="12" font-weight="700" fill="#0F6E56" text-anchor="middle">QASL Backend Live Scanner</text>
+      <text x="560" y="1180" font-size="10" fill="#0F6E56" text-anchor="middle">HAR · integraciones · Health Score</text>
+      <text x="560" y="1196" font-size="10" fill="#0F6E56" text-anchor="middle">Veredicto de release</text>
+
+      <!-- Grafana debajo backend live -->
+      <line x1="210" y1="1204" x2="210" y2="1226" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <line x1="560" y1="1204" x2="560" y2="1226" stroke="#666" stroke-width="1" marker-end="url(#arr)"/>
+      <rect x="105" y="1226" width="210" height="36" rx="5" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1"/>
+      <text x="210" y="1239" font-size="11" font-weight="600" fill="#444441" text-anchor="middle">Grafana</text>
+      <text x="210" y="1254" font-size="10" fill="#888780" text-anchor="middle">Observabilidad integraciones</text>
+      <rect x="455" y="1226" width="210" height="36" rx="5" fill="#F5F5F3" stroke="#B4B2A9" stroke-width="1"/>
+      <text x="560" y="1239" font-size="11" font-weight="600" fill="#444441" text-anchor="middle">Grafana</text>
+      <text x="560" y="1254" font-size="10" fill="#888780" text-anchor="middle">Health Score · alertas</text>
+
+      <!-- Convergencia -->
+      <line x1="210" y1="1262" x2="210" y2="1284" stroke="#666" stroke-width="1"/>
+      <line x1="560" y1="1262" x2="560" y2="1284" stroke="#666" stroke-width="1"/>
+      <line x1="210" y1="1284" x2="560" y2="1284" stroke="#B4B2A9" stroke-width="1"/>
+      <line x1="400" y1="1284" x2="400" y2="1304" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- Allure reportes -->
+      <rect x="230" y="1304" width="340" height="44" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+      <text x="400" y="1322" font-size="12" font-weight="600" fill="#0C447C" text-anchor="middle">Allure · Newman · K6 · ZAP</text>
+      <text x="400" y="1338" font-size="11" fill="#185FA5" text-anchor="middle">4 report viewers por tipo de prueba</text>
+      <line x1="400" y1="1348" x2="400" y2="1368" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- NEW: MS-10 MCP + MS-11 Reporter -->
+      <rect x="50" y="1368" width="320" height="58" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1.5"/>
+      <text x="210" y="1388" font-size="12" font-weight="700" fill="#3C3489" text-anchor="middle">MS-10 MCP — Bug Creation</text>
+      <text x="210" y="1404" font-size="10" fill="#534AB7" text-anchor="middle">7 pasos automaticos → Jira / Azure</text>
+      <text x="210" y="1418" font-size="10" fill="#534AB7" text-anchor="middle">Trazabilidad bidireccional</text>
+
+      <rect x="400" y="1368" width="320" height="58" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="1.5"/>
+      <text x="560" y="1388" font-size="12" font-weight="700" fill="#3C3489" text-anchor="middle">MS-11 Reporter</text>
+      <text x="560" y="1404" font-size="10" fill="#534AB7" text-anchor="middle">PDF Ejecutivo + Pipeline PDF</text>
+      <text x="560" y="1418" font-size="10" fill="#534AB7" text-anchor="middle">Slack · Teams · Email automatico</text>
+
+      <!-- Convergencia -->
+      <line x1="210" y1="1426" x2="210" y2="1448" stroke="#666" stroke-width="1"/>
+      <line x1="560" y1="1426" x2="560" y2="1448" stroke="#666" stroke-width="1"/>
+      <line x1="210" y1="1448" x2="560" y2="1448" stroke="#B4B2A9" stroke-width="1"/>
+      <line x1="400" y1="1448" x2="400" y2="1468" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- DoD FINAL -->
+      <rect x="140" y="1468" width="520" height="52" rx="6" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="2"/>
+      <text x="200" y="1484" font-size="10" font-weight="700" fill="#085041" font-family="'IBM Plex Mono',monospace">DoD FINAL</text>
+      <text x="400" y="1484" font-size="13" font-weight="700" fill="#085041" text-anchor="middle">Definicion de Terminado — Final</text>
+      <text x="400" y="1502" font-size="11" fill="#085041" text-anchor="middle">Casos ejecutados · bugs en Jira · PDF entregado · notificaciones enviadas</text>
+      <text x="400" y="1516" font-size="11" fill="#085041" font-weight="600" text-anchor="middle">VCR >= 9 pasa a suite de regresion</text>
+      <line x1="400" y1="1520" x2="400" y2="1540" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- CI/CD -->
+      <rect x="140" y="1540" width="520" height="52" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1.5"/>
+      <text x="400" y="1562" font-size="13" font-weight="700" fill="#0C447C" text-anchor="middle">MS-08 CI/CD Pipeline Orchestrator</text>
+      <text x="400" y="1578" font-size="11" fill="#185FA5" text-anchor="middle">Suite de regresion · pipeline completo · actualiza dashboards</text>
+      <line x1="400" y1="1592" x2="400" y2="1612" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- TOMEX FINAL -->
+      <rect x="140" y="1612" width="520" height="52" rx="8" fill="#EEEDFE" stroke="#AFA9EC" stroke-width="2"/>
+      <text x="400" y="1632" font-size="13" font-weight="700" fill="#3C3489" text-anchor="middle">QASL TOMEX — Pre-despliegue</text>
+      <text x="400" y="1648" font-size="11" fill="#534AB7" text-anchor="middle">Exploratoria final · TEST · HML · PROD</text>
+      <line x1="400" y1="1664" x2="400" y2="1684" stroke="#666" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <!-- DASHBOARD FINAL -->
+      <rect x="140" y="1684" width="520" height="44" rx="8" fill="#0C2340" stroke="#0C2340" stroke-width="1"/>
+      <text x="400" y="1704" font-size="13" font-weight="700" fill="white" text-anchor="middle">Dashboard QA — Enterprise &amp; Government</text>
+      <text x="400" y="1720" font-size="11" fill="#9FE1CB" text-anchor="middle">Visibilidad total · metricas · liderazgo tecnico</text>
+
+    </svg>
+  </div>
+</div>
+
+<!-- 03 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-title">Estrategias de Ejecucion · 5 Rutas QASL</div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Pipeline interno QASL Framework — DoD en cascada</div>
+    <div class="box box-amber">
+      <strong>Regla critica:</strong> Para ejecutar pruebas de API con Newman, primero se debe completar el E2E con captura HAR en Playwright. El HAR es el <span class="chip chip-dod">DoD</span> del E2E y el <span class="chip chip-dor">DoR</span> de las pruebas de API.
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step">
+        <div class="step-num">Paso 1</div>
+        <div class="step-name">E2E</div>
+        <div class="step-tool">Playwright + Allure</div>
+        <div class="step-dod">DoD: HAR capturado = DoR API</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">Paso 2</div>
+        <div class="step-name">API</div>
+        <div class="step-tool">Newman + Correlator</div>
+        <div class="step-dod">DoD: coleccion OK = DoR K6</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">Paso 3</div>
+        <div class="step-name">Performance</div>
+        <div class="step-tool">K6 + Grafana</div>
+        <div class="step-dod">DoD: metricas OK = DoR ZAP</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">Paso 4</div>
+        <div class="step-name">Seguridad</div>
+        <div class="step-tool">OWASP ZAP</div>
+        <div class="step-dod">DoD: reporte ZAP generado</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">Paso 5</div>
+        <div class="step-name">Bugs</div>
+        <div class="step-tool">MS-10 MCP · Jira</div>
+        <div class="step-dod">DoD: bugs creados + trazabilidad</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">Paso 6</div>
+        <div class="step-name">Reportes</div>
+        <div class="step-tool">MS-11 · PDF · Email</div>
+        <div class="step-dod">DoD: PDF + notificaciones</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Observabilidad por ruta</div>
+    <table class="data-table">
+      <thead><tr><th>Ruta</th><th>Herramienta</th><th>Observabilidad Grafana</th><th>Reporte</th></tr></thead>
+      <tbody>
+        <tr><td>Manual</td><td>QASL MTP</td><td>Metricas manuales por tester</td><td>QASL MTP Dashboard</td></tr>
+        <tr><td>Automatizacion</td><td>QASL Framework</td><td>K6 · E2E · API · ZAP</td><td>Allure · Newman · K6 · ZAP HTML</td></tr>
+        <tr><td>Mobile</td><td>QASL Mobile</td><td>Metricas mobile</td><td>Maestro + MobSF report</td></tr>
+        <tr><td>AI Testing</td><td>QASL INGRID</td><td>Metricas IA · calidad de respuestas</td><td>Garak security scan</td></tr>
+        <tr><td>Import Spec</td><td>Via 3 + Allure</td><td>E2E metricas (sin K6/ZAP)</td><td>Allure + PDF automatico</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 04 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-title">Algoritmo VCR · Decision de Automatizacion</div>
+  </div>
+  <div class="box box-navy">
+    Basado en <strong>ISTQB v4.0 e ISO/IEC/IEEE 29119</strong>. La decision de automatizar no es una opinion — es un algoritmo. El VCR es una metodologia propietaria de Elyer Gregorio Maldonado.
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Metrica</th><th>Formula / Escala</th><th>Descripcion</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Valor (V)</strong></td><td>1 a 3</td><td>Beneficio de negocio o impacto para el cliente</td></tr>
+      <tr><td><strong>Costo (C)</strong></td><td>1 a 3</td><td>Costo de ejecutar las pruebas manuales en cada ciclo</td></tr>
+      <tr><td><strong>Probabilidad (P)</strong></td><td>1 a 3</td><td>Probabilidad de que la HU falle en produccion</td></tr>
+      <tr><td><strong>Impacto (I)</strong></td><td>1 a 3</td><td>Gravedad si ocurre la falla (legal, reputacional, negocio)</td></tr>
+      <tr><td><strong>Riesgo (R)</strong></td><td>R = P x I (1 a 9)</td><td>Riesgo numerico directo</td></tr>
+      <tr class="highlight"><td><strong>VCR Total</strong></td><td><strong>VCR = V + C + R (3 a 15)</strong></td><td><strong>VCR >= 9 AUTOMATIZAR | VCR &lt; 9 MANUAL</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 05 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <div class="section-title">Mejores Practicas QASL</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div>
+      <div class="subsection-title">Principios fundamentales</div>
+      <ul class="qasl-list">
+        <li>El DoD de cada etapa ES el DoR de la siguiente. Sin excepciones.</li>
+        <li>Toda BR necesita minimo 2 escenarios: positivo y negativo.</li>
+        <li>Para probar APIs con Newman, primero E2E con captura HAR.</li>
+        <li>TOMEX se ejecuta siempre: al inicio y antes de cada despliegue.</li>
+        <li>VCR >= 9 es deuda tecnica — automatizar en el siguiente sprint.</li>
+        <li>Grafana no es opcional — cada prueba tiene su observabilidad.</li>
+        <li>Bugs se crean automaticamente en Jira con trazabilidad completa (MS-10).</li>
+        <li>Reportes PDF + notificaciones se envian automaticamente (MS-11).</li>
+      </ul>
+    </div>
+    <div>
+      <div class="subsection-title">Reglas de calidad del equipo</div>
+      <ul class="qasl-list">
+        <li>Nunca cerrar una HU sin evidencia de prueba adjunta.</li>
+        <li>Nunca reportar un bug sin pasos de reproduccion y evidencia.</li>
+        <li>Nunca automatizar sin DoD del caso manual previo.</li>
+        <li>Nunca desplegar sin TOMEX pre-despliegue en verde.</li>
+        <li>Nunca iniciar un sprint sin VCR calculado para todas las HUs.</li>
+        <li>Nunca subir codigo sin pipeline en verde.</li>
+        <li>Via 3 permite importar specs existentes sin reescribir tests.</li>
+        <li>DOM Scan (Via 2) genera tests con selectores reales, no adivinados.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsection" style="margin-top:24px;">
+    <div class="subsection-title">Stack tecnologico QASL</div>
+    <table class="data-table">
+      <thead><tr><th>Categoria</th><th>Tecnologias</th></tr></thead>
+      <tbody>
+        <tr><td>E2E Automation</td><td>Playwright · TypeScript · Allure</td></tr>
+        <tr><td>API Testing</td><td>Newman · Postman · QASL Correlator</td></tr>
+        <tr><td>Performance</td><td>K6 · Grafana · InfluxDB · Prometheus</td></tr>
+        <tr><td>Security</td><td>OWASP ZAP · NVIDIA Garak · QASL TOMEX</td></tr>
+        <tr><td>Mobile</td><td>Maestro · MobSF · iOS · Android</td></tr>
+        <tr><td>AI Testing</td><td>QASL INGRID · Claude · Gemini · OWASP LLM Top 10</td></tr>
+        <tr><td>Observabilidad</td><td>Grafana · Prometheus · InfluxDB</td></tr>
+        <tr><td>CI/CD</td><td>MS-08 Pipeline Orchestrator · Docker · Docker Compose</td></tr>
+        <tr><td>Gestion</td><td>Jira · X-Ray · TestRail · Azure DevOps (MS-10 MCP)</td></tr>
+        <tr><td>LLM Orquestacion</td><td>Claude Opus 4.6 · Sonnet 4.5 · Gemini 2.5 Pro (MS-09)</td></tr>
+        <tr><td>Reportes</td><td>PDFKit · Slack · Teams · Email (MS-11)</td></tr>
+        <tr><td>Estandares</td><td>ISTQB v4.0 · IEEE 829/830 · ISO/IEC/IEEE 29119</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 06 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">06</div>
+    <div class="section-title">QASL NEXUS LLM · Plataforma de Orquestacion</div>
+  </div>
+  <div class="box box-teal">
+    <strong>QASL NEXUS LLM</strong> orquesta todo el ciclo de vida de QA en un solo pipeline inteligente: desde la HU hasta el bug en Jira en <strong>15 minutos</strong>. 12 microservicios · Multi-LLM · PostgreSQL 16 · BSL-1.1.
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="number">12</div>
+      <div class="desc">Microservicios + Command Center</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">17</div>
+      <div class="desc">Tablas PostgreSQL · 8 vistas · 12 triggers</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">3</div>
+      <div class="desc">LLMs coordinados (Opus · Sonnet · Gemini)</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">4</div>
+      <div class="desc">Conectores externos (Jira · X-Ray · TestRail · Azure)</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">6</div>
+      <div class="desc">Tipos de pipeline (full · e2e · regression · smoke · security · mobile)</div>
+    </div>
+    <div class="metric-card">
+      <div class="number">15min</div>
+      <div class="desc">De HU a bug en Jira — full pipeline automatizado</div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">07</div>
+    <div class="section-title">Links y Recursos</div>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Recurso</th><th>Link</th></tr></thead>
+    <tbody>
+      <tr><td>QASL NEXUS LLM</td><td><a href="https://github.com/E-Gregorio/QASL-NEXUS-LLM" target="_blank" style="color:var(--teal);">github.com/E-Gregorio/QASL-NEXUS-LLM</a></td></tr>
+      <tr><td>LinkedIn</td><td><a href="https://linkedin.com/in/elyergmaldonado" target="_blank" style="color:var(--teal);">linkedin.com/in/elyergmaldonado</a></td></tr>
+      <tr><td>GitHub</td><td><a href="https://github.com/E-Gregorio" target="_blank" style="color:var(--teal);">github.com/E-Gregorio</a></td></tr>
+      <tr><td>Email</td><td>elyergmaldonado@gmail.com</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<footer class="doc-footer">
+  <span>&copy; 2026 Elyer Gregorio Maldonado · QASL Framework · All rights reserved</span>
+  <span><a href="https://linkedin.com/in/elyergmaldonado" target="_blank">LinkedIn</a> · <a href="https://github.com/E-Gregorio" target="_blank">GitHub</a> · elyergmaldonado@gmail.com</span>
+</footer>
+
+</body>
+</html>

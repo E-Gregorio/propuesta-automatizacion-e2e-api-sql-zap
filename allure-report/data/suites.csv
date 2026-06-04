@@ -1,0 +1,18 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"Verificacion ANTES: confirma estado inicial limpio.
+El rodal ""Monte Sur"" NO debe existir en la BD SQLite.
+Garantiza idempotencia y repeatability del test.","104","SQL-ANTES - Monte Sur NO existe en la BD antes del test","chromium","Fri May 22 08:43:33 ART 2026","passed","Fri May 22 08:43:33 ART 2026","ANTES - Verificar estado inicial de la BD","CBD_RODAL_01.spec.ts","",""
+"Verificacion ANTES: mock API activo y sin rodal ""Monte Sur"" previo.","738","API-ANTES - json-server accesible y rodal no duplicado","chromium","Fri May 22 08:43:33 ART 2026","passed","Fri May 22 08:43:33 ART 2026","ANTES - Verificar estado inicial de la BD","CBD_RODAL_01.spec.ts","",""
+"E2E DURANTE: usuario completa el formulario Zendra CBD,
+hace submit y verifica que el rodal aparece en la tabla.
+Criterio de aceptacion: registro visible con datos correctos.","3118","E2E - Usuario crea Rodal ""Monte Sur"" via formulario Zendra","chromium","Fri May 22 08:43:33 ART 2026","passed","Fri May 22 08:43:37 ART 2026","DURANTE - Crear Rodal y validar las 3 capas","CBD_RODAL_01.spec.ts","",""
+"TEARDOWN DESPUES: elimina el registro de Rodales en SQLite.
+BD queda en estado limpio post-test.
+Repeatability: el test puede correr N veces con resultados consistentes.","23","SQL-TEARDOWN - DELETE FROM Rodales -> BD limpia","chromium","Fri May 22 08:43:37 ART 2026","passed","Fri May 22 08:43:37 ART 2026","DESPUES - Data Teardown - BD queda como si nunca paso nada","CBD_RODAL_01.spec.ts","",""
+"SQL DURANTE: persiste el registro en SQLite y valida con SELECT.
+ISO/IEC 25012 - Calidad de Datos: completitud, consistencia, exactitud.
+En produccion: validaria contra Azure SQL del CBD.","54","SQL - INSERT + SELECT verifica registro en BD SQLite (ISO 25012)","chromium","Fri May 22 08:43:37 ART 2026","passed","Fri May 22 08:43:37 ART 2026","DURANTE - Crear Rodal y validar las 3 capas","CBD_RODAL_01.spec.ts","",""
+"API DURANTE: verifica que el recurso creado existe en json-server
+con todos los campos correctos (nombre, area_ha, categoriaId, estado).","381","API - GET /rodales/:id verifica payload correcto","chromium","Fri May 22 08:43:37 ART 2026","passed","Fri May 22 08:43:37 ART 2026","DURANTE - Crear Rodal y validar las 3 capas","CBD_RODAL_01.spec.ts","",""
+"TEARDOWN DESPUES: elimina el rodal del json-server via DELETE.
+El mock API queda en estado inicial para proximas ejecuciones.","1032","API-TEARDOWN - DELETE /rodales -> API limpia","chromium","Fri May 22 08:43:37 ART 2026","passed","Fri May 22 08:43:38 ART 2026","DESPUES - Data Teardown - BD queda como si nunca paso nada","CBD_RODAL_01.spec.ts","",""

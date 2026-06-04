@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anclas de Severidad y Prioridad · QA Shift-Left Methodology</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:        #1B5BB8;
+    --blue-dark:   #134591;
+    --blue-soft:   #E8F0FB;
+    --blue-line:   #B8D0EE;
+    --ink:         #0E0E14;
+    --text:        #1F1F28;
+    --muted:       #6B6B78;
+    --bg:          #FFFFFF;
+    --bg-alt:      #FAFAFC;
+    --raised:      #F2F4F8;
+    --border:      #E2E5EC;
+    --green:       #1F7A3A;
+    --orange:      #C2540C;
+    --red:         #C81E2C;
+    --yellow:      #B07900;
+    --font-d:      'Manrope', system-ui, sans-serif;
+    --font-b:      'Inter Tight', system-ui, sans-serif;
+    --font-m:      'JetBrains Mono', monospace;
+  }
+  html, body {
+    background: var(--bg-alt); color: var(--text);
+    font-family: var(--font-b); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-d); color: var(--ink); letter-spacing: -.011em; }
+  a { color: var(--blue); text-decoration: none; font-weight: 500; }
+  a:hover { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* HEADER */
+  header.top {
+    background: var(--ink);
+    color: #fff;
+    padding: 20px 36px;
+    border-bottom: 4px solid var(--blue);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  header .brand {
+    font-family: var(--font-d); font-weight: 800; font-size: 1rem;
+    letter-spacing: -.01em;
+  }
+  header .brand span { color: var(--blue); }
+  header .back-link {
+    color: rgba(255,255,255,.8); font-size: .82rem;
+    background: rgba(255,255,255,.08);
+    padding: 6px 14px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,.15);
+    transition: all .15s ease;
+  }
+  header .back-link:hover {
+    background: var(--blue); color: #fff;
+    border-color: var(--blue); text-decoration: none;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #FAFAFC 0%, var(--blue-soft) 100%);
+    padding: 56px 36px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--blue-line);
+    color: var(--blue);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue);
+  }
+  .hero h1 {
+    font-size: 2.2rem; font-weight: 700; color: var(--ink);
+    line-height: 1.2; margin-bottom: 14px; letter-spacing: -.025em;
+  }
+  .hero p.subtitle {
+    font-size: 1rem; color: var(--text); max-width: 800px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px; margin-top: 28px; padding-top: 22px;
+    border-top: 1px solid var(--blue-line);
+    font-size: .82rem; color: var(--muted);
+  }
+  .hero-meta .item { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 2px solid var(--blue); }
+  .hero-meta b { color: var(--ink); font-size: .9rem; font-family: var(--font-d); font-weight: 600; }
+
+  /* MAIN */
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 36px 32px; }
+  section.block { margin-bottom: 44px; }
+
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--blue); font-size: .68rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .sec-eyebrow::before { content: ''; width: 22px; height: 1.5px; background: var(--blue); }
+  h2.sec-title {
+    font-size: 1.5rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -.02em;
+  }
+  p.sec-lead {
+    color: var(--text); font-size: .98rem; line-height: 1.75;
+    margin-bottom: 18px;
+  }
+  p.sec-lead b { color: var(--ink); font-weight: 600; }
+
+  /* NORM CALLOUT (azul prominente) */
+  .norm-callout {
+    background: linear-gradient(135deg, var(--blue-soft) 0%, #fff 100%);
+    border: 1px solid var(--blue-line);
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin: 24px 0;
+    box-shadow: 0 2px 8px rgba(27, 91, 184, .05);
+    position: relative;
+  }
+  .norm-callout::before {
+    content: 'NORMA APLICADA';
+    position: absolute; top: -10px; left: 18px;
+    background: var(--blue); color: #fff;
+    font-family: var(--font-d); font-size: .65rem; font-weight: 800;
+    padding: 4px 12px; border-radius: 100px;
+    letter-spacing: .12em;
+  }
+  .norm-callout h4 {
+    color: var(--blue-dark); font-size: 1.02rem;
+    margin-top: 4px; margin-bottom: 8px;
+    font-family: var(--font-d); font-weight: 700;
+  }
+  .norm-callout p { color: var(--text); font-size: .92rem; line-height: 1.7; }
+  .norm-callout b { color: var(--ink); font-weight: 600; }
+  .norm-callout code {
+    background: rgba(27, 91, 184, .1);
+    border: 1px solid var(--blue-line);
+    color: var(--blue-dark);
+    padding: 1px 7px; border-radius: 4px;
+    font-family: var(--font-m); font-size: .85em;
+  }
+
+  /* RULE BOX (verde · regla práctica) */
+  .rule-box {
+    background: linear-gradient(135deg, #F1F8F3 0%, #fff 100%);
+    border: 1px solid #B4DCC2;
+    border-left: 5px solid var(--green);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .rule-box .tag {
+    display: inline-block; background: var(--green); color: #fff;
+    font-family: var(--font-d); font-size: .65rem; font-weight: 800;
+    padding: 3px 10px; border-radius: 100px;
+    letter-spacing: .12em; margin-bottom: 8px;
+  }
+  .rule-box p { color: var(--text); font-size: .92rem; }
+  .rule-box b { color: var(--ink); }
+
+  /* TABLES */
+  table.data {
+    width: 100%; border-collapse: collapse;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(14,14,20,.05);
+    margin: 16px 0; font-size: .9rem;
+  }
+  table.data thead { background: var(--ink); }
+  table.data th {
+    padding: 12px 16px; text-align: left;
+    color: #fff; font-weight: 700; font-size: .74rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    font-family: var(--font-d); border-bottom: 2px solid var(--blue);
+  }
+  table.data td {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    color: var(--text); vertical-align: top; line-height: 1.6;
+  }
+  table.data tr:nth-child(even) td { background: var(--bg-alt); }
+  table.data tr:hover td { background: var(--blue-soft); }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data b, table.data strong { color: var(--ink); font-weight: 700; }
+
+  /* SEVERITY PILLS */
+  .pill {
+    display: inline-block; font-weight: 700; font-size: .78rem;
+    padding: 3px 10px; border-radius: 100px;
+    font-family: var(--font-d);
+  }
+  .pill.bloqueante { background: rgba(200,30,44,.12); color: var(--red); border: 1px solid rgba(200,30,44,.3); }
+  .pill.alta       { background: rgba(194,84,12,.12); color: var(--orange); border: 1px solid rgba(194,84,12,.3); }
+  .pill.media      { background: rgba(176,121,0,.12); color: var(--yellow); border: 1px solid rgba(176,121,0,.3); }
+  .pill.baja       { background: rgba(31,122,58,.12); color: var(--green); border: 1px solid rgba(31,122,58,.3); }
+  .pill.p1 { background: rgba(200,30,44,.12); color: var(--red); }
+  .pill.p2 { background: rgba(194,84,12,.12); color: var(--orange); }
+  .pill.p3 { background: rgba(176,121,0,.12); color: var(--yellow); }
+  .pill.p4 { background: rgba(107,107,120,.12); color: var(--muted); }
+
+  /* FOOTER */
+  footer.bottom {
+    background: var(--ink); color: rgba(255,255,255,.7);
+    padding: 36px 36px 24px; margin-top: 60px;
+    border-top: 4px solid var(--blue);
+    font-size: .82rem;
+  }
+  footer.bottom .inner { max-width: 1100px; margin: 0 auto; }
+  footer.bottom h4 { color: #fff; font-size: .8rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .14em; }
+  footer.bottom a { color: #fff; }
+  footer.bottom .copy {
+    margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    text-align: center; font-size: .74rem; color: rgba(255,255,255,.4);
+  }
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 1.6rem; }
+    main { padding: 32px 20px; }
+    table.data { font-size: .82rem; }
+    table.data th, table.data td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">QASL · Quality Automation <span>Shift Left</span></div>
+  <a href="PRESENTACION-PROPUESTA-AUTOMATION-UPM.html" class="back-link">← Volver a la presentación</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Ancla metodológica · Aseguramiento de Calidad</span>
+    <h1>Anclas de Severidad y Prioridad</h1>
+    <p class="subtitle">
+      Guía de decisión para clasificar defectos de forma objetiva y consistente entre
+      el Aseguramiento de Calidad (QA), el Dueño de Producto (PO) y el equipo de
+      Desarrollo. Cada decisión queda auditable y trazable en Azure DevOps.
+    </p>
+    <div class="hero-meta">
+      <div class="item"><b>Autor</b>Elyer Gregorio Maldonado · Senior QA Automation</div>
+      <div class="item"><b>Marco metodológico</b>QA Shift-Left Methodology</div>
+      <div class="item"><b>Base</b>Plantilla informe de defecto</div>
+      <div class="item"><b>Recurso público</b><a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">e-gregorio.github.io/qa-shiftleft-methodology</a></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section class="block">
+    <div class="sec-eyebrow">Concepto fundamental</div>
+    <h2 class="sec-title">La diferencia clave entre Severidad y Prioridad</h2>
+    <p class="sec-lead">
+      Severidad y Prioridad son <b>dos dimensiones independientes</b> de un mismo
+      defecto. Confundirlas es uno de los errores más comunes en la gestión de bugs.
+      Esta guía las desambigua y define quién decide cada una.
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:22%;">Concepto</th><th>Pregunta que responde</th><th style="width:28%;">Quién lo define</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Severidad</b></td>
+          <td>¿Cuánto <b>daño</b> hace el defecto al sistema?</td>
+          <td><b>Aseguramiento de Calidad</b> (técnico, objetivo)</td>
+        </tr>
+        <tr>
+          <td><b>Prioridad</b></td>
+          <td>¿Con qué <b>urgencia</b> debe corregirse?</td>
+          <td><b>Dueño de Producto</b> (negocio, contexto)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="rule-box">
+      <span class="tag">REGLA PRÁCTICA</span>
+      <p>
+        Son <b>independientes</b>: un defecto puede ser de <b>Severidad Baja</b> pero
+        <b>Prioridad P1</b> (por ejemplo, un error de ortografía visible en el logo de
+        la página principal — no rompe nada pero es urgente corregirlo por imagen de
+        marca), o de <b>Severidad Alta</b> pero <b>Prioridad P3</b> (falla grave en un
+        módulo que no se usará hasta dentro de dos sprints).
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cuadro 1</div>
+    <h2 class="sec-title">Anclas de Severidad · Impacto técnico</h2>
+    <p class="sec-lead">
+      La Severidad la define exclusivamente el equipo de <b>Aseguramiento de
+      Calidad</b>. Es un criterio técnico objetivo que <b>no se negocia con negocio</b>.
+      Cada nivel viene con su ancla de decisión y un ejemplo concreto.
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:18%;">Severidad</th><th style="width:42%;">Criterio de decisión (ancla)</th><th>Ejemplo concreto</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill bloqueante">Bloqueante</span></td>
+          <td>Impide continuar; no hay alternativa; frena pruebas o un flujo principal completo</td>
+          <td>Login no autentica a ningún usuario · la aplicación no levanta</td>
+        </tr>
+        <tr>
+          <td><span class="pill alta">Alta</span></td>
+          <td>Funcionalidad central rota, pero existe alternativa o afecta a parte de los usuarios</td>
+          <td>Checkout falla con uno de 3 medios de pago disponibles</td>
+        </tr>
+        <tr>
+          <td><span class="pill media">Media</span></td>
+          <td>Funciona, pero con comportamiento degradado o incumple un requisito no funcional</td>
+          <td><b>BUG-01:</b> Login correcto pero la redirección demora 5.9 s (excede el Criterio de Aceptación de 3 s)</td>
+        </tr>
+        <tr>
+          <td><span class="pill baja">Baja</span></td>
+          <td>Defecto cosmético o menor; no afecta la operación</td>
+          <td>Texto desalineado, error de tipeo, color fuera de guía de marca</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="rule-box">
+      <span class="tag">REGLA OPERATIVA</span>
+      <p>
+        <b>"¿El usuario puede completar la tarea?"</b>
+        <br>→ No, sin alternativa = <b>Bloqueante</b> · No, con alternativa = <b>Alta</b>
+        · Sí pero con degradación = <b>Media</b> · Sí, solo se ve mal = <b>Baja</b>.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cuadro 2</div>
+    <h2 class="sec-title">Anclas de Prioridad · Urgencia de corrección</h2>
+    <p class="sec-lead">
+      La Prioridad la define el <b>Dueño de Producto</b> a partir del contexto de
+      negocio. Indica <b>cuándo</b> se corrige el defecto, no qué tan grave es técnicamente.
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:14%;">Prioridad</th><th style="width:46%;">Criterio de decisión (ancla)</th><th>Cuándo se corrige</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="pill p1"><b>P1</b></span></td>
+          <td>Crítico para negocio, legal o seguridad · bloquea release o demo</td>
+          <td><b>Inmediato</b> — entra al sprint actual</td>
+        </tr>
+        <tr>
+          <td><span class="pill p2"><b>P2</b></span></td>
+          <td>Afecta criterio de aceptación o métrica del sprint</td>
+          <td><b>Antes del Sprint Review o Demo</b></td>
+        </tr>
+        <tr>
+          <td><span class="pill p3"><b>P3</b></span></td>
+          <td>Molesto pero tolerable; existe alternativa aceptable</td>
+          <td><b>Próximo sprint</b> (backlog priorizado)</td>
+        </tr>
+        <tr>
+          <td><span class="pill p4"><b>P4</b></span></td>
+          <td>Mejora menor o cosmético sin impacto</td>
+          <td><b>Cuando haya capacidad</b> (puede diferirse)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cuadro 3</div>
+    <h2 class="sec-title">Matriz Severidad × Prioridad · Referencia rápida</h2>
+    <p class="sec-lead">
+      Sugerencia de cómo se relacionan ambas dimensiones en la práctica. <b>Es
+      orientativa</b>: la Prioridad final la decide siempre el Dueño de Producto según
+      contexto. La Severidad no se negocia.
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:30%;">Severidad ↓</th><th>Prioridad típicamente sugerida</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pill bloqueante">Bloqueante</span></td><td><span class="pill p1">P1</span> &nbsp;(casi siempre)</td></tr>
+        <tr><td><span class="pill alta">Alta</span></td><td><span class="pill p1">P1</span> &nbsp;o&nbsp; <span class="pill p2">P2</span></td></tr>
+        <tr><td><span class="pill media">Media</span></td><td><span class="pill p2">P2</span> &nbsp;o&nbsp; <span class="pill p3">P3</span> &nbsp;· <i>BUG-01 = P2</i></td></tr>
+        <tr><td><span class="pill baja">Baja</span></td><td><span class="pill p3">P3</span> &nbsp;o&nbsp; <span class="pill p4">P4</span> · &nbsp;<span class="pill p1">P1</span> solo si afecta imagen de marca visible</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cuadro 4</div>
+    <h2 class="sec-title">Tipo o clasificación del defecto · Norma ISO/IEC/IEEE 29119-3</h2>
+    <p class="sec-lead">
+      El Tipo es <b>independiente</b> de Severidad y Prioridad. Permite generar
+      métricas confiables de calidad por categoría (cuántos defectos de rendimiento
+      por sprint, cuántos de seguridad por módulo, etc.).
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:24%;">Tipo</th><th>Ejemplo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Funcional</b></td><td>El cálculo del total da resultado incorrecto</td></tr>
+        <tr><td><b>Interfaz</b></td><td>Botón no responde · diseño visual roto</td></tr>
+        <tr><td><b>Rendimiento</b></td><td>Tiempo de respuesta supera el umbral firmado (<b>BUG-01</b>)</td></tr>
+        <tr><td><b>Seguridad</b></td><td>Inyección, fuga de datos, autenticación débil</td></tr>
+        <tr><td><b>Datos</b></td><td>Migración corrompe registros existentes</td></tr>
+        <tr><td><b>Ambiente</b></td><td>Falla únicamente en una configuración o entorno específico</td></tr>
+        <tr><td><b>Requisito</b></td><td>Ambigüedad o contradicción en el Criterio de Aceptación</td></tr>
+      </tbody>
+    </table>
+
+    <div class="norm-callout">
+      <h4>Norma respaldatoria</h4>
+      <p>
+        Esta clasificación está alineada a la norma <b>ISO/IEC/IEEE 29119-3:2021 ·
+        Test Documentation</b>. Cubre los 7 tipos cerrados y mutuamente excluyentes
+        de defectos. El registro consistente del tipo en cada Bug habilita las
+        métricas de calidad por categoría exigidas por la norma <b>ISTQB v4 Foundation 2023</b>.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Ejemplo aplicado</div>
+    <h2 class="sec-title">Caso real · BUG-01 (módulo de Autenticación)</h2>
+    <p class="sec-lead">
+      Aplicación práctica de las tres dimensiones (Severidad, Prioridad, Tipo) sobre
+      un defecto detectado en la demo del módulo de Autenticación.
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:20%;">Atributo</th><th style="width:18%;">Valor</th><th>Justificación · Ancla aplicada</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Severidad</b></td>
+          <td><span class="pill media">Media</span></td>
+          <td>El login funciona correctamente, pero degradado: incumple el Criterio de Aceptación no funcional CA-E8 (redirección menor a 3 segundos)</td>
+        </tr>
+        <tr>
+          <td><b>Prioridad</b></td>
+          <td><span class="pill p2"><b>P2</b></span></td>
+          <td>Afecta un Criterio de Aceptación y una métrica del sprint → debe estar resuelto antes de la Demo</td>
+        </tr>
+        <tr>
+          <td><b>Tipo</b></td>
+          <td><b>Rendimiento</b></td>
+          <td>El comportamiento funcional es correcto; lo que falla es el tiempo de respuesta fuera del umbral firmado</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cierre</div>
+    <h2 class="sec-title">Buenas prácticas operativas</h2>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:34%;">Práctica</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Severidad la pone el Aseguramiento de Calidad</b></td><td>Criterio técnico objetivo, no negociable con negocio</td></tr>
+        <tr><td><b>Prioridad la pone el Dueño de Producto</b></td><td>Decisión de negocio sobre la urgencia de corrección</td></tr>
+        <tr><td><b>Registrar el Tipo siempre</b></td><td>Habilita métricas de calidad por categoría (norma ISO/IEC/IEEE 29119-3)</td></tr>
+        <tr><td><b>Usar las anclas en el triage diario</b></td><td>Todos clasifican igual → consistencia, auditoría y trazabilidad</td></tr>
+      </tbody>
+    </table>
+
+    <div class="norm-callout" style="margin-top: 28px;">
+      <h4>Marco normativo completo</h4>
+      <p>
+        Esta guía está alineada a las siguientes normas y estándares internacionales:
+        <br>· <b>ISTQB v4 Foundation 2023</b> · Junta Internacional de Certificación de Pruebas de Software
+        <br>· <b>ISO/IEC/IEEE 29119-3:2021</b> · Test Documentation
+        <br>· <b>ISO/IEC/IEEE 29148:2018</b> · Requirements Engineering
+        <br><br>
+        Metodología completa pública en
+        <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">https://e-gregorio.github.io/qa-shiftleft-methodology/</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="inner">
+    <h4>QA Shift-Left Methodology</h4>
+    <p>
+      Documento operativo del marco QASL, parte de la propuesta de automatización
+      QASL Framework para Practia × UPM Forestal Oriental.
+      <a href="PRESENTACION-PROPUESTA-AUTOMATION-UPM.html">Volver a la presentación principal</a>.
+    </p>
+    <div class="copy">
+      QASL · Quality Automation Shift Left · Elyer Gregorio Maldonado · 2026
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

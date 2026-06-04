@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Automatización QASL Framework · Practia × UPM Zendra</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --p-red:        #E30613;
+    --p-red-dark:   #B8000F;
+    --p-red-soft:   rgba(227, 6, 19, .08);
+    --p-red-line:   rgba(227, 6, 19, .22);
+    --p-bg:         #FFFFFF;
+    --p-bg-alt:     #FAFAFC;
+    --p-surface:    #FFFFFF;
+    --p-raised:     #F4F4F7;
+    --p-border:     #E5E5EC;
+    --p-border-strong: #D5D5DD;
+    --p-ink:        #0E0E14;
+    --p-text:       #1F1F28;
+    --p-muted:      #6B6B78;
+    --p-dim:        #9A9AA8;
+    --u-green:      #1F7A3A;
+    --u-green2:     #2E9A4D;
+    --u-green-soft: rgba(31, 122, 58, .08);
+    --c-blue:       #1B5BB8;
+    --c-orange:     #C2540C;
+    --c-purple:     #6B3F9E;
+    --c-yellow:     #B07900;
+    --c-pink:       #B83A5C;
+    --c-teal:       #0E7C7B;
+    --shadow-xs:    0 1px 2px rgba(14, 14, 20, .04);
+    --shadow:       0 1px 3px rgba(14, 14, 20, .06), 0 4px 12px rgba(14, 14, 20, .04);
+    --shadow-lg:    0 4px 12px rgba(14, 14, 20, .08), 0 12px 32px rgba(14, 14, 20, .06);
+    --radius:       10px;
+    --radius-sm:    6px;
+    --font-display: 'Manrope', system-ui, sans-serif;
+    --font-body:    'Inter Tight', system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', 'Consolas', monospace;
+  }
+
+  html, body {
+    background: var(--p-bg);
+    color: var(--p-text);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 92% 8%, rgba(227, 6, 19, .025) 0, transparent 35%),
+      radial-gradient(circle at 5% 95%, rgba(31, 122, 58, .02) 0, transparent 35%);
+  }
+
+  body > * { position: relative; z-index: 1; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--p-ink);
+    letter-spacing: -0.011em;
+  }
+
+  a { color: var(--p-red); text-decoration: none; font-weight: 500; }
+  a:hover { color: var(--p-red-dark); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  /* ──────── HEADER ──────── */
+  header.top {
+    background: var(--p-ink);
+    border-bottom: 3px solid var(--p-red);
+    padding: 16px 36px;
+    display: flex; align-items: center; gap: 24px;
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 12px rgba(14, 14, 20, .12);
+  }
+  .brand { display: flex; align-items: center; gap: 18px; padding-right: 22px; border-right: 1px solid rgba(255,255,255,.12); }
+  .brand .brand-divider { width: 1px; height: 28px; background: rgba(255,255,255,.18); }
+  .brand .meta-line { display: flex; flex-direction: column; gap: 1px; }
+  .brand .title { font-family: var(--font-display); font-size: .82rem; font-weight: 700; color: #fff; letter-spacing: -.01em; }
+  .brand .subtitle { font-size: .68rem; color: rgba(255,255,255,.6); letter-spacing: .04em; }
+  .brand-text {
+    background: var(--p-red); color: #fff; padding: 8px 14px;
+    font-family: var(--font-display); font-weight: 800; font-size: 1rem;
+    border-radius: 4px; letter-spacing: -.02em;
+  }
+  nav.top-nav { display: flex; gap: 2px; flex: 1; flex-wrap: wrap; justify-content: center; }
+  nav.top-nav a {
+    color: rgba(255,255,255,.62); padding: 6px 11px; font-size: .74rem; font-weight: 500;
+    border-radius: 5px; transition: all .15s ease; letter-spacing: -.005em;
+  }
+  nav.top-nav a:hover { color: #fff; background: rgba(255,255,255,.07); text-decoration: none; }
+  nav.top-nav a.nav-ado {
+    background: #0078D4; color: #fff; font-weight: 600;
+    border-radius: 4px; padding: 5px 11px;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  nav.top-nav a.nav-ado:hover { background: #106EBE; color: #fff; transform: translateY(-1px); }
+  nav.top-nav a.nav-ado::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: #4DD865; box-shadow: 0 0 6px rgba(77,216,101,.7);
+  }
+  nav.top-nav a.nav-ado::after {
+    content: '↗'; font-size: .82rem; font-weight: 700; margin-left: 1px;
+  }
+  .client-mark { display: flex; align-items: center; gap: 12px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,.12); }
+  .client-mark .client-label {
+    display: flex; flex-direction: column; text-align: right; font-size: .62rem;
+    color: rgba(255,255,255,.5); letter-spacing: .14em; text-transform: uppercase; line-height: 1.4;
+  }
+  .client-mark .client-label b {
+    color: #fff; font-size: .72rem; letter-spacing: 0; text-transform: none;
+    font-family: var(--font-display); font-weight: 600;
+  }
+  .client-mark .client-text {
+    background: #fff; color: var(--p-ink);
+    padding: 6px 12px; font-family: var(--font-display);
+    font-weight: 800; font-size: .9rem; border-radius: 4px;
+  }
+
+  /* ──────── HERO ──────── */
+  .hero {
+    background: var(--p-bg-alt);
+    padding: 64px 36px 56px;
+    position: relative;
+    border-bottom: 1px solid var(--p-border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 32px; right: 48px;
+    width: 160px; height: 60px;
+    background-image:
+      radial-gradient(circle 4px at 12px 30px, rgba(227,6,19,.35) 100%, transparent 100%),
+      radial-gradient(circle 6px at 38px 30px, rgba(227,6,19,.55) 100%, transparent 100%),
+      radial-gradient(circle 9px at 72px 30px, rgba(227,6,19,.80) 100%, transparent 100%),
+      radial-gradient(circle 14px at 118px 30px, var(--p-red) 100%, transparent 100%);
+    background-repeat: no-repeat; pointer-events: none; opacity: .85;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--p-red) 18%, var(--p-red) 22%, transparent 30%, transparent 70%, var(--u-green) 78%, var(--u-green) 82%, transparent 100%);
+  }
+  .hero-inner { max-width: 1500px; margin: 0 auto; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--p-red-line); color: var(--p-red);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: .68rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 22px; box-shadow: var(--shadow-xs);
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--p-red); box-shadow: 0 0 0 3px var(--p-red-soft);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 2.6rem; font-weight: 700; color: var(--p-ink);
+    line-height: 1.12; max-width: 1100px; margin-bottom: 18px;
+    letter-spacing: -.025em;
+  }
+  .hero h1 span.accent-r { color: var(--p-red); font-weight: 800; }
+  .hero h1 span.accent-g { color: var(--u-green); font-weight: 800; }
+  .hero .lead {
+    font-size: 1.02rem; color: var(--p-text); max-width: 920px;
+    line-height: 1.65; margin-bottom: 26px;
+  }
+  .hero .lead b { color: var(--p-ink); font-weight: 600; }
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; font-size: .82rem; color: var(--p-muted);
+    margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--p-border);
+  }
+  .hero-meta .item {
+    display: flex; flex-direction: column; gap: 3px;
+    padding-left: 14px; border-left: 2px solid var(--p-red);
+  }
+  .hero-meta b {
+    color: var(--p-ink); font-size: .9rem;
+    font-family: var(--font-display); font-weight: 600;
+  }
+  .hero-meta span { color: var(--p-muted); font-size: .78rem; line-height: 1.45; }
+  .hero-meta a { color: var(--p-red); }
+
+  /* ──────── KPI BAR ──────── */
+  .kpi-bar {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px;
+    max-width: 1500px; margin: 32px auto -32px;
+    padding: 0 36px; position: relative; z-index: 10;
+  }
+  .kpi {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-radius: var(--radius); padding: 18px 16px;
+    text-align: left; box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    position: relative; overflow: hidden;
+  }
+  .kpi::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--p-red);
+  }
+  .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--p-border-strong); }
+  .kpi:nth-child(1)::before { background: var(--p-red); }
+  .kpi:nth-child(2)::before { background: var(--u-green); }
+  .kpi:nth-child(3)::before { background: var(--c-blue); }
+  .kpi:nth-child(4)::before { background: var(--c-orange); }
+  .kpi:nth-child(5)::before { background: var(--c-purple); }
+  .kpi:nth-child(6)::before { background: var(--c-yellow); }
+  .kpi .num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800; color: var(--p-ink);
+    line-height: 1; letter-spacing: -.03em;
+    font-feature-settings: 'tnum';
+  }
+  .kpi .lbl { font-size: .7rem; color: var(--p-muted); margin-top: 8px; line-height: 1.4; font-weight: 500; }
+
+  /* ──────── SECTIONS ──────── */
+  main { max-width: 1500px; margin: 0 auto; padding: 68px 36px 48px; }
+  section.block { margin-bottom: 64px; scroll-margin-top: 96px; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--p-red); font-size: .68rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .sec-eyebrow::before { content: ''; width: 22px; height: 1.5px; background: var(--p-red); }
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem; font-weight: 700; color: var(--p-ink);
+    border-bottom: 1px solid var(--p-border);
+    padding-bottom: 14px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; letter-spacing: -.02em;
+  }
+  .sec-title small {
+    font-size: .8rem; font-weight: 500; color: var(--p-muted);
+    font-family: var(--font-body);
+  }
+  .sec-lead {
+    color: var(--p-text); font-size: .98rem; max-width: 1100px;
+    line-height: 1.7; margin-top: 14px;
+  }
+  .sec-lead b { color: var(--p-ink); font-weight: 600; }
+
+  /* ──────── CARDS ──────── */
+  .grid-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-left: 3px solid var(--u-green);
+    border-radius: var(--radius); padding: 20px 22px;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--p-border-strong); box-shadow: var(--shadow-lg); }
+  .card.red    { border-left-color: var(--p-red); }
+  .card.blue   { border-left-color: var(--c-blue); }
+  .card.orange { border-left-color: var(--c-orange); }
+  .card.purple { border-left-color: var(--c-purple); }
+  .card.yellow { border-left-color: var(--c-yellow); }
+  .card.teal   { border-left-color: var(--c-teal); }
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 700; color: var(--p-ink); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+    letter-spacing: -.01em; line-height: 1.35;
+  }
+  .card .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; flex-shrink: 0;
+    background: var(--u-green-soft); color: var(--u-green);
+    border-radius: 7px; font-size: .8rem; font-weight: 800;
+    font-family: var(--font-display);
+  }
+  .card.red .num    { background: var(--p-red-soft); color: var(--p-red); }
+  .card.blue .num   { background: rgba(27,91,184,.10); color: var(--c-blue); }
+  .card.orange .num { background: rgba(194,84,12,.10); color: var(--c-orange); }
+  .card.purple .num { background: rgba(107,63,158,.10); color: var(--c-purple); }
+  .card.yellow .num { background: rgba(176,121,0,.10); color: var(--c-yellow); }
+  .card.teal .num   { background: rgba(14,124,123,.10); color: var(--c-teal); }
+  .card p { font-size: .88rem; color: var(--p-text); line-height: 1.6; margin-top: 6px; }
+  .card .badge {
+    display: inline-block;
+    background: var(--p-raised); border: 1px solid var(--p-border); color: var(--p-muted);
+    padding: 3px 9px; border-radius: 10px; font-size: .68rem; margin-top: 10px;
+    font-family: var(--font-mono); font-weight: 500;
+  }
+  .card .badge.norm {
+    background: rgba(27,91,184,.07); border-color: rgba(27,91,184,.25); color: var(--c-blue);
+  }
+
+  /* ──────── DIAGRAMS ──────── */
+  .diagram-box {
+    background: #15151C; border: 1px solid #2A2A35;
+    border-radius: var(--radius); padding: 28px 24px;
+    box-shadow: var(--shadow-lg); overflow-x: auto; position: relative;
+  }
+  .diagram-box::before {
+    content: 'Diagrama técnico';
+    position: absolute; top: 10px; right: 14px;
+    font-family: var(--font-mono); font-size: .64rem;
+    color: rgba(255,255,255,.32); letter-spacing: .14em; text-transform: uppercase;
+  }
+  .diagram-box svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .diagram-caption {
+    text-align: center; font-size: .82rem;
+    color: var(--p-muted); margin-top: 14px; font-style: italic;
+  }
+
+  /* ──────── EVIDENCE IMAGE (single, in-flow) ──────── */
+  .evidence {
+    margin-top: 22px; background: var(--p-surface);
+    border: 1px solid var(--p-border); border-radius: var(--radius);
+    padding: 14px; box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .evidence:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--p-red-line); }
+  .evidence a { display: block; }
+  .evidence img {
+    display: block; width: 100%; height: auto; border-radius: 6px;
+    border: 1px solid var(--p-border);
+  }
+  .evidence-caption {
+    text-align: center; font-size: .82rem; color: var(--p-muted);
+    margin-top: 12px; font-style: italic; line-height: 1.5;
+  }
+  .evidence-caption b { color: var(--p-ink); font-style: normal; font-weight: 600; }
+
+  /* ──────── EVIDENCE GALLERY (multiple captures grid) ──────── */
+  .gallery-head {
+    margin-top: 30px; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 2px solid var(--p-red);
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .gallery-head h3 {
+    font-family: var(--font-display); font-size: 1.18rem; font-weight: 800;
+    color: var(--p-ink); letter-spacing: -.018em;
+  }
+  .gallery-head .gallery-sub {
+    font-family: var(--font-mono); font-size: .7rem;
+    color: var(--p-muted); letter-spacing: .12em; text-transform: uppercase;
+  }
+  .gallery {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+  }
+  .shot {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    display: flex; flex-direction: column;
+  }
+  .shot:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--p-red-line); }
+  .shot-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin: 12px 14px 0 14px; padding: 4px 10px;
+    font-family: var(--font-mono); font-size: .68rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    background: var(--p-red-soft); color: var(--p-red);
+    border: 1px solid var(--p-red-line); border-radius: 999px;
+    align-self: flex-start;
+  }
+  .shot-tag.alt { background: rgba(27,91,184,.08); color: var(--c-blue); border-color: rgba(27,91,184,.25); }
+  .shot-tag.alt2 { background: rgba(14,124,123,.08); color: var(--c-teal); border-color: rgba(14,124,123,.25); }
+  .shot a { display: block; padding: 12px 14px 0 14px; }
+  .shot img {
+    display: block; width: 100%; height: auto; border-radius: 6px;
+    border: 1px solid var(--p-border); transition: transform .25s ease;
+  }
+  .shot:hover img { transform: scale(1.012); }
+  .shot-meta { padding: 12px 14px 16px 14px; }
+  .shot-meta h4 {
+    font-family: var(--font-display); font-size: .92rem; font-weight: 700;
+    color: var(--p-ink); margin-bottom: 4px; letter-spacing: -.012em;
+  }
+  .shot-meta p {
+    font-size: .8rem; color: var(--p-muted); line-height: 1.5;
+  }
+  .shot-meta .zoom {
+    margin-top: 8px; display: inline-block; font-size: .72rem;
+    font-family: var(--font-mono); color: var(--p-red); font-weight: 600;
+  }
+  .shot:hover .zoom { text-decoration: underline; text-underline-offset: 2px; }
+
+  @media (max-width: 900px) {
+    .gallery { grid-template-columns: 1fr; }
+  }
+
+  /* ──────── 2-COL ──────── */
+  .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: stretch; }
+  .two-col .col {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-radius: var(--radius); padding: 24px 26px; box-shadow: var(--shadow);
+  }
+  .two-col .col h3 {
+    font-family: var(--font-display);
+    color: var(--p-ink); font-size: 1.08rem; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 11px;
+    letter-spacing: -.015em; font-weight: 700;
+  }
+  .two-col .col h3::before { content: ''; width: 4px; height: 18px; background: var(--p-red); border-radius: 2px; }
+  .two-col .col p { font-size: .92rem; color: var(--p-text); margin-bottom: 10px; line-height: 1.65; }
+  .two-col .col ul { padding-left: 18px; font-size: .9rem; color: var(--p-text); line-height: 1.65; }
+  .two-col .col li { margin-bottom: 7px; }
+  .two-col .col b, .two-col .col strong { color: var(--p-ink); font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .kpi-bar { grid-template-columns: repeat(3, 1fr); }
+    .hero h1 { font-size: 1.9rem; }
+    nav.top-nav { display: none; }
+    header.top { padding: 14px 20px; }
+    .client-mark .client-label { display: none; }
+  }
+
+  /* ──────── TABLE COMPARISON ──────── */
+  .cmp-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); font-size: .88rem;
+  }
+  .cmp-table thead { background: var(--p-ink); }
+  .cmp-table th {
+    padding: 14px 18px; text-align: left;
+    color: #fff; font-weight: 700;
+    font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+    font-family: var(--font-display);
+    border-bottom: 2px solid var(--p-red);
+  }
+  .cmp-table th.col-orig { color: rgba(255,255,255,.7); }
+  .cmp-table th.col-prop { color: #fff; background: var(--p-red); }
+  .cmp-table td {
+    padding: 16px 18px; border-bottom: 1px solid var(--p-border);
+    color: var(--p-text); vertical-align: top; line-height: 1.55;
+  }
+  .cmp-table tr:nth-child(even) td { background: var(--p-bg-alt); }
+  .cmp-table tr:hover td { background: var(--p-red-soft); }
+  .cmp-table tr:last-child td { border-bottom: none; }
+  .cmp-table td.feat { color: var(--p-ink); font-weight: 600; font-size: .92rem; }
+  .cmp-table td.orig { color: var(--p-muted); font-size: .85rem; }
+  .cmp-table td.prop { color: var(--p-text); font-size: .86rem; }
+  .cmp-table td.prop .qasl-name {
+    color: var(--p-red); font-weight: 700; font-size: .92rem;
+    display: block; margin-bottom: 4px; font-family: var(--font-display);
+  }
+  .cmp-table td.prop .qasl-desc {
+    color: var(--p-text); display: block; margin-bottom: 8px;
+  }
+  .cmp-table td.prop .qasl-norm {
+    display: inline-block;
+    background: rgba(27,91,184,.07); border: 1px solid rgba(27,91,184,.25);
+    color: var(--c-blue); padding: 2px 9px; border-radius: 10px;
+    font-size: .7rem; font-family: var(--font-mono); font-weight: 500; margin-top: 2px;
+  }
+
+  /* ──────── HIGHLIGHT BOX ──────── */
+  .highlight {
+    background: linear-gradient(135deg, var(--u-green-soft) 0%, rgba(27,91,184,.05) 100%);
+    border: 1px solid rgba(31, 122, 58, .25);
+    border-left: 4px solid var(--u-green);
+    border-radius: var(--radius); padding: 22px 26px; margin: 20px 0;
+  }
+  .highlight h4 {
+    font-family: var(--font-display);
+    color: var(--p-ink); font-size: 1.04rem; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; letter-spacing: -.01em;
+  }
+  .highlight h4::before {
+    content: ''; width: 8px; height: 8px;
+    background: var(--u-green); border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--u-green-soft);
+  }
+  .highlight p { font-size: .94rem; color: var(--p-text); line-height: 1.7; }
+  .highlight b { color: var(--p-ink); font-weight: 600; }
+
+  /* ──────── NORMS LIST ──────── */
+  .norms-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .norm-item {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-left: 3px solid var(--c-blue);
+    border-radius: 8px; padding: 14px 18px;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-xs);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .norm-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .norm-item .norm-code {
+    color: var(--c-blue); font-family: var(--font-mono);
+    font-size: .8rem; font-weight: 600; letter-spacing: .02em;
+  }
+  .norm-item .norm-name {
+    color: var(--p-ink); font-size: .92rem; font-weight: 600;
+    margin-top: 4px; font-family: var(--font-display);
+    letter-spacing: -.01em;
+  }
+  .norm-item .norm-use { color: var(--p-muted); font-size: .78rem; margin-top: 4px; line-height: 1.5; }
+
+  /* ──────── FOOTER ──────── */
+  footer.bottom {
+    background: var(--p-ink); border-top: 3px solid var(--p-red);
+    padding: 44px 36px 28px; color: rgba(255,255,255,.65);
+    font-size: .82rem; margin-top: 64px;
+  }
+  footer.bottom .foot-inner { max-width: 1500px; margin: 0 auto; }
+  footer.bottom .foot-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 36px; margin-bottom: 28px;
+  }
+  footer.bottom h4 {
+    color: #fff; font-size: .82rem; margin-bottom: 12px;
+    text-transform: uppercase; letter-spacing: .14em;
+    font-family: var(--font-display); font-weight: 700;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(227,6,19,.3);
+    display: inline-block;
+  }
+  footer.bottom p { line-height: 1.75; margin-bottom: 8px; color: rgba(255,255,255,.7); }
+  footer.bottom p b { color: #fff; font-weight: 600; }
+  footer.bottom a {
+    color: rgba(255,255,255,.85); display: block; margin-bottom: 5px; font-size: .82rem;
+  }
+  footer.bottom a:hover { color: var(--p-red); }
+  footer.bottom .foot-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 18px; text-align: center;
+    color: rgba(255,255,255,.4); font-size: .74rem; letter-spacing: .04em;
+  }
+
+  /* ──────── CALL-OUT ──────── */
+  .callout {
+    background: var(--p-raised); border: 1px solid var(--p-border);
+    border-left: 3px solid var(--u-green);
+    padding: 13px 18px; border-radius: var(--radius-sm);
+    font-size: .88rem; color: var(--p-text);
+    margin: 14px 0; line-height: 1.6;
+  }
+  .callout b { color: var(--p-ink); font-weight: 600; }
+  .callout.norm { border-left-color: var(--c-blue); background: rgba(27,91,184,.04); }
+
+  code, kbd {
+    font-family: var(--font-mono);
+    background: var(--p-raised); padding: 2px 6px; border-radius: 4px;
+    font-size: .82em; color: var(--p-ink);
+    border: 1px solid var(--p-border); font-weight: 500;
+  }
+
+  /* ──────── STEPS / FLOW ──────── */
+  .step-list {
+    counter-reset: step;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-top: 14px;
+  }
+  .step-card {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-radius: var(--radius-sm); padding: 16px 18px 14px;
+    position: relative; counter-increment: step;
+    box-shadow: var(--shadow-xs);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .step-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .step-card::before {
+    content: counter(step);
+    position: absolute; top: -12px; left: 14px;
+    width: 26px; height: 26px;
+    background: var(--p-red); color: #fff; border-radius: 50%;
+    font-size: .78rem; font-weight: 800;
+    font-family: var(--font-display);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(227,6,19,.35);
+    border: 2px solid var(--p-bg);
+  }
+  .step-card h4 {
+    font-family: var(--font-display);
+    font-size: .94rem; color: var(--p-ink); margin: 8px 0 6px;
+    font-weight: 700; letter-spacing: -.01em;
+  }
+  .step-card p { font-size: .82rem; color: var(--p-muted); line-height: 1.55; }
+  .step-card code { font-size: .72rem; }
+
+  /* ──────── ESTIMATION TABLES ──────── */
+  .est-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .est-card {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .est-card h3 {
+    font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+    color: var(--p-ink); margin-bottom: 10px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--p-red);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .est-card table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .85rem; }
+  .est-card th { background: var(--p-raised); text-align: left; padding: 8px 10px; font-weight: 700; color: var(--p-ink); font-size: .78rem; }
+  .est-card td { padding: 8px 10px; border-bottom: 1px solid var(--p-border); color: var(--p-text); font-size: .82rem; }
+  .est-card td.center { text-align: center; font-family: var(--font-mono); font-weight: 600; }
+
+  /* ──────── ARTIFACT TIMELINE ──────── */
+  .artifact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .artifact-card {
+    background: var(--p-surface); border: 1px solid var(--p-border);
+    border-top: 3px solid var(--u-green);
+    border-radius: var(--radius); padding: 16px 18px;
+    box-shadow: var(--shadow-xs);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .artifact-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .artifact-card.red    { border-top-color: var(--p-red); }
+  .artifact-card.blue   { border-top-color: var(--c-blue); }
+  .artifact-card.orange { border-top-color: var(--c-orange); }
+  .artifact-card.purple { border-top-color: var(--c-purple); }
+  .artifact-card.yellow { border-top-color: var(--c-yellow); }
+  .artifact-card .a-tag {
+    display: inline-block; font-size: .64rem; font-weight: 700;
+    color: var(--p-muted); letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .artifact-card h4 {
+    font-family: var(--font-display); font-size: .96rem; font-weight: 700;
+    color: var(--p-ink); margin-bottom: 6px; letter-spacing: -.01em;
+  }
+  .artifact-card p { font-size: .82rem; color: var(--p-text); line-height: 1.55; }
+  .artifact-card .a-norm {
+    display: inline-block; margin-top: 8px;
+    background: rgba(27,91,184,.07); border: 1px solid rgba(27,91,184,.25);
+    color: var(--c-blue); padding: 2px 8px; border-radius: 10px;
+    font-size: .66rem; font-family: var(--font-mono); font-weight: 500;
+  }
+
+  @media print {
+    body { background: #fff; }
+    body::before { display: none; }
+    header.top { position: static; background: var(--p-ink) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero { padding: 32px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero::before { display: none; }
+    section.block { page-break-inside: avoid; margin-bottom: 36px; }
+    .card, .kpi, .two-col .col, .diagram-box, .step-card, .norm-item, .cmp-table, .highlight, .est-card, .artifact-card {
+      box-shadow: none !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    main { padding: 28px; }
+    a { color: var(--p-red) !important; text-decoration: none; }
+    footer.bottom { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="top">
+  <div class="brand">
+    <div class="brand-text">Practia</div>
+    <div class="brand-divider"></div>
+    <div class="meta-line">
+      <div class="title">QASL · Quality Automation Shift Left Framework</div>
+      <div class="subtitle">Practia Uruguay · UPM Forestal Oriental</div>
+    </div>
+  </div>
+  <nav class="top-nav">
+    <a href="#contexto">Contexto</a>
+    <a href="#anclas">5 Anclas</a>
+    <a href="#estimaciones">Estimaciones</a>
+    <a href="#capas">Modelo de Capas</a>
+    <a href="#estatica">Pruebas Estáticas</a>
+    <a href="#integracion">Integración</a>
+    <a href="#observabilidad">Observabilidad</a>
+    <a href="#bug">Ciclo de Bug</a>
+    <a href="#comparativa">Diferenciadores</a>
+    <a href="#demo">Demo</a>
+    <a href="#evidencias">Evidencias</a>
+    <a href="#normas">Normas</a>
+    <a href="https://dev.azure.com/elyer-qasl/Practia-Demo/_build" target="_blank" rel="noopener" class="nav-ado" title="Abrir pipeline en Azure DevOps">Azure DevOps</a>
+  </nav>
+  <div class="client-mark">
+    <div class="client-label">
+      Propuesta para<br><b>UPM · Forestal Oriental</b>
+    </div>
+    <div class="client-text">UPM</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>
+      <span class="accent-r">Propuesta de Automatización</span>
+      <br>
+      Complemento al documento de <span class="accent-g">Estrategia de Practia</span>
+    </h1>
+    <p class="lead">
+      Esta propuesta se construye sobre la <b>Estrategia de Pruebas Zendra · UPM</b>
+      versión 1.4 de Practia (autoría Karina Salinas y Yadira Ramos · Abril 2026).
+      La <b>cumple en su totalidad</b> y le suma <b>capacidades técnicas y
+      metodológicas</b> que la convierten en una fábrica de pruebas auditable,
+      predictiva y escalable a los 9 módulos del proyecto plurianual. Una vez
+      aprobada, esta propuesta se integra al documento original de Practia como
+      capítulo de automatización extendida.
+    </p>
+    <div class="hero-meta">
+      <div class="item"><b>Elyer Gregorio Maldonado</b><span>Senior QA Automation Engineer · Practia Uruguay</span></div>
+      <div class="item"><b>Karina Salinas</b><span>Líder Senior QA Automation Engineer · Practia Uruguay</span></div>
+      <div class="item"><b>Cliente</b><span>UPM Forestal Oriental · Bioforest Renewal / Zendra</span></div>
+      <div class="item"><b>Documento base</b><span><a href="Practia - Propuesta Técnica - UPM - ITT Bioforest Renewal_v014.1.pdf" target="_blank">Practia · Propuesta Técnica UPM · ITT Bioforest Renewal v014.1 (PDF)</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KPI BAR -->
+<div class="kpi-bar">
+  <div class="kpi"><div class="num">7+1</div><div class="lbl">Capas de prueba<br>+ 1 opcional · 1 transversal</div></div>
+  <div class="kpi"><div class="num">5</div><div class="lbl">Anclas QASL<br>objetivas y auditables</div></div>
+  <div class="kpi"><div class="num">8+</div><div class="lbl">Normas internacionales<br>aplicadas y citadas</div></div>
+  <div class="kpi"><div class="num">9</div><div class="lbl">Módulos plurianual<br>cubiertos por la fábrica</div></div>
+  <div class="kpi"><div class="num">87,8%</div><div class="lbl">Aprobación demostrada<br>en pipeline Azure DevOps</div></div>
+  <div class="kpi"><div class="num">72 h</div><div class="lbl">Activación tras<br>recibir los accesos</div></div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+<!-- ════════════ CONTEXTO ════════════ -->
+<section class="block" id="contexto">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Contexto del proyecto</div>
+    <div class="sec-title">
+      UPM Zendra · Construcción plurianual del Sistema de Recursos Empresariales forestal
+      <small>10 procesos · 9 módulos · 3 fases</small>
+    </div>
+    <p class="sec-lead">
+      El proyecto <b>construye</b> el nuevo Sistema Zendra desde cero (enfoque
+      Greenfield) y lo entrega módulo por módulo en reemplazo del Sistema Bioforest
+      (heredado, en producción). La construcción es modular y dura años; ambos sistemas
+      conviven en producción durante toda la transición. La superficie de pruebas crece
+      con cada módulo nuevo entregado, lo que hace estructural contar con una fábrica
+      de Aseguramiento de Calidad replicable.
+    </p>
+  </div>
+
+  <div class="two-col">
+    <div class="col">
+      <h3>Los 10 procesos forestales que soporta Zendra</h3>
+      <p>La cadena de valor forestal de UPM Forestal Oriental, mapeada al nuevo Sistema de Recursos Empresariales:</p>
+      <ul>
+        <li><b>Planeamiento</b> — diseño del ciclo forestal a 10 años</li>
+        <li><b>Investigación y Desarrollo</b> — genética, ensayos, mejora</li>
+        <li><b>Vivero</b> — producción y trazabilidad de plantines</li>
+        <li><b>Silvicultura</b> — plantación, manejo, raleo, fertilización</li>
+        <li><b>Inventario</b> — medición forestal y estimación de volúmenes</li>
+        <li><b>Cosecha</b> — operaciones de tala, picos estacionales marzo-mayo</li>
+        <li><b>Logística</b> — transporte desde monte a 2 plantas industriales</li>
+        <li>Soporte: <b>Caminería</b>, <b>Patrimonio</b>, <b>Comercial</b></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Estado de los módulos en el proyecto</h3>
+      <p>Nomenclatura interna del equipo Practia:</p>
+      <ul>
+        <li>
+          <b>Módulo 0 · Migración Bioforest → Zendra</b><br>
+          Carga de datos del Sistema heredado al nuevo Sistema. La capa SQL del modelo
+          propuesto cubre la validación de comparación cross-base.
+        </li>
+        <li>
+          <b>Módulo 1 · Planeamiento</b><br>
+          En desarrollo activo. Análisis de Arquitectura desde Swagger ya ejecutado sobre
+          la interfaz <i>Geographic API</i> de este módulo. Hallazgos documentados en
+          informe firmado según norma ISO/IEC/IEEE 29119-3.
+        </li>
+        <li>
+          <b>Módulos 2 al 8</b><br>
+          Comercial, Cosecha, Silvicultura, Vivero, Inventario, Logística, Caminería y
+          Patrimonio. Plurianual en 3 fases.
+        </li>
+      </ul>
+      <div class="callout">
+        <b>Coexistencia obligatoria:</b> Bioforest y Zendra estarán activos en producción
+        durante toda la construcción y los cortes de cada módulo a Zendra. La validación
+        cross-base de datos es una capacidad estructural del modelo propuesto.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 5 ANCLAS ════════════ -->
+<section class="block" id="anclas">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pilar 1 · Metodología</div>
+    <div class="sec-title">
+      Las 5 Anclas QASL · Criterios objetivos para decisiones del Aseguramiento de Calidad
+      <small>Pública en <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">QA Shift-Left Methodology</a></small>
+    </div>
+    <p class="sec-lead">
+      Cinco anclas objetivas que estandarizan las decisiones clave del Aseguramiento de
+      Calidad: qué automatizar, cómo clasificar defectos, cómo estimar el esfuerzo,
+      qué umbrales medir en pruebas no funcionales y cuándo un hallazgo es defecto o es
+      observación pendiente de definición. Cada ancla se documenta dentro del Plan
+      Maestro de Pruebas del módulo correspondiente.
+    </p>
+  </div>
+
+  <div class="grid-cards">
+    <div class="card red">
+      <h3><span class="num">1</span> Valor · Costo · Riesgo ≥ 9</h3>
+      <p>
+        Decide objetivamente qué Historia de Usuario se automatiza. Fórmula:
+        <b>VCR = Valor + Costo + (Probabilidad × Impacto)</b>. Escala 3 a 15.
+        Si el total es 9 o más, entra a regresión automatizada; menor, queda manual.
+      </p>
+      <span class="badge norm">ISTQB v4 · ISO/IEC/IEEE 29148</span>
+      <div class="callout" style="margin-top: 10px; padding: 8px 12px; font-size: .82rem;">
+        Ejemplo: Historia de Usuario Login → Valor 3 + Costo 2 + (Prob 3 × Imp 2 = 6) = <b>11 → Automatizar</b>
+      </div>
+    </div>
+    <div class="card blue">
+      <h3><span class="num">2</span> Severidad · Prioridad · Tipo</h3>
+      <p>
+        <b>Severidad</b> la pone el Aseguramiento de Calidad (técnico, no negociable).
+        <b>Prioridad</b> la pone el Dueño de Producto (negocio). <b>Tipo</b> según norma
+        ISO/IEC/IEEE 29119-3 (Funcional, Interfaz, Rendimiento, Seguridad, Datos,
+        Ambiente, Requisito).
+      </p>
+      <span class="badge norm">ISTQB v4 · ISO/IEC/IEEE 29119-3</span>
+      <div class="callout" style="margin-top: 10px; padding: 8px 12px; font-size: .82rem;">
+        Regla práctica para Severidad: <i>"¿El usuario puede completar la tarea?"</i>
+      </div>
+    </div>
+    <div class="card purple">
+      <h3><span class="num">3</span> Anclas de Story Points</h3>
+      <p>
+        Escala Fibonacci (1, 2, 3, 5, 8, 13) con Historia de Usuario ancla concreta por
+        nivel. Regla: si una Historia llega a 13 puntos → <b>se divide antes del Sprint</b>,
+        no se estima. Asegura que "mediano" signifique lo mismo para todo el equipo.
+      </p>
+      <span class="badge norm">ISTQB v4 · Agile · Planning Poker</span>
+    </div>
+    <div class="card orange">
+      <h3><span class="num">4</span> Acuerdos de Nivel de Servicio (SLA) firmados</h3>
+      <p>
+        Un <b>Acuerdo de Nivel de Servicio</b> (en inglés <i>Service Level Agreement</i>,
+        abreviado <b>SLA</b>) es el umbral cuantitativo de una propiedad no funcional que
+        el cliente firma como aceptable. Los umbrales de pruebas no funcionales
+        (rendimiento, disponibilidad, tiempo de respuesta) se acuerdan con el cliente y
+        se documentan en el Plan Maestro de Pruebas. Si un umbral no está firmado, no se
+        mide.
+      </p>
+      <span class="badge norm">ISTQB v4 · ISO/IEC 25010</span>
+      <div class="callout" style="margin-top: 10px; padding: 8px 12px; font-size: .82rem;">
+        Firmar el umbral con el cliente convierte cualquier reclamo posterior en una
+        conversación basada en un contrato escrito.
+      </div>
+    </div>
+    <div class="card yellow">
+      <h3><span class="num">5</span> Observación vs Defecto</h3>
+      <p>
+        Si no hay Criterio de Aceptación documentado <b>+</b> Acuerdo de Nivel de Servicio
+        firmado que el hallazgo incumpla, no se registra como defecto: se registra como
+        <b>observación pendiente de definición</b>. Encuadra la conversación entre
+        Aseguramiento de Calidad y Desarrollo dentro de un marco de evidencia formal.
+      </p>
+      <span class="badge norm">ISTQB v4 · Gobernanza</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ESTIMACIONES ════════════ -->
+<section class="block" id="estimaciones">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pilar 2 · Estimaciones</div>
+    <div class="sec-title">
+      Tres tablas ancla para estimar de forma consistente
+      <small>Story Points · Valor-Costo-Riesgo · Severidad-Prioridad</small>
+    </div>
+    <p class="sec-lead">
+      Cada Historia de Usuario que entra al backlog atraviesa las tres tablas ancla en
+      el Planning Poker. El resultado queda documentado dentro de la propia Historia,
+      es auditable, y elimina la variabilidad entre estimadores.
+    </p>
+  </div>
+
+  <div class="est-grid">
+    <div class="est-card">
+      <h3>Anclas de Story Points · Fibonacci</h3>
+      <p style="font-size: .85rem; color: var(--p-muted);">Cada nivel viene con una Historia ejemplo del propio proyecto, para garantizar interpretación común.</p>
+      <table>
+        <thead>
+          <tr><th>SP</th><th>Esfuerzo</th><th>Tipo de funcionalidad</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="center">1</td><td>≈ 4 h</td><td>Cambio cosmético, sin lógica</td></tr>
+          <tr><td class="center">2</td><td>≈ 8 h</td><td>Mostrar dato simple desde Interfaz existente</td></tr>
+          <tr><td class="center">3</td><td>≈ 16 h</td><td>Formulario con validación básica + guardado</td></tr>
+          <tr><td class="center">5</td><td>≈ 32 h</td><td>CRUD medio, validaciones múltiples, lógica moderada</td></tr>
+          <tr><td class="center">8</td><td>≈ 64 h</td><td>CRUD complejo, varias integraciones</td></tr>
+          <tr><td class="center">13</td><td>&gt; 96 h</td><td><b>Dividir antes del Sprint</b></td></tr>
+        </tbody>
+      </table>
+      <div class="callout norm" style="margin-top: 14px; font-size: .82rem;">
+        Respaldo: <b>ISTQB v4</b> · prácticas <b>Agile</b> · técnica <b>Planning Poker</b>.
+        <br><a href="ANCLAS_STORY_POINTS.html" target="_blank">→ Ver documento completo de Anclas de Story Points</a>
+      </div>
+    </div>
+
+    <div class="est-card">
+      <h3>Estimación Valor · Costo · Riesgo</h3>
+      <p style="font-size: .85rem; color: var(--p-muted);">Decide si la Historia entra a regresión automatizada o queda manual.</p>
+      <table>
+        <thead>
+          <tr><th>Métrica</th><th>Escala</th><th>Qué representa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>V</b> Valor</td><td class="center">1-3</td><td>Beneficio de negocio</td></tr>
+          <tr><td><b>C</b> Costo</td><td class="center">1-3</td><td>Costo de la prueba manual por ciclo</td></tr>
+          <tr><td><b>P</b> Probabilidad</td><td class="center">1-3</td><td>Probabilidad de falla en producción</td></tr>
+          <tr><td><b>I</b> Impacto</td><td class="center">1-3</td><td>Gravedad si la falla ocurre</td></tr>
+          <tr><td><b>R</b> Riesgo</td><td class="center">1-9</td><td>R = P × I</td></tr>
+          <tr><td><b>VCR</b> Total</td><td class="center">3-15</td><td>VCR = V + C + R</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top: 14px; font-size: .82rem;">
+        <b>Regla de decisión:</b> VCR ≥ 9 → <b>Automatizar y entra a regresión</b> · VCR &lt; 9 → Manual
+        <br><a href="https://e-gregorio.github.io/qa-shiftleft-methodology/05_Guias/guia-estimacion-vcr.html" target="_blank">→ Ver guía completa de Estimación VCR en la metodología pública</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="est-grid" style="margin-top: 16px;">
+    <div class="est-card">
+      <h3>Anclas de Severidad de defectos</h3>
+      <p style="font-size: .85rem; color: var(--p-muted);">Regla práctica: <i>"¿El usuario puede completar la tarea?"</i> · La define el Aseguramiento de Calidad.</p>
+      <table>
+        <thead>
+          <tr><th>Severidad</th><th>Criterio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Bloqueante</b></td><td>Impide continuar, sin alternativa</td></tr>
+          <tr><td><b>Alta</b></td><td>Función central rota, con alternativa</td></tr>
+          <tr><td><b>Media</b></td><td>Funciona pero con degradación o incumple requisito no funcional</td></tr>
+          <tr><td><b>Baja</b></td><td>Cosmético, no afecta la operación</td></tr>
+        </tbody>
+      </table>
+      <div class="callout norm" style="margin-top: 14px; font-size: .82rem;">
+        Respaldo: <b>IEEE 1044-2009</b> · <b>ISO/IEC 25010:2011</b> · <b>ISTQB v4</b> · <b>ISO/IEC/IEEE 29119-3</b>.
+        <br><a href="ANCLAS_SEVERIDAD.html" target="_blank">→ Ver documento completo de Anclas de Severidad</a>
+      </div>
+    </div>
+
+    <div class="est-card">
+      <h3>Anclas de Prioridad de defectos</h3>
+      <p style="font-size: .85rem; color: var(--p-muted);">Cuándo se corrige · La define el Dueño de Producto.</p>
+      <table>
+        <thead>
+          <tr><th>Prioridad</th><th>Cuándo se corrige</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>P1</b></td><td>Inmediato — entra al sprint actual</td></tr>
+          <tr><td><b>P2</b></td><td>Antes del Sprint Review</td></tr>
+          <tr><td><b>P3</b></td><td>Próximo sprint (backlog priorizado)</td></tr>
+          <tr><td><b>P4</b></td><td>Cuando haya capacidad</td></tr>
+        </tbody>
+      </table>
+      <div class="callout norm" style="margin-top: 14px; font-size: .82rem;">
+        Respaldo: <b>ISTQB v4</b> · <b>ISO/IEC/IEEE 29119-3</b> (Test Documentation).
+        <br><a href="ANCLAS_SEVERIDAD_PRIORIDAD.html" target="_blank">→ Ver documento completo de Anclas de Severidad y Prioridad</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ MODELO DE 7 CAPAS ════════════ -->
+<section class="block" id="capas">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pilar 3 · Modelo técnico</div>
+    <div class="sec-title">
+      Arquitectura de Capas · 7 capas + 1 opcional + 1 transversal
+      <small>Norma ISTQB v4 · Niveles y Tipos de Prueba</small>
+    </div>
+    <p class="sec-lead">
+      Cada capa cubre una dimensión específica de la calidad. Se organizan en
+      <b>tres niveles temporales</b>: antes del desarrollo (Pruebas Estáticas), durante
+      el desarrollo (Pruebas Dinámicas funcionales y no funcionales), y una capa
+      transversal de Integridad de Datos que aplica sobre todas. Cada capa cita la
+      norma o estándar internacional que la respalda.
+    </p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura de capas de prueba">
+      <defs>
+        <linearGradient id="g-static" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0E7C7B"/><stop offset="1" stop-color="#085A59"/></linearGradient>
+        <linearGradient id="g-e2e"    x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2d7a4f"/><stop offset="1" stop-color="#1e5a39"/></linearGradient>
+        <linearGradient id="g-api"    x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#42a5f5"/><stop offset="1" stop-color="#2978b5"/></linearGradient>
+        <linearGradient id="g-perf"   x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff7043"/><stop offset="1" stop-color="#bf4a25"/></linearGradient>
+        <linearGradient id="g-sec"    x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e8003d"/><stop offset="1" stop-color="#a00029"/></linearGradient>
+        <linearGradient id="g-int"    x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ba68c8"/><stop offset="1" stop-color="#7e3f8f"/></linearGradient>
+        <linearGradient id="g-obs"    x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5e8cd1"/><stop offset="1" stop-color="#3d5fa1"/></linearGradient>
+        <linearGradient id="g-llm"    x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9a6fc8"/><stop offset="1" stop-color="#6a3f9e"/></linearGradient>
+        <linearGradient id="g-sql"    x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffd54f"/><stop offset="1" stop-color="#bf9d3b"/></linearGradient>
+      </defs>
+
+      <!-- TITLE -->
+      <text x="640" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">Arquitectura QASL Framework · 7 capas + 1 opcional + 1 transversal</text>
+      <text x="640" y="52" text-anchor="middle" font-size="11" fill="#8a8a8a">Antes / Durante / Salida · Cada capa cita la norma que la respalda</text>
+
+      <!-- ────── NIVEL 1: ANTES DEL DESARROLLO ────── -->
+      <rect x="40" y="80" width="1200" height="120" rx="10" fill="rgba(14,124,123,.08)" stroke="rgba(14,124,123,.45)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="60" y="105" font-size="11" font-weight="700" fill="#0E7C7B" letter-spacing="2">ANTES DEL DESARROLLO · PRUEBAS ESTÁTICAS</text>
+
+      <rect x="440" y="120" width="400" height="65" rx="8" fill="url(#g-static)" stroke="#16a8a6" stroke-width="1"/>
+      <text x="640" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">CAPA 0 · Pruebas Estáticas</text>
+      <text x="640" y="161" text-anchor="middle" font-size="10" fill="#c8ecec">Python + PostgreSQL · Mapeo Reglas de Negocio → Criterios de Aceptación</text>
+      <text x="640" y="176" text-anchor="middle" font-size="10" fill="#a8d8d8">Detecta gaps · Genera HU actualizada · Trazabilidad HU→TS→PRC→TC</text>
+
+      <!-- Conector descendente -->
+      <line x1="640" y1="200" x2="640" y2="230" stroke="#888" stroke-width="2"/>
+      <polygon points="635,228 645,228 640,238" fill="#888"/>
+
+      <rect x="500" y="240" width="280" height="42" rx="8" fill="#2b2b2b" stroke="#e8003d" stroke-width="1.5"/>
+      <text x="640" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Historia de Usuario aprobada</text>
+      <text x="640" y="275" text-anchor="middle" font-size="10" fill="#bbb">+ Casos de Prueba derivados</text>
+
+      <!-- ────── NIVEL 2: DURANTE EL DESARROLLO ────── -->
+      <rect x="40" y="305" width="1200" height="240" rx="10" fill="rgba(227,6,19,.04)" stroke="rgba(227,6,19,.3)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="60" y="328" font-size="11" font-weight="700" fill="#e8003d" letter-spacing="2">DURANTE EL DESARROLLO · PRUEBAS DINÁMICAS</text>
+
+      <!-- 6 cajas en grilla 3x2 -->
+      <!-- Fila 1: Capas 1, 2, 3 -->
+      <rect x="65" y="350" width="200" height="80" rx="8" fill="url(#g-e2e)" stroke="#4caf50" stroke-width="1"/>
+      <text x="165" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CAPA 1 · End-to-End</text>
+      <text x="165" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Funcional Caja Negra</text>
+      <text x="165" y="406" text-anchor="middle" font-size="10" fill="#d0e8d8">Playwright + TypeScript</text>
+      <text x="165" y="420" text-anchor="middle" font-size="9" fill="#a8d8b8">3 motores de navegador</text>
+
+      <rect x="285" y="350" width="200" height="80" rx="8" fill="url(#g-api)" stroke="#42a5f5" stroke-width="1"/>
+      <text x="385" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CAPA 2 · Contrato</text>
+      <text x="385" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">de Interfaz</text>
+      <text x="385" y="406" text-anchor="middle" font-size="10" fill="#cce4f5">Newman + Postman</text>
+      <text x="385" y="420" text-anchor="middle" font-size="9" fill="#a0c8e6">CRUD completo · Aserciones</text>
+
+      <rect x="505" y="350" width="200" height="80" rx="8" fill="url(#g-perf)" stroke="#ff7043" stroke-width="1"/>
+      <text x="605" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CAPA 3 · Rendimiento</text>
+      <text x="605" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">k6 · Grafana Labs</text>
+      <text x="605" y="406" text-anchor="middle" font-size="10" fill="#f5d0c2">Carga · Estrés · Spike</text>
+      <text x="605" y="420" text-anchor="middle" font-size="9" fill="#d0a08a">Soak · Breakpoint</text>
+
+      <rect x="725" y="350" width="200" height="80" rx="8" fill="url(#g-sec)" stroke="#e8003d" stroke-width="1"/>
+      <text x="825" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CAPA 4 · Seguridad</text>
+      <text x="825" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Dinámica</text>
+      <text x="825" y="406" text-anchor="middle" font-size="10" fill="#f5c2cc">OWASP ZAP · Baseline</text>
+      <text x="825" y="420" text-anchor="middle" font-size="9" fill="#d08a96">Cabeceras · Auth · Cookies</text>
+
+      <rect x="945" y="350" width="200" height="80" rx="8" fill="url(#g-int)" stroke="#ba68c8" stroke-width="1"/>
+      <text x="1045" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CAPA 5 · Integración</text>
+      <text x="1045" y="388" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">entre Sistemas</text>
+      <text x="1045" y="406" text-anchor="middle" font-size="10" fill="#ecd0f0">Captura HAR + análisis</text>
+      <text x="1045" y="420" text-anchor="middle" font-size="9" fill="#c8a0d0">Propagación entre sistemas</text>
+
+      <!-- Fila 2: Capa 6 ancha (sin opcional) -->
+      <rect x="65" y="445" width="640" height="80" rx="8" fill="url(#g-obs)" stroke="#5e8cd1" stroke-width="1"/>
+      <text x="385" y="467" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CAPA 6 · Prueba Funcional de Sistema End-to-End</text>
+      <text x="385" y="483" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">con Observabilidad de Interfaz Integrada</text>
+      <text x="385" y="501" text-anchor="middle" font-size="10" fill="#d0dcf0">Playwright + captura pasiva HTTP · Análisis de Valor Límite + Particiones de Equivalencia</text>
+      <text x="385" y="516" text-anchor="middle" font-size="9" fill="#a8b8d8">Reporte HTML bilingüe · video MP4 · capturas por zona · enfoque dual Interfaz de Usuario + Interfaz de Programación</text>
+
+      <!-- Capa 7 opcional -->
+      <rect x="725" y="445" width="420" height="80" rx="8" fill="url(#g-llm)" stroke="#9a6fc8" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="935" y="467" text-anchor="middle" font-size="11" font-weight="700" fill="#ffd54f">CAPA 7 · OPCIONAL (cuando aplique)</text>
+      <text x="935" y="485" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Seguridad para Modelos de Lenguaje Grande</text>
+      <text x="935" y="503" text-anchor="middle" font-size="10" fill="#e0d0f0">Garak + OWASP Top 10 para LLM</text>
+      <text x="935" y="517" text-anchor="middle" font-size="9" fill="#c8a8e0">Jailbreaks · inyección de prompts · fuga de datos del modelo</text>
+
+      <!-- ────── CAPA SQL TRANSVERSAL ────── -->
+      <line x1="40" y1="580" x2="1240" y2="580" stroke="#ffd54f" stroke-width="1" stroke-dasharray="6 4"/>
+      <rect x="280" y="562" width="720" height="46" rx="8" fill="url(#g-sql)" stroke="#ffe082" stroke-width="1"/>
+      <text x="640" y="582" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a">CAPA TRANSVERSAL · Integridad de Datos SQL</text>
+      <text x="640" y="598" text-anchor="middle" font-size="10" font-weight="500" fill="#3a2a00">Norma ISO/IEC 25012 · Completitud · Exactitud · Unicidad · Precisión · Consistencia · Conformidad</text>
+
+      <!-- ────── SALIDA ────── -->
+      <line x1="640" y1="608" x2="640" y2="640" stroke="#888" stroke-width="2"/>
+      <polygon points="635,638 645,638 640,648" fill="#888"/>
+
+      <rect x="380" y="650" width="520" height="50" rx="8" fill="#161616" stroke="#4caf50" stroke-width="2"/>
+      <text x="640" y="673" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">SALIDA · Reporte consolidado en Azure DevOps</text>
+      <text x="640" y="690" text-anchor="middle" font-size="10" fill="#a8d8b8">Pestaña Tests · Allure · Quality Dashboard · Artefactos descargables</text>
+    </svg>
+    <div class="diagram-caption">
+      Las capas se ejecutan en una sola tubería de Azure DevOps con limpieza de datos al
+      final (Teardown). Producen un único Índice de Calidad ejecutivo. La Capa 7 se
+      activa solo cuando el módulo incorpora Modelos de Lenguaje Grande.
+    </div>
+  </div>
+
+  <div class="evidence">
+    <a href="5-capas-pipeline.png" target="_blank" rel="noopener">
+      <img src="5-capas-pipeline.png" loading="lazy" alt="Las 5 capas dinámicas ejecutándose dentro del pipeline de Azure DevOps">
+    </a>
+    <div class="evidence-caption">
+      <b>Evidencia real del pipeline:</b> Las 5 capas dinámicas (End-to-End, Contrato de
+      Interfaz, Rendimiento, Seguridad, Integración) ejecutándose dentro del pipeline de
+      Azure DevOps de la demo. Haga clic para ampliar.
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top: 20px;">
+    <h4>Quality Dashboard · Las 5 capas consolidadas en una sola vista</h4>
+    <p>
+      El Quality Dashboard ejecutivo reúne en un único Índice de Calidad ponderado los
+      resultados de las 5 capas dinámicas del modelo (End-to-End, Contrato de Interfaz,
+      Rendimiento, Seguridad Dinámica, Integración) más los hallazgos de la capa SQL
+      transversal. Se publica como pestaña navegable dentro de Azure DevOps.
+    </p>
+
+    <div style="margin-top: 14px; padding: 12px 16px; background: rgba(66,165,245,.08); border-left: 3px solid #42a5f5; border-radius: 4px;">
+      <div style="font-weight: 700; font-size: .92rem; margin-bottom: 8px; color: #42a5f5; letter-spacing: .5px;">
+        REPORTES DE LA DEMO · acceso directo a cada artefacto publicado
+      </div>
+      <ul style="margin: 0; padding-left: 20px; line-height: 1.85; font-size: .92rem;">
+        <li>
+          <a href="dashboard-tridente.html" target="_blank" style="font-weight: 700;">→ Quality Dashboard · 5 capas consolidadas</a>
+          <span style="color: #888; font-size: .85rem;">· Índice de Calidad ponderado</span>
+        </li>
+        <li>
+          <a href="allure-report/index.html" target="_blank" style="font-weight: 700;">→ Reporte Allure del Tridente · vista navegable</a>
+          <span style="color: #888; font-size: .82rem;">· si carga vacío en local (limitación Allure sobre <code>file://</code>), ver el publicado en Azure DevOps</span>
+        </li>
+        <li>
+          <a href="qasl-test-report.html" target="_blank" style="font-weight: 700;">→ Reporte HTML Funcional E2E + Observabilidad</a>
+          <span style="color: #888; font-size: .85rem;">· bilingüe + capturas + log de peticiones</span>
+        </li>
+        <li>
+          <a href="newman-report.html" target="_blank" style="font-weight: 700;">→ Reporte Newman · Contrato de Interfaz (Postman)</a>
+          <span style="color: #888; font-size: .85rem;">· capa 2 · validación de endpoints REST</span>
+        </li>
+        <li>
+          <a href="k6-report.html" target="_blank" style="font-weight: 700;">→ Reporte k6 · Rendimiento (5 perfiles)</a>
+          <span style="color: #888; font-size: .85rem;">· capa 3 · Carga, Estrés, Spike, Soak, Breakpoint</span>
+        </li>
+        <li>
+          <a href="zap-report.html" target="_blank" style="font-weight: 700;">→ Reporte OWASP ZAP · Seguridad Dinámica</a>
+          <span style="color: #888; font-size: .85rem;">· capa 4 · escaneo Baseline pasivo</span>
+        </li>
+        <li>
+          <a href="integration-report-adops.html" target="_blank" style="font-weight: 700;">→ Reporte de Integración HAR (HTTP Archive)</a>
+          <span style="color: #888; font-size: .85rem;">· capa 5 · grafo dinámico de propagación entre sistemas</span>
+        </li>
+        <li>
+          <a href="Data-Migration-Testing.html" target="_blank" style="font-weight: 700;">→ Reporte Data Migration Testing (Capa SQL transversal)</a>
+          <span style="color: #888; font-size: .85rem;">· verificación ISO/IEC 25012 sobre la base destino</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tarjetas detalle por capa -->
+  <div class="grid-cards" style="margin-top: 24px;">
+    <div class="card teal">
+      <h3><span class="num">0</span> Pruebas Estáticas</h3>
+      <p>
+        <b>Antes del desarrollo</b>. Lee la Historia de Usuario del Analista Funcional,
+        mapea cada Regla de Negocio hacia sus Criterios de Aceptación validando
+        cobertura mínima de un criterio positivo y uno negativo. Detecta gaps por
+        severidad. Genera Historia actualizada y trazabilidad completa.
+      </p>
+      <span class="badge norm">ISTQB v4 (Static Testing) · ISO/IEC/IEEE 29119-3 · 29148</span>
+    </div>
+    <div class="card">
+      <h3><span class="num">1</span> End-to-End Funcional Caja Negra</h3>
+      <p>
+        Flujo de usuario completo en la Interfaz Gráfica. Multi-navegador
+        (Chromium, WebKit, Firefox). Sin observabilidad interna.
+      </p>
+      <span class="badge norm">ISTQB v4 §2.2 · ISO/IEC 25010 (Functional Suitability)</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="allure-report/index.html" target="_blank">Ver Reporte Allure del Tridente →</a>
+      </p>
+    </div>
+    <div class="card blue">
+      <h3><span class="num">2</span> Contrato de Interfaz de Programación</h3>
+      <p>
+        Valida cada endpoint del backend: códigos HTTP, esquema de respuesta, ciclo
+        CRUD completo, Acuerdo de Nivel de Servicio de latencia. Ejecutable en
+        Integración Continua independiente del Sistema completo.
+      </p>
+      <span class="badge norm">ISTQB v4 · OpenAPI</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="newman-report.html" target="_blank">Ver Reporte Newman →</a>
+      </p>
+    </div>
+    <div class="card orange">
+      <h3><span class="num">3</span> Pruebas de Rendimiento</h3>
+      <p>
+        Una sola herramienta cubre 5 perfiles: <b>Carga</b>, <b>Estrés</b>,
+        <b>Spike (Pico)</b>, <b>Soak (Resistencia)</b>, <b>Breakpoint (Límite)</b>.
+        Resultado evaluado contra los Acuerdos de Nivel de Servicio firmados por módulo.
+      </p>
+      <span class="badge norm">ISO/IEC 25010 (Performance Efficiency)</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="k6-report.html" target="_blank">Ver Reporte k6 →</a>
+      </p>
+    </div>
+    <div class="card red">
+      <h3><span class="num">4</span> Seguridad Dinámica</h3>
+      <p>
+        Escaneo Baseline pasivo, no intrusivo, sobre la aplicación desplegada en el
+        ambiente. Detecta cabeceras de seguridad ausentes, fallos de autenticación,
+        autorización débil, fuga de información, configuración insegura.
+      </p>
+      <span class="badge norm">OWASP API Security Top 10 · ISO/IEC 25010 (Security)</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="zap-report.html" target="_blank">Ver Reporte OWASP ZAP →</a>
+      </p>
+    </div>
+    <div class="card purple">
+      <h3><span class="num">5</span> Pruebas de Integración entre Sistemas</h3>
+      <p>
+        Durante una corrida End-to-End se captura el archivo <b>HAR (HTTP Archive)</b>.
+        Un análisis dinámico de propagación reconstruye el grafo real de integración:
+        cuando un valor nace en la respuesta del sistema A y reaparece en la petición
+        al sistema B, se confirma una integración real probada con dato vivo.
+      </p>
+      <span class="badge norm">ISTQB v4 (System Integration) · ISO/IEC 25010 (Interoperability) · 29119-4 (Data Flow)</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="integration-report-adops.html" target="_blank">Ver Reporte de Integración →</a>
+      </p>
+    </div>
+    <div class="card blue">
+      <h3><span class="num">6</span> Funcional E2E con Observabilidad de Interfaz</h3>
+      <p>
+        <b>Prueba de Sistema</b> (ISTQB CTFL v4 §2.2) con alcance End-to-End y
+        enfoque dual: pruebas de Interfaz de Usuario + observabilidad pasiva de cada
+        petición y respuesta HTTP. Aplica <b>Análisis de Valor Límite</b> y
+        <b>Particiones de Equivalencia</b>. Genera Reporte HTML bilingüe, video MP4 HD,
+        capturas por zona.
+      </p>
+      <span class="badge norm">ISTQB v4 §2.2 + §2.3 · ISO/IEC 25010 §4.1.1 · 29119-4</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="qasl-test-report.html" target="_blank">Ver Reporte HTML →</a> ·
+        <a href="qasl-test-run.mp4" target="_blank">Ver Video MP4 (2:24) →</a>
+      </p>
+    </div>
+    <div class="card purple">
+      <h3><span class="num">7</span> Seguridad para Modelos de Lenguaje Grande · OPCIONAL</h3>
+      <p>
+        Solo cuando un módulo incorpore asistentes conversacionales o agentes
+        generativos. Escanea jailbreaks, inyección de prompts, fuga de datos del
+        modelo, alucinaciones inducidas. Herramientas: Garak (open source) y OWASP
+        Top 10 específico para Modelos de Lenguaje Grande.
+      </p>
+      <span class="badge norm">OWASP Top 10 for Large Language Model Applications</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="AI-Security-Assessment-Google-Gemini-2026-02-16.pdf" target="_blank">Ver Evaluación de Seguridad sobre Google Gemini (Garak) →</a>
+      </p>
+    </div>
+    <div class="card yellow">
+      <h3>★ Capa Transversal · Integridad de Datos SQL</h3>
+      <p>
+        Aplica sobre cualquier capa funcional. Especialmente crítica para la
+        <b>migración Bioforest → Zendra</b>: conteo, comparación campo a campo,
+        duplicados, truncamientos, integridad referencial, reglas de transformación.
+      </p>
+      <span class="badge norm">ISO/IEC 25012 (Calidad de Datos)</span>
+      <p style="margin-top: 10px; font-size: .82rem;">
+        <a href="Data-Migration-Testing.html" target="_blank">Ver Reporte Data Migration Testing →</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CAPA 0 PRUEBAS ESTÁTICAS · detalle ════════════ -->
+<section class="block" id="estatica">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pilar 4 · Capa 0 en detalle</div>
+    <div class="sec-title">
+      Pruebas Estáticas · Detectar defectos antes del desarrollo
+      <small>Norma ISTQB v4 · Static Testing · ISO/IEC/IEEE 29119-3 · 29148</small>
+    </div>
+    <p class="sec-lead">
+      Las Pruebas Estáticas operan <b>antes</b> que cualquier línea de código se
+      escriba. Toman como entrada la Historia de Usuario elaborada por el Analista
+      Funcional y verifican que <b>cada Regla de Negocio tenga al menos un Criterio de
+      Aceptación positivo y un Criterio negativo</b>, expresados en formato Gherkin.
+      Es el primer punto de control de calidad — y el más barato del ciclo.
+    </p>
+  </div>
+
+  <div class="two-col">
+    <div class="col">
+      <h3>Flujo de la Capa 0</h3>
+      <ol style="padding-left: 18px; font-size: .9rem; line-height: 1.75;">
+        <li>El <b>Analista Funcional</b> entrega la Historia de Usuario en HTML formato ISTQB (Reglas de Negocio, escenarios Gherkin, alcance, Valor-Costo-Riesgo).</li>
+        <li>El motor en <b>Python</b> parsea la Historia y mapea cada Regla de Negocio hacia sus Criterios de Aceptación.</li>
+        <li>Valida la cobertura mínima: cada Regla debe tener al menos un Criterio positivo y un Criterio negativo.</li>
+        <li>Detecta brechas (gaps) por severidad: <b>Crítica</b>, <b>Alta</b>, <b>Media</b>, <b>Baja</b>.</li>
+        <li>Genera escenarios faltantes en formato Gherkin (Dado / Cuando / Entonces).</li>
+        <li>Persiste la trazabilidad completa en <b>PostgreSQL</b>: Historia → Test Suite (Positivos, Negativos, Seguridad) → Precondición → Caso de Prueba → Paso.</li>
+        <li>Calcula el Valor-Costo-Riesgo de cada Caso de Prueba mediante un trigger PostgreSQL.</li>
+        <li>Entrega 3 artefactos: Informe de Pruebas Estáticas, Historia de Usuario actualizada, métricas globales.</li>
+      </ol>
+    </div>
+    <div class="col">
+      <h3>Salidas y semáforo de cobertura</h3>
+      <p>El Informe de Pruebas Estáticas presenta un <b>semáforo de cobertura</b> según el porcentaje de Reglas de Negocio cubiertas:</p>
+      <ul style="padding-left: 18px;">
+        <li><span style="color: var(--u-green); font-weight: 700;">Verde · ≥ 80 %</span> — Historia aprobada para desarrollo</li>
+        <li><span style="color: #B07900; font-weight: 700;">Amarillo · 50 a 79 %</span> — Requiere revisión y completar Criterios</li>
+        <li><span style="color: var(--p-red); font-weight: 700;">Rojo · &lt; 50 %</span> — Bloquea desarrollo · acción inmediata del Analista Funcional</li>
+      </ul>
+      <div class="callout">
+        <b>Idempotencia:</b> el motor usa actualizaciones con conflicto controlado.
+        Permite re-ejecutar el análisis sobre la misma Historia sin duplicar registros.
+      </div>
+      <div class="callout norm">
+        <b>3 Suites generadas automáticamente por Historia:</b><br>
+        TS-01 Escenarios Positivos · TS-02 Escenarios Negativos · TS-03 Escenarios de Seguridad OWASP.
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top: 24px;">
+    <h4>Ejemplo real del análisis · Historia HU_REG_01 Registro de Nuevo Usuario</h4>
+    <p>
+      Para ver el flujo completo de la Capa 0 sobre una Historia real, abrí los dos
+      entregables del motor: el <b>Reporte de Análisis Estático</b> (detecta brechas,
+      mide cobertura por Regla de Negocio, sugiere escenarios faltantes con su norma
+      OWASP de respaldo) y la <b>Historia de Usuario actualizada</b> (el resultado
+      que vuelve al Analista Funcional con los Criterios de Aceptación agregados,
+      llevando la cobertura del 25 % al 100 %).
+      <br><br>
+      <a href="REPORTE_ANALISIS_ESTATICO.html" target="_blank" style="font-weight: 700;">
+        → Ver Reporte de Análisis Estático (HU_REG_01)
+      </a>
+      <br>
+      <a href="HU_REG_01_ACTUALIZADA.html" target="_blank" style="font-weight: 700;">
+        → Ver Historia de Usuario actualizada por el motor (HU_REG_01)
+      </a>
+    </p>
+  </div>
+</section>
+
+<!-- ════════════ INTEGRACIÓN ════════════ -->
+<section class="block" id="integracion">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pilar 5 · Capa 5 en detalle</div>
+    <div class="sec-title">
+      Pruebas de Integración entre Sistemas · Análisis dinámico por propagación
+      <small>Captura HAR + reconstrucción del grafo real</small>
+    </div>
+    <p class="sec-lead">
+      Una capacidad complementaria a las pruebas tradicionales de endpoint. Durante una
+      corrida End-to-End se captura todo el tráfico HTTP en un archivo <b>HAR (HTTP
+      Archive)</b>. Un motor de análisis dinámico reconstruye el grafo real de
+      integración mediante <b>propagación de valores</b>: cuando un valor (identificador,
+      token, clave) nace en la respuesta de un sistema y reaparece en la petición a
+      otro, se confirma una integración real probada con dato vivo, no inferida desde
+      documentación.
+    </p>
+  </div>
+
+  <div class="two-col">
+    <div class="col">
+      <h3>Qué descubre el análisis</h3>
+      <ul>
+        <li><b>Sistemas reales</b> que participan en un flujo de negocio</li>
+        <li><b>Integraciones probadas con datos vivos</b>, no asumidas</li>
+        <li><b>Cadenas de datos</b> de extremo a extremo entre sistemas</li>
+        <li><b>Capas de seguridad</b> detectadas: JSON Web Token, OAuth, cookies, captcha</li>
+        <li><b>Integraciones lentas o asíncronas</b> que pueden degradar el rendimiento</li>
+        <li><b>Módulos huérfanos</b> sin integración detectable</li>
+      </ul>
+      <div class="callout norm">
+        Respaldo: <b>ISTQB v4</b> (System Integration Testing + Dynamic Testing),
+        <b>ISO/IEC 25010</b> (Interoperability), <b>ISO/IEC/IEEE 29119-4</b>
+        (Data Flow Analysis aplicado en caja negra entre sistemas).
+      </div>
+    </div>
+    <div class="col">
+      <h3>Resultados demostrados sobre un dataset real</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+        <div style="background: var(--p-raised); padding: 12px; border-radius: 8px; border-left: 3px solid var(--c-purple);">
+          <div style="font-size: 1.6rem; font-weight: 800; color: var(--p-ink); font-family: 'Manrope', sans-serif; letter-spacing: -.02em;">208</div>
+          <div style="font-size: .76rem; color: var(--p-muted);">Sistemas detectados</div>
+        </div>
+        <div style="background: var(--p-raised); padding: 12px; border-radius: 8px; border-left: 3px solid var(--c-purple);">
+          <div style="font-size: 1.6rem; font-weight: 800; color: var(--p-ink); font-family: 'Manrope', sans-serif; letter-spacing: -.02em;">404</div>
+          <div style="font-size: .76rem; color: var(--p-muted);">Integraciones reales</div>
+        </div>
+        <div style="background: var(--p-raised); padding: 12px; border-radius: 8px; border-left: 3px solid var(--c-purple);">
+          <div style="font-size: 1.6rem; font-weight: 800; color: var(--p-ink); font-family: 'Manrope', sans-serif; letter-spacing: -.02em;">2.045</div>
+          <div style="font-size: .76rem; color: var(--p-muted);">Cadenas de datos rastreadas</div>
+        </div>
+        <div style="background: var(--p-raised); padding: 12px; border-radius: 8px; border-left: 3px solid var(--c-purple);">
+          <div style="font-size: 1.6rem; font-weight: 800; color: var(--p-ink); font-family: 'Manrope', sans-serif; letter-spacing: -.02em;">940</div>
+          <div style="font-size: .76rem; color: var(--p-muted);">Peticiones analizadas · 75,2 % éxito</div>
+        </div>
+      </div>
+      <p style="font-size: .84rem; color: var(--p-muted);">
+        Tipos de valor rastreados: 275 identificadores, 140 valores, 34 identificadores
+        únicos universales, 16 tokens de sesión.
+      </p>
+      <div class="callout">
+        <b>Aplicación en Módulo 1 Planeamiento:</b> Análisis de Arquitectura desde Swagger
+        ya ejecutado sobre la interfaz Geographic API → 12 entidades CRUD, 37 catálogos
+        externos, 4 niveles de profundidad. <a href="integration-report-adops.html" target="_blank">Ver Reporte de Pruebas de Integración</a>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CROSS-DB ════════════ -->
+<section class="block" id="crossdb">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Capa Transversal · Integridad de Datos SQL</div>
+    <div class="sec-title">
+      Validación de la Migración de Datos Bioforest → Zendra
+      <small>Norma ISO/IEC 25012:2008 · Calidad del Dato</small>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <h4>Mitigación del riesgo de inconsistencia de datos migrados</h4>
+    <p>
+      La Estrategia de Practia versión 1.4 identifica en su sección de Riesgos y
+      Contingencia la posibilidad de inconsistencia entre los datos del sistema fuente
+      Bioforest y el destino Zendra, y plantea como plan validar mapeos, reglas de
+      transformación, conteos, duplicados y truncamientos. La capa transversal de
+      Integridad de Datos SQL <b>materializa ese plan</b> en 6 validaciones
+      automatizadas, ejecutables como gate en el pipeline de cada módulo construido al
+      momento de su corte a producción.
+    </p>
+    <p style="margin-top: 12px;">
+      La capa funciona como <b>segundo par de ojos independiente</b> que complementa
+      la validación del equipo de migración. Es una práctica estándar recomendada por
+      ISO/IEC/IEEE 29119-3 cuando hay migración de datos involucrada en la transición
+      entre sistemas: dos equipos ejecutan comprobaciones independientes y reconcilian
+      los hallazgos, lo que vuelve la migración <b>auditable y trazable</b>.
+    </p>
+  </div>
+
+  <!-- 3 categorías de tablas en la transición Bioforest → Zendra -->
+  <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--p-ink); margin-top: 32px; margin-bottom: 14px;">
+    Las 3 categorías de tablas durante la transición plurianual
+  </h3>
+  <p style="font-size: .92rem; color: var(--p-text); margin-bottom: 16px; line-height: 1.7;">
+    Durante los 4-5 años del proyecto conviven tres escenarios de tablas en simultáneo.
+    La estrategia de validación se ajusta a cada uno:
+  </p>
+  <table class="cmp-table">
+    <thead>
+      <tr>
+        <th style="width: 26%;">Categoría</th>
+        <th class="col-orig" style="width: 36%;">Descripción</th>
+        <th class="col-prop" style="width: 38%;">Estrategia de validación QA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="feat">1 · Tabla migrada</td>
+        <td class="orig">
+          La tabla existe en Bioforest y en Zendra. Los datos del legacy fueron
+          cargados al sistema nuevo durante el corte del módulo.
+        </td>
+        <td class="prop">
+          <span class="qasl-name">Tridente sobre Zendra + 6 validaciones cross-base contra Bioforest</span>
+          <span class="qasl-desc">
+            Cobertura funcional completa (E2E + Contrato + SQL del Tridente) más la
+            comparación cruzada legacy ↔ nuevo para confirmar que la carga de datos
+            quedó correcta.
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td class="feat">2 · Tabla nueva en Zendra</td>
+        <td class="orig">
+          Diseñada Greenfield directamente en el sistema nuevo. No tiene equivalente
+          en Bioforest porque corresponde a funcionalidad inédita del proyecto.
+        </td>
+        <td class="prop">
+          <span class="qasl-name">Solo Tridente sobre Zendra · sin comparación cross-base</span>
+          <span class="qasl-desc">
+            Aplica la cobertura funcional completa pero las 6 validaciones de
+            migración no aplican (no hay origen contra el cual comparar).
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td class="feat">3 · Tabla aún en Bioforest</td>
+        <td class="orig">
+          Pertenece a un módulo del roadmap plurianual que todavía no fue desarrollado
+          en Zendra. Le toca en una fase posterior del proyecto.
+        </td>
+        <td class="prop">
+          <span class="qasl-name">Fuera del alcance del módulo actual</span>
+          <span class="qasl-desc">
+            Cuando llegue su fase en el roadmap, esa tabla pasará a Categoría 1
+            (migrada) o Categoría 2 (rediseñada) según defina el equipo de Arquitectura.
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Las 6 validaciones cross-base · detalladas y traducidas -->
+  <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--p-ink); margin-top: 36px; margin-bottom: 14px;">
+    Las 6 validaciones cross-base · núcleo principal
+  </h3>
+  <p style="font-size: .92rem; color: var(--p-text); margin-bottom: 16px; line-height: 1.7;">
+    Cada validación se mapea a una característica formal de calidad del dato definida
+    por <b>ISO/IEC 25012:2008</b>. Esto vuelve la clasificación auditable y trazable
+    contra una norma internacional, no contra una opinión.
+  </p>
+  <table class="cmp-table">
+    <thead>
+      <tr>
+        <th style="width: 5%;">#</th>
+        <th style="width: 26%;">Validación</th>
+        <th class="col-orig" style="width: 41%;">Pregunta que responde</th>
+        <th class="col-prop" style="width: 28%;">Característica ISO/IEC 25012</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="feat" style="text-align: center;">1</td>
+        <td class="feat">Conteo origen ↔ destino</td>
+        <td class="orig">¿Se migraron <b>todas</b> las filas o se perdió alguna en el camino?</td>
+        <td class="prop"><span class="qasl-name">Completitud (Completeness)</span></td>
+      </tr>
+      <tr>
+        <td class="feat" style="text-align: center;">2</td>
+        <td class="feat">Comparación campo a campo</td>
+        <td class="orig">¿Los <b>valores</b> de cada columna son idénticos entre origen y destino?</td>
+        <td class="prop"><span class="qasl-name">Exactitud (Accuracy)</span></td>
+      </tr>
+      <tr>
+        <td class="feat" style="text-align: center;">3</td>
+        <td class="feat">Detección de duplicados</td>
+        <td class="orig">¿La migración creó <b>filas duplicadas</b> que no existían en origen?</td>
+        <td class="prop"><span class="qasl-name">Unicidad (Uniqueness)</span></td>
+      </tr>
+      <tr>
+        <td class="feat" style="text-align: center;">4</td>
+        <td class="feat">Detección de truncamientos</td>
+        <td class="orig">¿Se <b>cortaron textos</b> porque la columna destino tiene menor tamaño que la de origen?</td>
+        <td class="prop"><span class="qasl-name">Precisión (Precision)</span></td>
+      </tr>
+      <tr>
+        <td class="feat" style="text-align: center;">5</td>
+        <td class="feat">Integridad referencial</td>
+        <td class="orig">¿Las <b>claves foráneas</b> siguen resolviendo después de la migración?</td>
+        <td class="prop"><span class="qasl-name">Consistencia (Consistency)</span></td>
+      </tr>
+      <tr>
+        <td class="feat" style="text-align: center;">6</td>
+        <td class="feat">Reglas de transformación</td>
+        <td class="orig">Si la migración transformaba el dato, ¿la <b>fórmula se aplicó</b> correctamente?</td>
+        <td class="prop"><span class="qasl-name">Conformidad (Conformance)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Núcleo + ampliable -->
+  <div class="callout norm" style="margin-top: 24px;">
+    <b>Núcleo principal · ampliable según módulo.</b> Estas 6 validaciones cubren las
+    características principales que ISO/IEC 25012:2008 define para migración de datos
+    (la norma describe 15 características de calidad del dato distribuidas en 3
+    categorías; las 6 elegidas son las que aplican directamente a una migración).
+    El conjunto <b>puede ampliarse</b> con validaciones complementarias —nulos no
+    esperados, formatos (fechas, correos, códigos), rangos numéricos, codificación de
+    caracteres, sumas de verificación (checksums), enmascaramiento de datos sensibles
+    en ambientes no productivos, trazabilidad de origen— según las particularidades
+    de cada módulo migrado, manteniendo siempre el respaldo normativo de la misma
+    norma.
+  </div>
+
+  <!-- Evidencia de corrida real -->
+  <div class="highlight" style="margin-top: 24px;">
+    <h4>Evidencia de corrida real · Reporte Data Migration Testing</h4>
+    <p>
+      Reporte ejecutivo de una corrida de Data Migration Testing sobre datos
+      sintéticos de demostración (SilvaLegacy → SilvaNext). Resumen: <b>6
+      validaciones · 3 PASS · 3 FAIL · 50% de éxito</b>. Los 3 hallazgos clasifican
+      como defectos bajo las Anclas QASL y se registran como Bugs en Azure DevOps
+      vinculados a la HU del módulo consumidor.
+      <br><br>
+      <a href="Data-Migration-Testing.html" target="_blank" style="font-weight: 700;">
+        → Abrir el Reporte Data Migration Testing (datos de demostración)
+      </a>
+    </p>
+  </div>
+
+  <!-- Por qué es estructural + accesos -->
+  <div class="two-col" style="margin-top: 28px;">
+    <div class="col">
+      <h3>Por qué la capa es estructural</h3>
+      <p>
+        Bioforest y Zendra <b>conviven en producción durante años</b> mientras los 9
+        módulos terminan de construirse y entrar en producción. Cada corte de un
+        módulo nuevo a Zendra obliga a reconciliar el dato entre ambas bases. Esta
+        capa hace la <b>migración de datos auditable</b> sprint tras sprint y
+        módulo tras módulo, no como un ejercicio único al final.
+      </p>
+    </div>
+    <div class="col">
+      <h3>Accesos requeridos para activar la capa</h3>
+      <p>
+        La propuesta solicita acceso de <b>solo lectura</b> a la base de Bioforest
+        (para las consultas de comparación) y acceso a la base de Zendra con
+        <b>esquema dedicado de pruebas</b>. Ambos accesos protegidos por
+        <b>enmascaramiento de datos sensibles</b> conforme a buenas prácticas
+        de protección de datos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ OBSERVABILIDAD Y ARTEFACTOS ════════════ -->
+<section class="block" id="observabilidad">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pilar 7 · Observabilidad y entregables</div>
+    <div class="sec-title">
+      Observabilidad ejecutiva + artefactos formales por módulo
+      <small>Norma ISO/IEC/IEEE 29119-3 · Test Documentation</small>
+    </div>
+    <p class="sec-lead">
+      Cada módulo cerrado se entrega con un conjunto formal de artefactos según norma
+      <b>ISO/IEC/IEEE 29119-3</b>, más una capa de observabilidad continua en Azure
+      DevOps con métricas, indicadores y tableros para equipo y gerencia. Todos los
+      artefactos viven dentro del entorno corporativo (Wiki, Boards, Test Plans,
+      Pipelines, Dashboards) sin herramientas externas.
+    </p>
+  </div>
+
+  <div class="artifact-grid">
+    <div class="artifact-card red">
+      <div class="a-tag">Documento formal</div>
+      <h4>Master Test Plan (Plan Maestro de Pruebas)</h4>
+      <p>
+        Plan rector del módulo: alcance, criterios de entrada y salida, estrategia,
+        herramientas, Acuerdos de Nivel de Servicio firmados, riesgos, calendario.
+        Firmado por el Líder de Aseguramiento de Calidad y el cliente.
+      </p>
+      <span class="a-norm">ISO/IEC/IEEE 29119-3 · §6</span>
+    </div>
+    <div class="artifact-card blue">
+      <div class="a-tag">Documento formal</div>
+      <h4>Test Plan por Sprint (Plan de Pruebas)</h4>
+      <p>
+        Detalle por iteración: Historias incluidas, Suites a ejecutar, distribución
+        manual versus automatizado, recursos asignados, fechas de ejecución, criterios
+        de aceptación por Historia.
+      </p>
+      <span class="a-norm">ISO/IEC/IEEE 29119-3 · §7</span>
+    </div>
+    <div class="artifact-card orange">
+      <div class="a-tag">Planificación</div>
+      <h4>Calendario de Pruebas</h4>
+      <p>
+        Cronograma visual por Sprint: fechas de desarrollo, ventana de pruebas
+        funcionales, ejecución de regresión nocturna, validación cross-base,
+        autorización de paso a Aceptación de Usuario.
+      </p>
+      <span class="a-norm">ISO/IEC/IEEE 29119-3 · Test Schedule</span>
+    </div>
+    <div class="artifact-card purple">
+      <div class="a-tag">Reporte ejecutivo</div>
+      <h4>Informe Final de Pruebas</h4>
+      <p>
+        Cierre del módulo: métricas globales, casos ejecutados, defectos por
+        severidad, observaciones, riesgos residuales, recomendaciones. Firmado por
+        el Líder de Aseguramiento de Calidad.
+      </p>
+      <span class="a-norm">ISO/IEC/IEEE 29119-3 · Test Summary Report</span>
+    </div>
+    <div class="artifact-card yellow">
+      <div class="a-tag">Reporte ejecutivo</div>
+      <h4>Informe Final de Bugs / Defectos</h4>
+      <p>
+        Lista consolidada de defectos con clasificación Severidad / Prioridad / Tipo
+        según anclas QASL. Trazabilidad Historia de Usuario → Caso de Prueba → Bug.
+        Estado del ciclo de vida de cada Bug al cierre del módulo.
+      </p>
+      <span class="a-norm">ISO/IEC/IEEE 29119-3 · Defect Report</span>
+    </div>
+    <div class="artifact-card">
+      <div class="a-tag">Anexo técnico</div>
+      <h4>Manual de Usuario para Aceptación</h4>
+      <p>
+        Descripción funcional del caso de uso preparada para que el cliente UPM
+        ejecute las Pruebas de Aceptación de Usuario sobre el módulo desplegado en
+        ambiente UAT.
+      </p>
+      <span class="a-norm">Anexo al MTP</span>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--p-ink); margin-top: 36px; margin-bottom: 18px;">
+    Observabilidad continua · Métricas e Indicadores en Azure DevOps
+  </h3>
+  <div class="artifact-grid">
+    <div class="artifact-card blue">
+      <div class="a-tag">Métrica de ejecución</div>
+      <h4>Tasa de Aprobación (Pass Rate)</h4>
+      <p>
+        Porcentaje de Casos de Prueba aprobados sobre total ejecutado, por módulo,
+        Sprint y release. Visible en el Tablero Operacional.
+      </p>
+    </div>
+    <div class="artifact-card red">
+      <div class="a-tag">Métrica de defectos</div>
+      <h4>Densidad de Defectos por Severidad</h4>
+      <p>
+        Cantidad de defectos abiertos por nivel (Bloqueante, Alta, Media, Baja) y por
+        módulo. Tendencia Sprint a Sprint.
+      </p>
+    </div>
+    <div class="artifact-card orange">
+      <div class="a-tag">Indicador clave</div>
+      <h4>Índice de Salud del Módulo</h4>
+      <p>
+        Indicador compuesto 0-100 que combina aprobación, defectos abiertos,
+        cobertura, deuda técnica y tiempo medio de resolución. Verde ≥ 75 · Amarillo
+        50-74 · Rojo &lt; 50.
+      </p>
+    </div>
+    <div class="artifact-card purple">
+      <div class="a-tag">Indicador clave</div>
+      <h4>Índice de Liderazgo Técnico</h4>
+      <p>
+        Mide la madurez del Aseguramiento de Calidad sobre el módulo: aplicación de
+        anclas QASL, trazabilidad completa, defectos bien clasificados, cobertura
+        normativa, decisiones documentadas.
+      </p>
+    </div>
+    <div class="artifact-card yellow">
+      <div class="a-tag">Métrica de cobertura</div>
+      <h4>Cobertura por Reglas de Negocio</h4>
+      <p>
+        Porcentaje de Reglas de Negocio cubiertas por al menos un Criterio positivo y
+        uno negativo. Producto directo de la Capa 0 de Pruebas Estáticas.
+      </p>
+    </div>
+    <div class="artifact-card">
+      <div class="a-tag">Métrica de eficiencia</div>
+      <h4>Tiempo Medio de Resolución de Defectos</h4>
+      <p>
+        Tiempo desde que el Bug pasa a estado <b>Activo</b> hasta que llega a
+        <b>Cerrado</b>. Segmentado por Severidad y por Prioridad.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout norm" style="margin-top: 20px;">
+    <b>Ambos tableros (Operacional y Quality Index Ejecutivo)</b> se embeben como
+    widgets nativos dentro de Azure DevOps Dashboards. El primero es para el equipo
+    técnico (avance del Sprint, defectos del día, cobertura por Historia). El segundo
+    es para gerencia: un puntaje único ponderado de 0 a 100 que resume las 7 capas en
+    una sola lectura ejecutiva.
+  </div>
+</section>
+
+<!-- ════════════ CICLO DE VIDA DEL BUG ════════════ -->
+<section class="block" id="bug">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pilar 8 · Gestión de defectos</div>
+    <div class="sec-title">
+      Ciclo de vida del Bug · Norma ISTQB vs Extensión Enterprise
+      <small>Norma ISTQB (International Software Testing Qualifications Board) · IEEE 1044 · ISO/IEC/IEEE 29119-3</small>
+    </div>
+    <p class="sec-lead">
+      Se presentan <b>dos flujos diferenciados</b> para evitar confundir manejo
+      técnico del defecto con gobernanza de aceptación: el primero sigue la norma
+      ISTQB y termina en <b>Closed</b> tras la verificación de Aseguramiento de
+      Calidad; el segundo lo <b>extiende</b> con el paso de Pruebas de Aceptación
+      de Usuario (UAT) que muchas organizaciones reguladas como Bioforest Renewal
+      exigen antes del cierre definitivo. Ambos ciclos son auditables en Azure
+      DevOps con autor, fecha y motivo de cada transición.
+    </p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 1280 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dos flujos del ciclo de vida del Bug: norma ISTQB y extensión enterprise">
+      <defs>
+        <marker id="bug-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#aaa"/>
+        </marker>
+        <marker id="bug-arrow-r" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#e8003d"/>
+        </marker>
+      </defs>
+
+      <!-- TITLE GENERAL -->
+      <text x="640" y="24" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Ciclo de vida del Bug · Norma ISTQB vs Extensión Enterprise</text>
+      <text x="640" y="44" text-anchor="middle" font-size="11" fill="#888">Flechas grises = transición normal · Flechas rojas = retorno por rechazo o reapertura</text>
+
+      <!-- ════════════════════════════════════════════════════════════════ -->
+      <!-- FLUJO 1 · NORMA ISTQB (sin UAT)                                  -->
+      <!-- ════════════════════════════════════════════════════════════════ -->
+      <text x="40" y="76" font-size="13" font-weight="700" fill="#42a5f5" letter-spacing="1">FLUJO 1 · NORMA ISTQB (International Software Testing Qualifications Board)</text>
+      <text x="40" y="93" font-size="10" fill="#aaa">Ciclo técnico puro. El defecto se considera cerrado tras la verificación de Aseguramiento de Calidad. UAT NO forma parte del ciclo del defecto.</text>
+
+      <!-- Detección -->
+      <rect x="40" y="110" width="170" height="55" rx="8" fill="#2b2b2b" stroke="#888" stroke-width="1.5"/>
+      <text x="125" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">DETECTADO</text>
+      <text x="125" y="150" text-anchor="middle" font-size="9" fill="#aaa">Auto / Manual / Exploratoria</text>
+      <line x1="210" y1="137" x2="245" y2="137" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- New -->
+      <rect x="250" y="110" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="330" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">NEW</text>
+      <text x="330" y="146" text-anchor="middle" font-size="9" fill="#aaa">Pendiente clasificación</text>
+      <text x="330" y="158" text-anchor="middle" font-size="9" fill="#42a5f5">Responsable: QA</text>
+      <line x1="410" y1="137" x2="445" y2="137" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Triage -->
+      <rect x="450" y="110" width="180" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="540" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">TRIAGE QA</text>
+      <text x="540" y="146" text-anchor="middle" font-size="9" fill="#aaa">Sev + Pri + Tipo</text>
+      <text x="540" y="158" text-anchor="middle" font-size="9" fill="#42a5f5">Aplica anclas QASL</text>
+      <line x1="630" y1="137" x2="665" y2="137" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Active -->
+      <rect x="670" y="110" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#ff7043" stroke-width="2"/>
+      <text x="750" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ACTIVE</text>
+      <text x="750" y="146" text-anchor="middle" font-size="9" fill="#aaa">En desarrollo</text>
+      <text x="750" y="158" text-anchor="middle" font-size="9" fill="#ff7043">Responsable: Dev</text>
+      <line x1="830" y1="137" x2="865" y2="137" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Resolved -->
+      <rect x="870" y="110" width="170" height="55" rx="8" fill="#2b2b2b" stroke="#ffd54f" stroke-width="2"/>
+      <text x="955" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">RESOLVED</text>
+      <text x="955" y="146" text-anchor="middle" font-size="9" fill="#aaa">Corregido · pendiente verificación</text>
+      <text x="955" y="158" text-anchor="middle" font-size="9" fill="#ffd54f">Responsable: Dev</text>
+      <line x1="1040" y1="137" x2="1075" y2="137" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- QA -->
+      <rect x="1080" y="110" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="1160" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">QA</text>
+      <text x="1160" y="146" text-anchor="middle" font-size="9" fill="#aaa">Desplegado en ambiente Test</text>
+      <text x="1160" y="158" text-anchor="middle" font-size="9" fill="#42a5f5">Responsable: QA</text>
+
+      <!-- Bajada desde QA al row inferior -->
+      <line x1="1160" y1="165" x2="1160" y2="200" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- In Progress QA -->
+      <rect x="1080" y="205" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="1160" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">IN PROGRESS QA</text>
+      <text x="1160" y="241" text-anchor="middle" font-size="9" fill="#aaa">QA verificando corrección</text>
+      <text x="1160" y="253" text-anchor="middle" font-size="9" fill="#42a5f5">Responsable: QA</text>
+
+      <!-- IN PROGRESS QA → CLOSED (directo, SIN UAT) -->
+      <line x1="1080" y1="232" x2="1045" y2="232" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Closed (flujo 1) -->
+      <rect x="870" y="205" width="170" height="55" rx="8" fill="#15151C" stroke="#4caf50" stroke-width="2"/>
+      <text x="955" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CLOSED</text>
+      <text x="955" y="241" text-anchor="middle" font-size="9" fill="#aaa">Verificado y cerrado</text>
+      <text x="955" y="253" text-anchor="middle" font-size="9" fill="#4caf50">Estado final ISTQB</text>
+
+      <!-- Reopened path flujo 1 -->
+      <path d="M 1160 260 Q 1160 305 540 305 Q 540 220 540 168" fill="none" stroke="#e8003d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bug-arrow-r)"/>
+      <rect x="540" y="310" width="180" height="36" rx="6" fill="rgba(232,0,61,.10)" stroke="#e8003d" stroke-width="1.5"/>
+      <text x="630" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#e8003d">REOPENED (si rechaza QA)</text>
+      <text x="630" y="340" text-anchor="middle" font-size="9" fill="#f5a8b8">Vuelve a Active · responsable Dev</text>
+
+      <!-- Separador entre flujo 1 y flujo 2 -->
+      <line x1="40" y1="380" x2="1240" y2="380" stroke="#333" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- ════════════════════════════════════════════════════════════════ -->
+      <!-- FLUJO 2 · EXTENDIDO ENTERPRISE (con UAT)                          -->
+      <!-- ════════════════════════════════════════════════════════════════ -->
+      <text x="40" y="404" font-size="13" font-weight="700" fill="#1F7A3A" letter-spacing="1">FLUJO 2 · EXTENDIDO ENTERPRISE (Bioforest Renewal · gobernanza UPM)</text>
+      <text x="40" y="421" font-size="10" fill="#aaa">Mismo ciclo + Pruebas de Aceptación de Usuario (UAT) antes del cierre. Práctica habitual en entornos regulados donde el dueño de producto firma la aceptación.</text>
+
+      <!-- Detección -->
+      <rect x="40" y="438" width="170" height="55" rx="8" fill="#2b2b2b" stroke="#888" stroke-width="1.5"/>
+      <text x="125" y="461" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">DETECTADO</text>
+      <text x="125" y="478" text-anchor="middle" font-size="9" fill="#aaa">Auto / Manual / Exploratoria</text>
+      <line x1="210" y1="465" x2="245" y2="465" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- New -->
+      <rect x="250" y="438" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="330" y="458" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">NEW</text>
+      <text x="330" y="474" text-anchor="middle" font-size="9" fill="#aaa">Pendiente clasificación</text>
+      <text x="330" y="486" text-anchor="middle" font-size="9" fill="#42a5f5">Responsable: QA</text>
+      <line x1="410" y1="465" x2="445" y2="465" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Triage -->
+      <rect x="450" y="438" width="180" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="540" y="458" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">TRIAGE QA</text>
+      <text x="540" y="474" text-anchor="middle" font-size="9" fill="#aaa">Sev + Pri + Tipo</text>
+      <text x="540" y="486" text-anchor="middle" font-size="9" fill="#42a5f5">Aplica anclas QASL</text>
+      <line x1="630" y1="465" x2="665" y2="465" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Active -->
+      <rect x="670" y="438" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#ff7043" stroke-width="2"/>
+      <text x="750" y="458" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ACTIVE</text>
+      <text x="750" y="474" text-anchor="middle" font-size="9" fill="#aaa">En desarrollo</text>
+      <text x="750" y="486" text-anchor="middle" font-size="9" fill="#ff7043">Responsable: Dev</text>
+      <line x1="830" y1="465" x2="865" y2="465" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Resolved -->
+      <rect x="870" y="438" width="170" height="55" rx="8" fill="#2b2b2b" stroke="#ffd54f" stroke-width="2"/>
+      <text x="955" y="458" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">RESOLVED</text>
+      <text x="955" y="474" text-anchor="middle" font-size="9" fill="#aaa">Corregido · pendiente verificación</text>
+      <text x="955" y="486" text-anchor="middle" font-size="9" fill="#ffd54f">Responsable: Dev</text>
+      <line x1="1040" y1="465" x2="1075" y2="465" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- QA -->
+      <rect x="1080" y="438" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="1160" y="458" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">QA</text>
+      <text x="1160" y="474" text-anchor="middle" font-size="9" fill="#aaa">Desplegado en ambiente Test</text>
+      <text x="1160" y="486" text-anchor="middle" font-size="9" fill="#42a5f5">Responsable: QA</text>
+
+      <!-- Bajada desde QA al row inferior -->
+      <line x1="1160" y1="493" x2="1160" y2="528" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- In Progress QA -->
+      <rect x="1080" y="533" width="160" height="55" rx="8" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="1160" y="553" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">IN PROGRESS QA</text>
+      <text x="1160" y="569" text-anchor="middle" font-size="9" fill="#aaa">QA verificando corrección</text>
+      <text x="1160" y="581" text-anchor="middle" font-size="9" fill="#42a5f5">Responsable: QA</text>
+
+      <line x1="1080" y1="560" x2="1045" y2="560" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- UAT (paso extendido · resaltado) -->
+      <rect x="870" y="533" width="170" height="55" rx="8" fill="rgba(31,122,58,.18)" stroke="#1F7A3A" stroke-width="2.5"/>
+      <text x="955" y="553" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">UAT ★ extensión</text>
+      <text x="955" y="569" text-anchor="middle" font-size="9" fill="#aaa">Pruebas de Aceptación de Usuario</text>
+      <text x="955" y="581" text-anchor="middle" font-size="9" fill="#1F7A3A">Responsable: Dueño de Producto UPM</text>
+      <line x1="870" y1="560" x2="835" y2="560" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <!-- Closed (flujo 2) -->
+      <rect x="650" y="533" width="180" height="55" rx="8" fill="#15151C" stroke="#4caf50" stroke-width="2"/>
+      <text x="740" y="553" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">CLOSED</text>
+      <text x="740" y="569" text-anchor="middle" font-size="9" fill="#aaa">Cierre tras firma de Aceptación</text>
+      <text x="740" y="581" text-anchor="middle" font-size="9" fill="#4caf50">Estado final enterprise</text>
+
+      <!-- Reopened path flujo 2 -->
+      <path d="M 1160 588 Q 1160 633 540 633 Q 540 555 540 496" fill="none" stroke="#e8003d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#bug-arrow-r)"/>
+      <rect x="540" y="638" width="180" height="36" rx="6" fill="rgba(232,0,61,.10)" stroke="#e8003d" stroke-width="1.5"/>
+      <text x="630" y="654" text-anchor="middle" font-size="11" font-weight="700" fill="#e8003d">REOPENED (si rechaza QA o UAT)</text>
+      <text x="630" y="668" text-anchor="middle" font-size="9" fill="#f5a8b8">Vuelve a Active · responsable Dev</text>
+
+      <!-- Separador final -->
+      <line x1="40" y1="697" x2="1240" y2="697" stroke="#333" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- ════════════════════════════════════════════════════════════════ -->
+      <!-- RAMA OBSERVACIÓN vs DEFECTO (aplica a ambos flujos)              -->
+      <!-- ════════════════════════════════════════════════════════════════ -->
+      <text x="40" y="720" font-size="11" font-weight="700" fill="#ffd54f" letter-spacing="1">RAMA ALTERNATIVA · OBSERVACIÓN vs DEFECTO (Ancla 5 QASL · aplica a ambos flujos)</text>
+
+      <rect x="40" y="730" width="240" height="60" rx="8" fill="rgba(176,121,0,.10)" stroke="#B07900" stroke-width="2"/>
+      <text x="160" y="753" text-anchor="middle" font-size="12" font-weight="700" fill="#ffd54f">Hallazgo SIN Criterio</text>
+      <text x="160" y="767" text-anchor="middle" font-size="10" fill="#e0c870">de Aceptación documentado</text>
+      <text x="160" y="781" text-anchor="middle" font-size="10" fill="#e0c870">+ sin SLA firmado</text>
+
+      <line x1="280" y1="760" x2="315" y2="760" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <rect x="320" y="730" width="240" height="60" rx="8" fill="rgba(176,121,0,.10)" stroke="#B07900" stroke-width="2"/>
+      <text x="440" y="753" text-anchor="middle" font-size="12" font-weight="700" fill="#ffd54f">OBSERVACIÓN PENDIENTE</text>
+      <text x="440" y="767" text-anchor="middle" font-size="10" fill="#e0c870">No es defecto · espera definición</text>
+      <text x="440" y="781" text-anchor="middle" font-size="10" fill="#e0c870">Responsable: Dueño de Producto</text>
+
+      <line x1="560" y1="760" x2="595" y2="760" stroke="#aaa" stroke-width="2" marker-end="url(#bug-arrow)"/>
+
+      <rect x="600" y="730" width="280" height="60" rx="8" fill="rgba(31,122,58,.10)" stroke="#1F7A3A" stroke-width="2"/>
+      <text x="740" y="750" text-anchor="middle" font-size="11" font-weight="700" fill="#4caf50">Decisión del Dueño de Producto</text>
+      <text x="740" y="765" text-anchor="middle" font-size="9" fill="#a8d8b8">→ Si confirma comportamiento esperado: cierra como Observación</text>
+      <text x="740" y="779" text-anchor="middle" font-size="9" fill="#a8d8b8">→ Si confirma defecto: genera Criterio de Aceptación → entra al ciclo normal</text>
+
+      <!-- LEYENDA -->
+      <text x="900" y="753" font-size="10" font-weight="700" fill="#fff">Color del borde = responsable</text>
+      <rect x="900" y="762" width="14" height="14" fill="none" stroke="#42a5f5" stroke-width="2"/>
+      <text x="920" y="773" font-size="10" fill="#aaa">QA Practia</text>
+      <rect x="990" y="762" width="14" height="14" fill="none" stroke="#ff7043" stroke-width="2"/>
+      <text x="1010" y="773" font-size="10" fill="#aaa">Desarrollo</text>
+      <rect x="1075" y="762" width="14" height="14" fill="none" stroke="#1F7A3A" stroke-width="2"/>
+      <text x="1095" y="773" font-size="10" fill="#aaa">Cliente UPM</text>
+      <rect x="900" y="782" width="14" height="14" fill="none" stroke="#ffd54f" stroke-width="2"/>
+      <text x="920" y="793" font-size="10" fill="#aaa">Pendiente verificación</text>
+      <rect x="1050" y="782" width="14" height="14" fill="none" stroke="#4caf50" stroke-width="2"/>
+      <text x="1070" y="793" font-size="10" fill="#aaa">Estado final</text>
+    </svg>
+    <div class="diagram-caption">
+      <b>Flujo 1 (ISTQB):</b> Detectado → New → Triage QA → Active → Resolved → QA →
+      In Progress QA → <b>Closed</b>.
+      <b>Flujo 2 (Extendido):</b> mismo recorrido + <b>UAT</b> antes del Closed,
+      con firma del Dueño de Producto. La rama de Observación vs Defecto (Ancla 5
+      QASL) aplica a ambos flujos cuando no existe Criterio de Aceptación documentado.
+    </div>
+  </div>
+
+  <div class="callout norm" style="margin-top: 18px;">
+    <b>Auto-creación del Bug</b> · Cuando un Caso de Prueba falla en la tubería de
+    Azure DevOps, el Bug se crea automáticamente vinculado a la Historia de Usuario y
+    al Caso de Prueba origen, con stack trace, captura, log de petición y respuesta,
+    número de build, ambiente y commit. Entra al ciclo de vida en estado <b>New</b>
+    listo para triage.
+  </div>
+</section>
+
+<!-- ════════════ COMPARATIVA ════════════ -->
+<section class="block" id="comparativa">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Resumen ejecutivo</div>
+    <div class="sec-title">
+      Comparativa de capacidades · QASL Framework agrega y complementa
+      <small>18 capacidades sumadas al alcance original de Practia v1.4</small>
+    </div>
+    <p class="sec-lead">
+      Cada fila muestra el enfoque actual de la Estrategia de Practia versión 1.4 y la
+      capacidad adicional que aporta QASL Framework, con su norma de respaldo.
+      QASL Framework <b>cumple</b> lo que define la versión 1.4 y le suma capacidad
+      complementaria. Cuando esta propuesta se apruebe, ambas se integran en el
+      documento oficial.
+    </p>
+  </div>
+
+  <table class="cmp-table">
+    <thead>
+      <tr>
+        <th style="width: 18%;">Aspecto</th>
+        <th class="col-orig" style="width: 26%;">Enfoque actual Practia v1.4</th>
+        <th class="col-prop" style="width: 56%;">Estrategia QASL Framework</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr>
+        <td class="feat">Criterio de automatización</td>
+        <td class="orig">Criterios cualitativos: criticidad, repetitividad, riesgo</td>
+        <td class="prop">
+          <span class="qasl-name">Valor · Costo · Riesgo ≥ 9 → automatizar</span>
+          <span class="qasl-desc">
+            Fórmula objetiva <code>VCR = V + C + (P × I)</code>. La decisión se
+            registra dentro de la propia Historia de Usuario durante el Planning
+            Poker. Si VCR es 9 o más, entra a regresión automatizada; si es menor,
+            queda manual.
+          </span>
+          <span class="qasl-norm">ISTQB v4 · ISO/IEC/IEEE 29148</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Acuerdos de Nivel de Servicio (SLA)</td>
+        <td class="orig">Umbrales Web Vitals listados (TTFB &lt; 200 ms, LCP &lt; 2,5 s, CLS ≤ 0,1)</td>
+        <td class="prop">
+          <span class="qasl-name">Acuerdos firmados con el cliente en el Plan Maestro de Pruebas</span>
+          <span class="qasl-desc">
+            Cada umbral se acuerda con UPM y queda firmado por módulo dentro del
+            Master Test Plan. Convierte cualquier discusión de rendimiento en una
+            conversación basada en un contrato escrito.
+          </span>
+          <span class="qasl-norm">ISTQB v4 · ISO/IEC 25010 (Performance Efficiency)</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Severidad de defectos</td>
+        <td class="orig">Escala numérica 1 a 4 con descripción genérica</td>
+        <td class="prop">
+          <span class="qasl-name">Ancla de Severidad con regla práctica única</span>
+          <span class="qasl-desc">
+            Regla: <i>"¿el usuario puede completar la tarea?"</i> → Bloqueante / Alta
+            / Media / Baja. La Severidad la define el Aseguramiento de Calidad
+            (técnica). Asegura que todo el equipo clasifique igual.
+          </span>
+          <span class="qasl-norm">ISTQB v4 · ISO/IEC/IEEE 29119-3</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Tipo de defecto</td>
+        <td class="orig">Etiquetas amplias por categoría (Interfaz Gráfica, Experiencia, Funcional, Validación, etc.)</td>
+        <td class="prop">
+          <span class="qasl-name">Clasificación formal según ISO/IEC/IEEE 29119-3</span>
+          <span class="qasl-desc">
+            7 tipos cerrados y mutuamente excluyentes: Funcional, Interfaz,
+            Rendimiento, Seguridad, Datos, Ambiente, Requisito. Habilita métricas
+            confiables por categoría.
+          </span>
+          <span class="qasl-norm">ISO/IEC/IEEE 29119-3</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Story Points</td>
+        <td class="orig">Planning Poker por consenso de equipo</td>
+        <td class="prop">
+          <span class="qasl-name">Anclas Fibonacci con Historia de Usuario ancla concreta</span>
+          <span class="qasl-desc">
+            Escala 1, 2, 3, 5, 8, 13 con una Historia ejemplo por nivel. Si una
+            Historia llega a 13 puntos, se divide antes del sprint. Asegura
+            interpretación común entre Aseguramiento, Desarrollo y Dueño de Producto.
+          </span>
+          <span class="qasl-norm">ISTQB v4 · Agile · Planning Poker</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Observación vs Defecto</td>
+        <td class="orig">Cada hallazgo se registra como defecto</td>
+        <td class="prop">
+          <span class="qasl-name">Distinción formal Observación vs Defecto</span>
+          <span class="qasl-desc">
+            Si no existe Criterio de Aceptación documentado <b>+</b> Acuerdo de Nivel
+            de Servicio firmado que el hallazgo incumpla, se registra como Observación
+            Pendiente de definición. Encuadra la conversación entre Aseguramiento y
+            Desarrollo en evidencia formal.
+          </span>
+          <span class="qasl-norm">ISTQB v4 · Gobernanza</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Pruebas de Rendimiento</td>
+        <td class="orig">JMeter · Carga y Estrés listados como tipos</td>
+        <td class="prop">
+          <span class="qasl-name">k6 (motor de Grafana Labs)</span>
+          <span class="qasl-desc">
+            Una sola herramienta cubre los 5 perfiles: Carga, Estrés, Spike (Pico),
+            Soak (Resistencia), Breakpoint (Límite). Resultado evaluado contra los
+            Acuerdos de Nivel de Servicio firmados.
+          </span>
+          <span class="qasl-norm">ISO/IEC 25010 (Performance Efficiency)</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Pruebas de Seguridad Dinámica</td>
+        <td class="orig">Pruebas de intrusión declaradas fuera del alcance funcional</td>
+        <td class="prop">
+          <span class="qasl-name">OWASP ZAP · Baseline pasivo no intrusivo</span>
+          <span class="qasl-desc">
+            Cableado en el pipeline de Azure DevOps. Escanea la aplicación desplegada
+            buscando cabeceras de seguridad ausentes, fallos de autenticación,
+            autorización débil, fuga de información, configuración insegura.
+          </span>
+          <span class="qasl-norm">OWASP API Security Top 10 · ISO/IEC 25010 (Security)</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Pruebas Estáticas</td>
+        <td class="orig">Revisión manual de Historias de Usuario por refinamiento</td>
+        <td class="prop">
+          <span class="qasl-name">Capa 0 · Python + PostgreSQL · Mapeo automatizado de Reglas de Negocio</span>
+          <span class="qasl-desc">
+            Valida automáticamente que cada Regla de Negocio tenga al menos un
+            Criterio de Aceptación positivo y uno negativo. Detecta brechas, genera
+            escenarios faltantes en Gherkin, genera Historia actualizada y
+            trazabilidad Historia → Test Suite → Precondición → Caso de Prueba.
+          </span>
+          <span class="qasl-norm">ISTQB v4 (Static Testing) · ISO/IEC/IEEE 29119-3 · 29148</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Pruebas de Integración</td>
+        <td class="orig">Pruebas funcionales de endpoint por contrato</td>
+        <td class="prop">
+          <span class="qasl-name">Captura HAR + análisis dinámico de propagación entre sistemas</span>
+          <span class="qasl-desc">
+            Durante una corrida End-to-End se captura todo el tráfico HTTP. Un motor
+            de análisis dinámico reconstruye el grafo real de integración: cuando un
+            valor nace en la respuesta del sistema A y reaparece en la petición al
+            sistema B, se confirma una integración real probada con dato vivo.
+          </span>
+          <span class="qasl-norm">ISTQB v4 (System Integration) · ISO/IEC 25010 (Interoperability) · 29119-4</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Funcional con Observabilidad de Interfaz</td>
+        <td class="orig">Pruebas funcionales y de Interfaz como tipos separados</td>
+        <td class="prop">
+          <span class="qasl-name">Prueba Funcional de Sistema End-to-End con Observabilidad de Interfaz Integrada</span>
+          <span class="qasl-desc">
+            Ejecuta el flujo del usuario completo + captura pasiva de cada petición y
+            respuesta HTTP + Análisis de Valor Límite + Particiones de Equivalencia.
+            Genera Reporte HTML bilingüe, video MP4 HD, capturas por zona, panel de
+            llamadas de Interfaz expandible.
+          </span>
+          <span class="qasl-norm">ISTQB v4 §2.2 + §2.3 · ISO/IEC 25010 §4.1.1 · 29119-4</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Migración de Datos Bioforest → Zendra</td>
+        <td class="orig">Riesgo identificado en sección Riesgos con plan de contingencia descriptivo</td>
+        <td class="prop">
+          <span class="qasl-name">Capa SQL transversal · 6 validaciones cross-base automatizadas</span>
+          <span class="qasl-desc">
+            Conteo origen versus destino, comparación campo a campo, detección de
+            duplicados, detección de truncamientos, integridad referencial, reglas de
+            transformación. Materializa el plan de contingencia descrito en la
+            Estrategia de Practia v1.4 como gate automatizado del pipeline.
+          </span>
+          <span class="qasl-norm">ISO/IEC 25012 (Completitud · Exactitud · Unicidad · Precisión · Consistencia · Conformidad)</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Datos de Prueba</td>
+        <td class="orig">Réplicas anonimizadas desde producción</td>
+        <td class="prop">
+          <span class="qasl-name">Enmascaramiento + Modelo A/B/C de Ejecución</span>
+          <span class="qasl-desc">
+            Base de datos enmascarada local en contenedor Docker. <b>Escenario A</b>
+            ejecuta sobre lo que existe (día 1 sin esperar accesos). <b>Escenario B</b>
+            crea su propia cadena de datos con limpieza al final. <b>Escenario C</b>
+            levanta un mock local derivado del swagger del backend cuando no hay
+            ambiente disponible.
+          </span>
+          <span class="qasl-norm">ISO/IEC 27001 (Seguridad de la Información)</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Gestión de defectos</td>
+        <td class="orig">Registro del Bug por el Aseguramiento de Calidad</td>
+        <td class="prop">
+          <span class="qasl-name">Auto-creación del Bug en Azure DevOps al fallar el pipeline</span>
+          <span class="qasl-desc">
+            Cuando un Caso de Prueba falla, el Bug se crea automáticamente vinculado
+            a la Historia y al Caso, con stack trace, captura, log de petición y
+            respuesta, número de build, ambiente y commit. Entra al ciclo de vida en
+            estado New.
+          </span>
+          <span class="qasl-norm">ISO/IEC/IEEE 29119-3 · Defect Management</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Compatibilidad multi-navegador</td>
+        <td class="orig">Navegadores listados como alcance (Chrome, Edge, Safari, Firefox)</td>
+        <td class="prop">
+          <span class="qasl-name">Playwright nativo · los 3 motores del mercado en una configuración</span>
+          <span class="qasl-desc">
+            Chromium (Chrome, Edge, ~65 %), WebKit (Safari escritorio e iOS, ~20 %),
+            Firefox (~3 %). Un solo archivo de especificación se ejecuta en los 3 en
+            paralelo, reduciendo el tiempo de compatibilidad de horas a minutos.
+          </span>
+          <span class="qasl-norm">ISTQB v4 · ISO/IEC 25010 (Compatibility)</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Aceptación de Usuario</td>
+        <td class="orig">Coordinación con UPM por iteración o por bloque</td>
+        <td class="prop">
+          <span class="qasl-name">Gate de Pruebas de Sistema + Pruebas de Humo previo a Aceptación</span>
+          <span class="qasl-desc">
+            La Aceptación de Usuario la sigue ejecutando siempre el cliente UPM. Se
+            suma un gate previo: al desplegar al ambiente UAT, el Aseguramiento de
+            Calidad ejecuta Pruebas de Sistema y Pruebas de Humo automatizadas. Si
+            pasan, autoriza formalmente el inicio de la Aceptación.
+          </span>
+          <span class="qasl-norm">ISTQB v4 (Test Levels: System + Acceptance)</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Tableros</td>
+        <td class="orig">Tableros operativos por proyecto</td>
+        <td class="prop">
+          <span class="qasl-name">Dos tableros complementarios · Operacional + Índice de Calidad Ejecutivo</span>
+          <span class="qasl-desc">
+            Tablero Operacional para el equipo (avance del sprint, defectos del día,
+            cobertura por Historia). Tablero Quality Index Ejecutivo para gerencia: un
+            puntaje único ponderado de 0 a 100 que resume las 7 capas en una sola
+            lectura.
+          </span>
+          <span class="qasl-norm">ISO/IEC 25010 · Reporting</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="feat">Respaldo normativo</td>
+        <td class="orig">Marco normativo general</td>
+        <td class="prop">
+          <span class="qasl-name">Cada capacidad cita la norma o estándar que la respalda</span>
+          <span class="qasl-desc">
+            Metodología pública en
+            <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">e-gregorio.github.io/qa-shiftleft-methodology</a>.
+            Cubre ISTQB v4 Foundation, ISO/IEC 25010, 25012, ISO/IEC/IEEE 29119-3,
+            29119-4, 29148, OWASP API Security Top 10, ISO 9001 e ISO/IEC 27001.
+          </span>
+          <span class="qasl-norm">ISTQB v4 · ISO 25010 · 25012 · 29119-3/-4 · 29148 · OWASP · ISO 9001 · 27001</span>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════ DEMO EN AZURE DEVOPS ════════════ -->
+<section class="block" id="demo">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Demostración en vivo</div>
+    <div class="sec-title">
+      Recorrido de la demo en Azure DevOps
+      <small>Todo el flujo en un solo entorno · sin herramientas externas</small>
+    </div>
+    <p class="sec-lead">
+      La demostración recorre Azure DevOps abriendo cada pestaña en orden, mostrando
+      cómo la propuesta vive 100 % en el entorno que UPM ya usa. Sin instalar nada
+      nuevo, sin licencias adicionales, sin abrir herramientas externas.
+    </p>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 1400 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recorrido de la demo en Azure DevOps">
+      <defs>
+        <marker id="demo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L7,3 z" fill="#888"/>
+        </marker>
+      </defs>
+
+      <rect x="20" y="100" width="140" height="80" rx="10" fill="#2b2b2b" stroke="#e8003d" stroke-width="2"/>
+      <text x="90" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#e8003d">PASO 1</text>
+      <text x="90" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Épica</text>
+      <text x="90" y="162" text-anchor="middle" font-size="10" fill="#aaa">Boards · Work Items</text>
+      <text x="90" y="175" text-anchor="middle" font-size="10" fill="#aaa">Objetivo de negocio</text>
+      <line x1="160" y1="140" x2="190" y2="140" stroke="#888" stroke-width="2" marker-end="url(#demo-arrow)"/>
+
+      <rect x="200" y="100" width="140" height="80" rx="10" fill="#2b2b2b" stroke="#ff7043" stroke-width="2"/>
+      <text x="270" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#ff7043">PASO 2</text>
+      <text x="270" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Característica</text>
+      <text x="270" y="162" text-anchor="middle" font-size="10" fill="#aaa">Control de Acceso</text>
+      <text x="270" y="175" text-anchor="middle" font-size="10" fill="#aaa">Gestión de Rodales</text>
+      <line x1="340" y1="140" x2="370" y2="140" stroke="#888" stroke-width="2" marker-end="url(#demo-arrow)"/>
+
+      <rect x="380" y="100" width="140" height="80" rx="10" fill="#2b2b2b" stroke="#ffd54f" stroke-width="2"/>
+      <text x="450" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#ffd54f">PASO 3</text>
+      <text x="450" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Historia de Usuario</text>
+      <text x="450" y="162" text-anchor="middle" font-size="10" fill="#aaa">Criterios Aceptación</text>
+      <text x="450" y="175" text-anchor="middle" font-size="10" fill="#aaa">VCR ≥ 9 → automatizar</text>
+      <line x1="520" y1="140" x2="550" y2="140" stroke="#888" stroke-width="2" marker-end="url(#demo-arrow)"/>
+
+      <rect x="560" y="100" width="140" height="80" rx="10" fill="#2b2b2b" stroke="#4caf50" stroke-width="2"/>
+      <text x="630" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#4caf50">PASO 4</text>
+      <text x="630" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Plan de Pruebas</text>
+      <text x="630" y="162" text-anchor="middle" font-size="10" fill="#aaa">Suite + Casos</text>
+      <text x="630" y="175" text-anchor="middle" font-size="10" fill="#aaa">Trazabilidad completa</text>
+      <line x1="700" y1="140" x2="730" y2="140" stroke="#888" stroke-width="2" marker-end="url(#demo-arrow)"/>
+
+      <rect x="740" y="100" width="140" height="80" rx="10" fill="#2b2b2b" stroke="#42a5f5" stroke-width="2"/>
+      <text x="810" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#42a5f5">PASO 5</text>
+      <text x="810" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Ejecuciones</text>
+      <text x="810" y="162" text-anchor="middle" font-size="10" fill="#aaa">Manuales y Automáticas</text>
+      <text x="810" y="175" text-anchor="middle" font-size="10" fill="#aaa">Resultados publicados</text>
+      <line x1="880" y1="140" x2="910" y2="140" stroke="#888" stroke-width="2" marker-end="url(#demo-arrow)"/>
+
+      <rect x="920" y="100" width="140" height="80" rx="10" fill="#2b2b2b" stroke="#ba68c8" stroke-width="2"/>
+      <text x="990" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#ba68c8">PASO 6</text>
+      <text x="990" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Automatización</text>
+      <text x="990" y="162" text-anchor="middle" font-size="10" fill="#aaa">Playwright + TypeScript</text>
+      <text x="990" y="175" text-anchor="middle" font-size="10" fill="#aaa">Repositorio Git</text>
+      <line x1="1060" y1="140" x2="1090" y2="140" stroke="#888" stroke-width="2" marker-end="url(#demo-arrow)"/>
+
+      <rect x="1100" y="100" width="140" height="80" rx="10" fill="#2b2b2b" stroke="#f06292" stroke-width="2"/>
+      <text x="1170" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#f06292">PASO 7</text>
+      <text x="1170" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Tubería</text>
+      <text x="1170" y="162" text-anchor="middle" font-size="10" fill="#aaa">7 capas ejecutadas</text>
+      <text x="1170" y="175" text-anchor="middle" font-size="10" fill="#aaa">Regresión nocturna</text>
+      <line x1="1240" y1="140" x2="1270" y2="140" stroke="#888" stroke-width="2" marker-end="url(#demo-arrow)"/>
+
+      <rect x="1280" y="100" width="110" height="80" rx="10" fill="#161616" stroke="#fff" stroke-width="2"/>
+      <text x="1335" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PASO 8</text>
+      <text x="1335" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Reportes</text>
+      <text x="1335" y="162" text-anchor="middle" font-size="10" fill="#aaa">Allure · Newman</text>
+      <text x="1335" y="175" text-anchor="middle" font-size="10" fill="#aaa">k6 · ZAP · Tablero</text>
+
+      <rect x="10" y="220" width="1380" height="60" rx="8" fill="rgba(66,165,245,.05)" stroke="rgba(66,165,245,.3)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="700" y="245" text-anchor="middle" font-size="13" font-weight="700" fill="#42a5f5">Todo dentro de Azure DevOps · Sin herramientas externas</text>
+      <text x="700" y="265" text-anchor="middle" font-size="11" fill="#aaa">Boards · Test Plans · Repos · Pipelines · Dashboards · Wiki · Artifacts</text>
+
+      <text x="20" y="320" font-size="11" font-weight="700" fill="#fff">El recorrido pasa por:</text>
+      <text x="20" y="338" font-size="11" fill="#aaa">Pestaña Tests (formato JUnit) · pestaña Allure embebido · pestaña Published HTML (Quality Dashboard) · Artefactos descargables (Newman, k6, ZAP, Integración)</text>
+    </svg>
+    <div class="diagram-caption">
+      Recorrido de 8 pasos · todo en Azure DevOps · build de referencia con 41
+      verificaciones (36 verdes, 5 fallas reales detectadas).
+    </div>
+  </div>
+
+  <div class="step-list" style="margin-top: 24px;">
+    <div class="step-card">
+      <h4>Épica · Característica · Historia de Usuario</h4>
+      <p>Jerarquía Boards. Trazabilidad completa desde el objetivo de negocio hasta la prueba ejecutada.</p>
+      <code>Boards · Work Items</code>
+    </div>
+    <div class="step-card">
+      <h4>Plan de Pruebas con Suites</h4>
+      <p>Plan #37 · Suite #39 · 8 Casos de Prueba vinculados a la Historia de Usuario de Planeamiento.</p>
+      <code>Test Plans</code>
+    </div>
+    <div class="step-card">
+      <h4>Ejecuciones publicadas</h4>
+      <p>Run #20 · 7 pasados, 1 fallido (BUG-P01) · tipo Automatizado · 87,5 % de aprobación.</p>
+      <code>Test Plans · Runs</code>
+    </div>
+    <div class="step-card">
+      <h4>Repositorio de automatización</h4>
+      <p>Especificación en Playwright + TypeScript · convenciones semánticas en commits y Pull Requests.</p>
+      <code>Repos</code>
+    </div>
+    <div class="step-card">
+      <h4>Tubería con 7 capas</h4>
+      <p>Disparador por cambios + cron nocturno de regresión · auto-portero del ambiente UAT.</p>
+      <code>Pipelines</code>
+    </div>
+    <div class="step-card">
+      <h4>Pestaña Tests + Allure embebido</h4>
+      <p>41 verificaciones publicadas en formato JUnit · Allure interactivo · Quality Dashboard único.</p>
+      <code>Test Runs · Published HTML</code>
+    </div>
+  </div>
+
+  <!-- ════════════ GALERÍA DE EVIDENCIAS DEL PIPELINE ════════════ -->
+  <div class="gallery-head" id="evidencias">
+    <h3>Evidencias reales del pipeline de regresión nocturna</h3>
+    <span class="gallery-sub">Capturas Azure DevOps · Build #20260525.1</span>
+  </div>
+
+  <div class="gallery">
+
+    <!-- 1 · CAPA 1 · E2E Allure -->
+    <div class="shot">
+      <span class="shot-tag">Capa 1 · End-to-End</span>
+      <a href="allure-pipeline.png" target="_blank" rel="noopener">
+        <img src="allure-pipeline.png" loading="lazy" alt="Allure Report embebido en Azure DevOps">
+      </a>
+      <div class="shot-meta">
+        <h4>Reporte Allure embebido en Azure DevOps</h4>
+        <p>Pestaña navegable con el detalle de los 7 escenarios End-to-End del Tridente Playwright. Vista de pasos, capturas y trazas.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 2 · CAPA 2 · API Newman -->
+    <div class="shot">
+      <span class="shot-tag alt">Capa 2 · Contrato de Interfaz</span>
+      <a href="newman-azure.png" target="_blank" rel="noopener">
+        <img src="newman-azure.png" loading="lazy" alt="Reporte Newman como artefacto del pipeline">
+      </a>
+      <div class="shot-meta">
+        <h4>Newman · 18 aserciones de contrato</h4>
+        <p>Reporte HTML de Newman publicado como artefacto descargable. Ciclo CRUD completo sobre el endpoint Rodales con códigos HTTP, esquema y latencia.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 3 · CAPA 3 · k6 -->
+    <div class="shot">
+      <span class="shot-tag">Capa 3 · Rendimiento</span>
+      <a href="k6-azure.png" target="_blank" rel="noopener">
+        <img src="k6-azure.png" loading="lazy" alt="Reporte k6 como artefacto del pipeline">
+      </a>
+      <div class="shot-meta">
+        <h4>k6 · Carga, p95 y umbrales</h4>
+        <p>Reporte de rendimiento de Grafana Labs publicado como artefacto. Detección de saturación controlada del mock de demostración (cuello de botella visible).</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 4 · CAPA 4 · ZAP -->
+    <div class="shot">
+      <span class="shot-tag">Capa 4 · Seguridad Dinámica</span>
+      <a href="zap-reporte-azure.png" target="_blank" rel="noopener">
+        <img src="zap-reporte-azure.png" loading="lazy" alt="Reporte OWASP ZAP como artefacto del pipeline">
+      </a>
+      <div class="shot-meta">
+        <h4>OWASP ZAP · Escaneo Baseline pasivo</h4>
+        <p>Reporte nativo de OWASP ZAP publicado como artefacto. Cabeceras de seguridad ausentes, configuración insegura y hallazgos por severidad.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 5 · CAPA 5 · Integración -->
+    <div class="shot">
+      <span class="shot-tag alt">Capa 5 · Integración</span>
+      <a href="integracion-azure.png" target="_blank" rel="noopener">
+        <img src="integracion-azure.png" loading="lazy" alt="Reporte de Integración entre Sistemas como artefacto del pipeline">
+      </a>
+      <div class="shot-meta">
+        <h4>Integración entre Sistemas</h4>
+        <p>Reporte de propagación entre sistemas con captura HAR y análisis de contratos cruzados. Vinculado al módulo ADOPS de la demostración.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 6 · GRAFANA cockpit 1 -->
+    <div class="shot">
+      <span class="shot-tag alt2">Observabilidad · Grafana</span>
+      <a href="grafana1.png" target="_blank" rel="noopener">
+        <img src="grafana1.png" loading="lazy" alt="Quality Cockpit Grafana vista 1">
+      </a>
+      <div class="shot-meta">
+        <h4>Quality Cockpit Grafana · Vista panorámica</h4>
+        <p>Las 5 capas dinámicas publicadas a InfluxDB en una sola pantalla viva. Pasa de cockpit vacío a completo con un solo comando del pipeline.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 7 · GRAFANA cockpit 2 -->
+    <div class="shot">
+      <span class="shot-tag alt2">Observabilidad · Grafana</span>
+      <a href="grafana2.png" target="_blank" rel="noopener">
+        <img src="grafana2.png" loading="lazy" alt="Quality Cockpit Grafana vista 2">
+      </a>
+      <div class="shot-meta">
+        <h4>Quality Cockpit Grafana · Detalle por capa</h4>
+        <p>Drill-down de métricas por capa con tendencia temporal. Disponible para el equipo de Aseguramiento de Calidad en monitoreo continuo.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 8 · Quality Dashboard -->
+    <div class="shot">
+      <span class="shot-tag">Quality Dashboard</span>
+      <a href="dashbord-metricas-pipeline.png" target="_blank" rel="noopener">
+        <img src="dashbord-metricas-pipeline.png" loading="lazy" alt="Quality Dashboard ejecutivo publicado como pestaña del pipeline">
+      </a>
+      <div class="shot-meta">
+        <h4>Quality Dashboard ejecutivo</h4>
+        <p>Pestaña <code>Published HTML</code> dentro de Azure DevOps con el Índice de Calidad ponderado de las 5 capas. Vista única para gerencia.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+    <!-- 9 · Artefactos publicados (cierre) -->
+    <div class="shot">
+      <span class="shot-tag">Artefactos publicados</span>
+      <a href="artefactoPublicado.png" target="_blank" rel="noopener">
+        <img src="artefactoPublicado.png" loading="lazy" alt="Lista de artefactos descargables del pipeline">
+      </a>
+      <div class="shot-meta">
+        <h4>Artefactos descargables del build</h4>
+        <p>Newman · k6 · OWASP ZAP · Integración. Todo publicado y versionado dentro del run del pipeline, sin herramientas externas.</p>
+        <span class="zoom">→ Click para ampliar</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ NORMAS ════════════ -->
+<section class="block" id="normas">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Respaldo normativo</div>
+    <div class="sec-title">
+      Cada capacidad de la propuesta está respaldada por norma o estándar internacional
+      <small>Defendible ante arquitectura de UPM</small>
+    </div>
+    <p class="sec-lead">
+      La metodología completa es pública en
+      <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">
+        https://e-gregorio.github.io/qa-shiftleft-methodology/
+      </a> ·
+      cada decisión técnica cita la norma que la respalda.
+    </p>
+  </div>
+
+  <div class="norms-grid">
+    <div class="norm-item">
+      <span class="norm-code">ISTQB v4 Foundation 2023</span>
+      <span class="norm-name">Junta Internacional de Certificación de Pruebas de Software</span>
+      <span class="norm-use">Niveles de prueba · Pruebas estáticas y dinámicas · Diseño de casos · Reportes</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">ISO/IEC 25010</span>
+      <span class="norm-name">Modelo de Calidad de Producto de Software</span>
+      <span class="norm-use">Características: Funcional, Rendimiento, Seguridad, Interoperabilidad, Compatibilidad</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">ISO/IEC 25012</span>
+      <span class="norm-name">Modelo de Calidad de Datos</span>
+      <span class="norm-use">Capa SQL transversal · Validación cross-base Bioforest ↔ Zendra</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">ISO/IEC/IEEE 29119-3</span>
+      <span class="norm-name">Documentación de Pruebas de Software</span>
+      <span class="norm-use">Plan Maestro · Plan por Sprint · Informe Final · Informes de Defectos</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">ISO/IEC/IEEE 29119-4</span>
+      <span class="norm-name">Técnicas de Diseño de Pruebas</span>
+      <span class="norm-use">Análisis de Flujo de Datos · Valor Límite · Particiones de Equivalencia</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">ISO/IEC/IEEE 29148</span>
+      <span class="norm-name">Ingeniería de Requisitos</span>
+      <span class="norm-use">Trazabilidad Historia de Usuario → Caso de Prueba → Defecto</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">OWASP API Security Top 10</span>
+      <span class="norm-name">Top 10 de Riesgos de Seguridad en Interfaces de Programación</span>
+      <span class="norm-use">Capa Seguridad Dinámica con OWASP ZAP</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">OWASP Top 10 para Modelos de Lenguaje Grande</span>
+      <span class="norm-name">Riesgos de Seguridad para sistemas con Inteligencia Generativa</span>
+      <span class="norm-use">Capa 7 opcional · Cuando el módulo incorpore asistentes conversacionales</span>
+    </div>
+    <div class="norm-item">
+      <span class="norm-code">ISO 9001:2015 · ISO/IEC 27001:2022</span>
+      <span class="norm-name">Sistemas de Gestión de Calidad y de Seguridad de la Información</span>
+      <span class="norm-use">Marco organizacional · referenciado en metodología pública del autor</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer class="bottom">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <h4>Sobre esta propuesta</h4>
+        <p>
+          Documento preparado por <b style="color:#fff;">Elyer Gregorio Maldonado</b>
+          (Senior QA Automation Engineer) y revisado por
+          <b style="color:#fff;">Karina Salinas</b> (Líder Senior QA Automation Engineer)
+          en Practia Uruguay, para integración al documento oficial de Estrategia de
+          Pruebas del proyecto Bioforest Renewal · Zendra de UPM Forestal Oriental.
+          Una vez aprobada, se incorpora como capítulo de automatización extendida del
+          documento base de Practia versión 1.4.
+        </p>
+        <p style="margin-top: 10px;">
+          <b style="color:#fff;">Metodología pública:</b>
+          <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">
+            https://e-gregorio.github.io/qa-shiftleft-methodology/
+          </a>
+        </p>
+      </div>
+      <div>
+        <h4>Documentos y anclas</h4>
+        <a href="Practia - Propuesta Técnica - UPM - ITT Bioforest Renewal_v014.1.pdf" target="_blank">Propuesta Técnica Practia · Bioforest Renewal v014.1 (PDF)</a>
+        <a href="ANCLAS_SEVERIDAD_PRIORIDAD.html" target="_blank">Anclas de Severidad y Prioridad</a>
+        <a href="ANCLAS_STORY_POINTS.html" target="_blank">Anclas de Story Points</a>
+        <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">Metodología pública QA Shift-Left</a>
+      </div>
+      <div>
+        <h4>Reportes y evidencia operativa</h4>
+        <a href="REPORTE_ANALISIS_ESTATICO.html" target="_blank">Reporte de Análisis Estático (Capa 0)</a>
+        <a href="HU_REG_01_ACTUALIZADA.html" target="_blank">Historia de Usuario actualizada (ejemplo)</a>
+        <a href="dashboard-tridente.html" target="_blank">Quality Dashboard · Las 5 capas</a>
+        <a href="allure-report/index.html" target="_blank">Reporte Allure · Tridente (navegable)</a>
+        <a href="qasl-test-report.html" target="_blank">Reporte Prueba Funcional E2E + Observabilidad</a>
+        <a href="qasl-test-run.mp4" target="_blank">Video MP4 HD del flujo (2 min 24 s)</a>
+        <a href="newman-report.html" target="_blank">Reporte Newman · Contrato de Interfaz</a>
+        <a href="k6-report.html" target="_blank">Reporte k6 · Rendimiento</a>
+        <a href="zap-report.html" target="_blank">Reporte OWASP ZAP · Seguridad Dinámica</a>
+        <a href="integration-report-adops.html" target="_blank">Reporte Pruebas de Integración (HAR)</a>
+        <a href="Data-Migration-Testing.html" target="_blank">Reporte Data Migration Testing · Capa Transversal SQL</a>
+        <a href="AI-Security-Assessment-Google-Gemini-2026-02-16.pdf" target="_blank">Evaluación de Seguridad LLM · Garak sobre Google Gemini (PDF)</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      QASL Framework · Quality Automation Shift Left · Practia Uruguay × UPM Forestal Oriental ·
+      Mayo 2026 · Propuesta de Automatización versión 2.0
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

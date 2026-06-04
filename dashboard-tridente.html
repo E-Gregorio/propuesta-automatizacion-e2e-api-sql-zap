@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>QASL Command Center - CBD Tridente+</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#0d1117; color:#e6edf3; font-family:-apple-system,'Segoe UI',Arial,sans-serif; }
+.wrap { max-width:1400px; margin:0 auto; padding:0 28px 48px; }
+
+/* HEADER */
+.hd { background:linear-gradient(135deg,#0d1117,#161b22,#0d1117); border-bottom:1px solid #30363d; padding:0 28px; }
+.hd-in { display:flex; align-items:center; justify-content:space-between; height:66px; max-width:1400px; margin:0 auto; }
+.brand { display:flex; align-items:center; gap:13px; }
+.logo { width:40px; height:40px; background:linear-gradient(135deg,#238636,#3fb950); border-radius:9px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px; color:#fff; }
+.bn { font-weight:700; font-size:17px; }
+.bs { font-size:11px; color:#8b949e; }
+.hd-r { display:flex; align-items:center; gap:14px; }
+.live { display:flex; align-items:center; gap:6px; background:#1a4a27; border:1px solid #3fb950; border-radius:20px; padding:4px 12px; font-size:11px; font-weight:600; color:#3fb950; }
+.dotlive { width:7px; height:7px; background:#3fb950; border-radius:50%; }
+.ts { font-size:11px; color:#8b949e; }
+
+/* CONTEXT BAR */
+.ctx { background:#161b22; border-bottom:1px solid #30363d; padding:0 28px; }
+.ctx-in { display:flex; align-items:center; gap:22px; height:46px; max-width:1400px; margin:0 auto; font-size:11px; color:#8b949e; flex-wrap:wrap; }
+.ctx-in b { color:#e6edf3; }
+.proj-tag { background:#0d2a4a; border:1px solid #58a6ff; color:#58a6ff; padding:3px 12px; border-radius:6px; font-weight:700; font-size:11px; }
+.amb-tag { padding:3px 14px; border-radius:6px; font-weight:800; font-size:11px; letter-spacing:.5px; }
+.deploy { background:#21262d; border-bottom:1px solid #30363d; padding:0 28px; }
+.deploy-in { display:flex; align-items:center; gap:22px; height:44px; max-width:1400px; margin:0 auto; font-size:11px; color:#8b949e; flex-wrap:wrap; }
+.deploy-in b { color:#e6edf3; }
+.deploy-lbl { font-size:10px; text-transform:uppercase; letter-spacing:.8px; color:#8b949e; font-weight:600; }
+
+/* HERO */
+.hero { background:linear-gradient(135deg,#161b22,#21262d); border:1px solid #30363d; border-radius:12px; padding:26px 30px; margin:24px 0; display:flex; align-items:center; gap:36px; flex-wrap:wrap; }
+.qi-wrap { text-align:center; min-width:160px; }
+.qi-cap { font-size:11px; color:#8b949e; font-weight:600; text-transform:uppercase; letter-spacing:.8px; margin-bottom:8px; }
+.qi { font-size:70px; font-weight:900; line-height:1; }
+.qi.high { color:#3fb950; } .qi.mid { color:#d29922; } .qi.low { color:#f0883e; }
+.qi-sub { font-size:12px; color:#8b949e; margin-top:6px; max-width:170px; }
+.divider { width:1px; height:90px; background:#30363d; }
+.bd { flex:1; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; min-width:340px; }
+.bd-label { font-size:11px; color:#8b949e; margin-bottom:6px; }
+.bd-value { font-size:22px; font-weight:700; margin-bottom:6px; }
+.bd-track { height:5px; background:#21262d; border-radius:3px; overflow:hidden; }
+.bd-fill { height:100%; border-radius:3px; }
+.ex { min-width:250px; background:#21262d; border:1px solid #30363d; border-radius:9px; padding:15px 18px; }
+.ex-t { font-size:11px; color:#8b949e; font-weight:600; text-transform:uppercase; letter-spacing:.8px; margin-bottom:10px; }
+.ex-row { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid #30363d; font-size:12.5px; }
+.ex-row:last-child { border:0; }
+.ex-k { color:#8b949e; }
+.ok { color:#3fb950; font-weight:600; } .warn { color:#d29922; font-weight:600; } .fail { color:#f85149; font-weight:600; }
+
+/* SECTION TITLE */
+.sec-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:#8b949e; margin:0 0 12px 2px; }
+
+/* KPI */
+.kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:24px; }
+.kpi { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; position:relative; overflow:hidden; }
+.kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+.kpi.green::before { background:#3fb950; } .kpi.blue::before { background:#58a6ff; }
+.kpi.yellow::before { background:#d29922; } .kpi.red::before { background:#f85149; }
+.kpi.purple::before { background:#bc8cff; }
+.kpi-v { font-size:32px; font-weight:800; line-height:1; }
+.kpi-l { font-size:12px; color:#8b949e; margin-top:7px; font-weight:500; }
+.kpi-t { font-size:11px; color:#8b949e; margin-top:8px; }
+
+/* CARDS / CHARTS */
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-bottom:24px; }
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.card { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; }
+.card-t { font-size:13px; font-weight:700; margin-bottom:3px; }
+.card-s { font-size:11px; color:#8b949e; margin-bottom:16px; }
+.legend { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:12px; font-size:11px; color:#8b949e; }
+.legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; }
+
+/* METRIC BARS */
+.mrow { padding:9px 0; border-bottom:1px solid #30363d; }
+.mrow:last-child { border:0; }
+.mhead { display:flex; justify-content:space-between; margin-bottom:6px; font-size:12.5px; }
+.mtrack { height:7px; background:#21262d; border-radius:4px; overflow:hidden; }
+.mfill { height:100%; border-radius:4px; }
+
+/* TABLES */
+table { width:100%; border-collapse:collapse; font-size:12.5px; }
+th { padding:9px 14px; text-align:left; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.7px; color:#8b949e; border-bottom:1px solid #30363d; background:#21262d; }
+td { padding:10px 14px; border-bottom:1px solid #30363d; }
+tr:last-child td { border:0; }
+.b { padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.b-green { background:#1a4a27; color:#3fb950; } .b-red { background:#3d0f0d; color:#f85149; }
+.dot { width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:8px; }
+
+/* DRILL-DOWN */
+.dd { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:20px; margin-bottom:24px; }
+.dd-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px; }
+.dd-item { background:#21262d; border:1px solid #30363d; border-radius:9px; padding:14px; }
+.dd-tab { font-size:13px; font-weight:700; color:#58a6ff; }
+.dd-desc { font-size:11px; color:#8b949e; margin-top:5px; line-height:1.5; }
+
+/* FOOTER */
+.foot { border-top:1px solid #30363d; padding-top:18px; font-size:11.5px; color:#8b949e; text-align:center; line-height:1.7; }
+.foot b { color:#e6edf3; }
+
+/* ADI - capa de integracion */
+.adi-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; margin-bottom:16px; }
+.norm { display:inline-block; font-size:10px; font-weight:600; color:#39d0d8; background:#0e2f31; border:1px solid #39d0d8; border-radius:5px; padding:3px 9px; margin:2px 0 2px 6px; }
+.adi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+.adi-kpi { background:#21262d; border:1px solid #30363d; border-radius:9px; padding:14px 16px; }
+.adi-v { font-size:26px; font-weight:800; line-height:1; }
+.adi-l { font-size:12px; font-weight:600; margin-top:6px; }
+.adi-d { font-size:10.5px; color:#8b949e; margin-top:3px; }
+.flow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:11.5px; }
+.flow .step { background:#21262d; border:1px solid #30363d; border-radius:6px; padding:6px 12px; font-weight:600; }
+.flow .arr { color:#8b949e; font-weight:700; }
+
+@media (max-width:1100px) { .kpis,.row3 { grid-template-columns:1fr 1fr; } .bd { grid-template-columns:1fr 1fr; } .adi-grid { grid-template-columns:1fr 1fr; } }
+</style></head><body>
+
+<div class="hd"><div class="hd-in">
+  <div class="brand"><div class="logo">QA</div>
+    <div><div class="bn">QASL Command Center</div>
+      <div class="bs">5 niveles de prueba - Shift-Left - Elyer G. Maldonado &amp; Karina Salinas</div></div></div>
+  <div class="hd-r"><div class="live"><div class="dotlive"></div>BUILD local</div>
+    <div class="ts">Generado: 22/05/2026 19:00</div></div>
+</div></div>
+
+<div class="deploy"><div class="deploy-in">
+  <span class="deploy-lbl">Despliegue evaluado</span>
+  <span class="amb-tag" style="background:#58a6ff22;border:1px solid #58a6ff;color:#58a6ff">QA</span>
+  <span>Version: <b>v1.0.0</b></span>
+  <span>Build: <b>local</b></span>
+  <span>Regresion: <b>#-</b> &middot; Ejecucion manual</span>
+  <span>Rama: <b>main</b> @ <b>-</b></span>
+  <span>Disparada por: <b>Elyer Maldonado</b></span>
+  <span style="margin-left:auto">Fecha: <b>22/05/2026 19:00</b></span>
+</div></div>
+
+<div class="ctx"><div class="ctx-in">
+  <span class="proj-tag">UPM - Bioforest Renewal (Zendra)</span>
+  <span>Modulo: <b>CBD - Datos Maestros</b></span>
+  <span>HU: <b>Crear Rodal</b></span>
+  <span>Test Plan: <b>#37 / Suite 39</b></span>
+  <span>Azure DevOps: <b>elyer-qasl / Practia-Demo</b></span>
+  <span>Normas: <b>ISO/IEC/IEEE 29119-3 - ISTQB v4 - ISO 25012 - OWASP</b></span>
+</div></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="qi-wrap">
+      <div class="qi-cap">Quality Index</div>
+      <div class="qi mid">79</div>
+      <div class="qi-sub">Gestion activa - hallazgos en seguimiento</div>
+    </div>
+    <div class="divider"></div>
+    <div class="bd"><div class="bd-item"><div class="bd-label">Cobertura E2E</div><div class="bd-value" style="color:#3fb950">100%</div><div class="bd-track"><div class="bd-fill" style="width:100%;background:#3fb950"></div></div></div><div class="bd-item"><div class="bd-label">API Health</div><div class="bd-value" style="color:#3fb950">100%</div><div class="bd-track"><div class="bd-fill" style="width:100%;background:#3fb950"></div></div></div><div class="bd-item"><div class="bd-label">Integracion (ADI)</div><div class="bd-value" style="color:#d29922">75%</div><div class="bd-track"><div class="bd-fill" style="width:75%;background:#d29922"></div></div></div><div class="bd-item"><div class="bd-label">Performance SLO</div><div class="bd-value" style="color:#f85149">33%</div><div class="bd-track"><div class="bd-fill" style="width:33%;background:#f85149"></div></div></div><div class="bd-item"><div class="bd-label">Seguridad</div><div class="bd-value" style="color:#d29922">70%</div><div class="bd-track"><div class="bd-fill" style="width:70%;background:#d29922"></div></div></div></div>
+    <div class="divider"></div>
+    <div class="ex"><div class="ex-t">Resumen Ejecutivo</div><div class="ex-row"><span class="ex-k">Test Plan</span><span class="ok">#37 - Suite 39</span></div><div class="ex-row"><span class="ex-k">E2E Playwright</span><span class="ok">7/7 passed</span></div><div class="ex-row"><span class="ex-k">API Newman</span><span class="ok">18/18 asserts</span></div><div class="ex-row"><span class="ex-k">Integracion ADI</span><span class="warn">404 integraciones / 21 alertas</span></div><div class="ex-row"><span class="ex-k">Performance k6</span><span class="fail">1/3 SLO</span></div><div class="ex-row"><span class="ex-k">Seguridad ZAP</span><span class="warn">0 High / 3 Medium</span></div></div>
+  </div>
+
+  <div class="sec-t">KPIs de la corrida</div>
+  <div class="kpis"><div class="kpi green"><div class="kpi-v" style="color:#3fb950">87.8%</div><div class="kpi-l">Pass Rate Global</div><div class="kpi-t">36 de 41 verificaciones</div></div><div class="kpi blue"><div class="kpi-v" style="color:#58a6ff">41</div><div class="kpi-l">Verificaciones</div><div class="kpi-t">capas pass/fail (E2E/API/Perf/Sec)</div></div><div class="kpi green"><div class="kpi-v" style="color:#3fb950">36</div><div class="kpi-l">Passed</div><div class="kpi-t">ejecuciones exitosas</div></div><div class="kpi red"><div class="kpi-v" style="color:#f85149">5</div><div class="kpi-l">Hallazgos</div><div class="kpi-t">defectos / SLO incumplidos</div></div><div class="kpi purple"><div class="kpi-v" style="color:#f85149">357 ms</div><div class="kpi-l">Latencia p95</div><div class="kpi-t">failure rate 43.7%</div></div></div>
+
+  <div class="row3">
+    <div class="card">
+      <div class="card-t">Distribucion de resultados</div>
+      <div class="card-s">Verificaciones pass/fail (E2E / API / Performance / Security)</div>
+      <svg width="170" height="170" viewBox="0 0 170 170" style="display:block;margin:0 auto"><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#21262d" stroke-width="24"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#3fb950" stroke-width="24" stroke-dasharray="402.74 55.94" stroke-dashoffset="-0.00" transform="rotate(-90 85.0 85.0)"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#f85149" stroke-width="24" stroke-dasharray="55.94 402.74" stroke-dashoffset="-402.74" transform="rotate(-90 85.0 85.0)"/><text x="85.0" y="83.0" text-anchor="middle" font-size="30" font-weight="800" fill="#e6edf3">87.8%</text><text x="85.0" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">pass rate</text></svg>
+      <div class="legend"><span><i style="background:#3fb950"></i>Passed 36</span>
+        <span><i style="background:#f85149"></i>Hallazgos 5</span></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Health Score por capa</div>
+      <div class="card-s">E2E - API - Integracion - Performance - Seguridad</div>
+      <div style="margin-top:6px"><div class="mrow"><div class="mhead"><span>E2E - Playwright</span><span style="color:#3fb950;font-weight:700">100%</span></div><div class="mtrack"><div class="mfill" style="width:100%;background:#3fb950"></div></div></div><div class="mrow"><div class="mhead"><span>API - Newman</span><span style="color:#3fb950;font-weight:700">100%</span></div><div class="mtrack"><div class="mfill" style="width:100%;background:#3fb950"></div></div></div><div class="mrow"><div class="mhead"><span>Integracion - ADI</span><span style="color:#d29922;font-weight:700">75%</span></div><div class="mtrack"><div class="mfill" style="width:75%;background:#d29922"></div></div></div><div class="mrow"><div class="mhead"><span>Performance - k6</span><span style="color:#f85149;font-weight:700">33%</span></div><div class="mtrack"><div class="mfill" style="width:33%;background:#f85149"></div></div></div><div class="mrow"><div class="mhead"><span>Security - ZAP</span><span style="color:#d29922;font-weight:700">70%</span></div><div class="mtrack"><div class="mfill" style="width:70%;background:#d29922"></div></div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-t">Seguridad por nivel de riesgo</div>
+      <div class="card-s">OWASP ZAP Baseline - 13 alertas</div>
+      <svg width="170" height="170" viewBox="0 0 170 170" style="display:block;margin:0 auto"><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#21262d" stroke-width="24"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#f0883e" stroke-width="24" stroke-dasharray="105.85 352.83" stroke-dashoffset="-0.00" transform="rotate(-90 85.0 85.0)"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#d29922" stroke-width="24" stroke-dasharray="176.41 282.26" stroke-dashoffset="-105.85" transform="rotate(-90 85.0 85.0)"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#58a6ff" stroke-width="24" stroke-dasharray="176.41 282.26" stroke-dashoffset="-282.26" transform="rotate(-90 85.0 85.0)"/><text x="85.0" y="83.0" text-anchor="middle" font-size="30" font-weight="800" fill="#e6edf3">13</text><text x="85.0" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">alertas</text></svg>
+      <div class="legend"><span><i style="background:#f85149"></i>High</span>
+        <span><i style="background:#f0883e"></i>Medium</span>
+        <span><i style="background:#d29922"></i>Low</span>
+        <span><i style="background:#58a6ff"></i>Info</span></div>
+    </div>
+  </div>
+
+  <div class="sec-t">Nivel 2 - Pruebas de Integracion - Analisis Dinamico de Integraciones (ADI)</div>
+  <div class="card" style="margin-bottom:24px">
+    <div class="adi-head">
+      <div>
+        <div class="card-t">Mapa de integracion por trazabilidad de trafico real</div>
+        <div class="card-s">Motor QASL ADI - sigue el dato vivo entre sistemas (data-flow) - fuente: adops-real-traffic.har</div>
+      </div>
+      <div style="text-align:right;max-width:540px">
+        <div style="font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:.7px;margin-bottom:2px">Respaldo normativo</div>
+        <span class="norm">ISTQB v4 (System Integration Testing)</span><span class="norm">ISO/IEC 25010 (Interoperability)</span><span class="norm">ISO/IEC/IEEE 29119-3/-4</span><span class="norm">OWASP API Security</span>
+      </div>
+    </div>
+    <div class="adi-grid"><div class="adi-kpi"><div class="adi-v" style="color:#bc8cff">208</div><div class="adi-l">Sistemas</div><div class="adi-d">hosts/servicios detectados</div></div><div class="adi-kpi"><div class="adi-v" style="color:#58a6ff">404</div><div class="adi-l">Integraciones</div><div class="adi-d">conexiones sistema-a-sistema</div></div><div class="adi-kpi"><div class="adi-v" style="color:#39d0d8">2045</div><div class="adi-l">Cadenas de datos</div><div class="adi-d">valores rastreados (data-flow)</div></div><div class="adi-kpi"><div class="adi-v" style="color:#e6edf3">940</div><div class="adi-l">Requests</div><div class="adi-d">707 OK / 9 error</div></div><div class="adi-kpi"><div class="adi-v" style="color:#d29922">75.2%</div><div class="adi-l">Tasa de exito</div><div class="adi-d">salud de integracion</div></div><div class="adi-kpi"><div class="adi-v" style="color:#f0883e">21</div><div class="adi-l">Alertas</div><div class="adi-d">hops lentos / con error</div></div><div class="adi-kpi"><div class="adi-v" style="color:#d29922">29</div><div class="adi-l">Captcha</div><div class="adi-d">controles anti-bot (seguridad)</div></div><div class="adi-kpi"><div class="adi-v" style="color:#58a6ff">9</div><div class="adi-l">Longitudinales</div><div class="adi-d">sistemas multi-modulo</div></div></div>
+    <div class="row2" style="margin:0">
+      <div>
+        <div class="card-s" style="margin-bottom:10px">Tipos de valor que viajan entre sistemas (evidencia de integracion real)</div>
+        <svg width="170" height="170" viewBox="0 0 170 170" style="display:block;margin:0 auto"><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#21262d" stroke-width="24"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#58a6ff" stroke-width="24" stroke-dasharray="271.26 187.41" stroke-dashoffset="-0.00" transform="rotate(-90 85.0 85.0)"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#bc8cff" stroke-width="24" stroke-dasharray="138.09 320.58" stroke-dashoffset="-271.26" transform="rotate(-90 85.0 85.0)"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#39d0d8" stroke-width="24" stroke-dasharray="33.54 425.14" stroke-dashoffset="-409.35" transform="rotate(-90 85.0 85.0)"/><circle cx="85.0" cy="85.0" r="73.0" fill="none" stroke="#f0883e" stroke-width="24" stroke-dasharray="15.78 442.89" stroke-dashoffset="-442.89" transform="rotate(-90 85.0 85.0)"/><text x="85.0" y="83.0" text-anchor="middle" font-size="30" font-weight="800" fill="#e6edf3">404</text><text x="85.0" y="103.0" text-anchor="middle" font-size="11" fill="#8b949e">integraciones</text></svg>
+        <div class="legend"><span><i style="background:#58a6ff"></i>ID (275)</span><span><i style="background:#bc8cff"></i>VALUE (140)</span><span><i style="background:#39d0d8"></i>UUID (34)</span><span><i style="background:#f0883e"></i>TOKEN (16)</span></div>
+      </div>
+      <div>
+        <div class="card-s" style="margin-bottom:10px">Pipeline del analisis (offline, reproducible)</div>
+        <div class="flow">
+          <span class="step">Capturar (HAR)</span><span class="arr">&rarr;</span>
+          <span class="step">Normalizar (HAR 1.2)</span><span class="arr">&rarr;</span>
+          <span class="step">Analizar (ADI)</span><span class="arr">&rarr;</span>
+          <span class="step">Publicar</span><span class="arr">&rarr;</span>
+          <span class="step">Observar (Grafana)</span>
+        </div>
+        <div style="margin-top:16px;padding:12px 14px;background:#21262d;border:1px solid #30363d;border-radius:9px;font-size:12px;line-height:1.6">
+          <b style="color:#39d0d8">Como detecta una integracion:</b> un valor (JWT, UUID, ID, token)
+          que <b>nace en la respuesta de un sistema A</b> y <b>reaparece en el request a un sistema B</b>
+          es una dependencia real, probada con dato vivo &mdash; no inferida de un diagrama.
+          <div style="margin-top:8px;color:#8b949e">
+            2045 cadenas rastreadas &middot; 4 sistemas con capa de seguridad
+            (cookies/tokens) &middot; reporte completo navegable en <b>Artifacts</b> del build.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card" style="padding:0">
+      <div style="padding:16px 20px;border-bottom:1px solid #30363d;font-size:13px;font-weight:700">
+        Performance - SLOs (k6) &nbsp;
+        <span class="b b-red">1/3</span></div>
+      <table><thead><tr><th>Service Level Objective</th><th>Estado</th></tr></thead>
+        <tbody><tr><td>http_req_failed rate<0.10</td><td><span class="b b-red">FAIL</span></td></tr><tr><td>business_read_success rate>0.95</td><td><span class="b b-green">PASS</span></td></tr><tr><td>http_req_duration p(95)<250</td><td><span class="b b-red">FAIL</span></td></tr></tbody></table>
+      <div style="padding:12px 20px;font-size:11px;color:#8b949e">
+        142 requests - failure rate 43.7% - p95 357 ms</div>
+    </div>
+    <div class="card" style="padding:0">
+      <div style="padding:16px 20px;border-bottom:1px solid #30363d;font-size:13px;font-weight:700">
+        Seguridad - OWASP ZAP &nbsp;
+        <span class="b b-red">
+        0 High / 3 Medium</span></div>
+      <table><thead><tr><th>Nivel de riesgo</th><th>Cantidad</th></tr></thead>
+        <tbody><tr><td><span class="dot" style="background:#f85149"></span>High</td><td><b>0</b></td></tr><tr><td><span class="dot" style="background:#f0883e"></span>Medium</td><td><b>3</b></td></tr><tr><td><span class="dot" style="background:#d29922"></span>Low</td><td><b>5</b></td></tr><tr><td><span class="dot" style="background:#58a6ff"></span>Informational</td><td><b>5</b></td></tr></tbody></table>
+      <div style="padding:12px 20px;font-size:11px;color:#8b949e">
+        Sin vulnerabilidades High - 3 Medium en seguimiento (cabeceras / config)</div>
+    </div>
+  </div>
+
+  <div class="dd">
+    <div class="card-t">Detalle completo dentro de Azure DevOps</div>
+    <div class="card-s">Este dashboard es la vista ejecutiva. El drill-down vive en las pestanas NATIVAS del pipeline.</div>
+    <div class="dd-grid">
+      <div class="dd-item"><div class="dd-tab">Tests</div>
+        <div class="dd-desc">Las 41 verificaciones por capa, con detalle de cada fallo.</div></div>
+      <div class="dd-item"><div class="dd-tab">Allure Report</div>
+        <div class="dd-desc">Reporte E2E navegable: Behaviors, Suites, Timeline, pasos.</div></div>
+      <div class="dd-item"><div class="dd-tab">Artifacts</div>
+        <div class="dd-desc">Reportes completos Newman / k6 / ZAP / ADI (mapa de integracion) descargables.</div></div>
+      <div class="dd-item"><div class="dd-tab">Test Plans - Runs</div>
+        <div class="dd-desc">Trazabilidad HU -&gt; TC -&gt; Bug. Plan 37 / Suite 39.</div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>QASL Command Center</b> - Metodologia QASL Shift-Left - 5 niveles: E2E + API + Integracion (ADI) + Performance + Security<br>
+    Respaldo normativo: ISTQB v4 - ISO/IEC/IEEE 29119-1/-3/-4 - ISO/IEC 25010/25012 - ISO/IEC 29148 - OWASP -
+    <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/05_Guias/marco-normativo-estandares.html" target="_blank" style="color:#39d0d8;text-decoration:none">ver marco normativo completo &rarr;</a><br>
+    <b>Karina Salinas</b> (Lider Senior QA Automation Engineer) - <b>Elyer Gregorio Maldonado</b> (Senior QA Automation Engineer)<br>
+    Practia Global - Proyecto Bioforest Renewal (Zendra) - UPM Forestal Oriental -
+    <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank" style="color:#39d0d8;text-decoration:none">Metodologia QA Shift-Left</a>
+  </div>
+
+</div></body></html>

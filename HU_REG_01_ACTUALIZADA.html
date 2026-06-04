@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia de Usuario HU_REG_01 · Actualizada tras Análisis Estático</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:        #5C85D6;
+    --blue-dark:   #134591;
+    --blue-strong: #1B5BB8;
+    --blue-soft:   #E8F0FB;
+    --ink:         #0E0E14;
+    --text:        #1F1F28;
+    --muted:       #6B6B78;
+    --bg-alt:      #FAFAFC;
+    --border:      #E2E5EC;
+    --green:       #4CAF50;
+    --green-soft:  #F1F8E9;
+    --orange:      #FF9800;
+  }
+  body {
+    font-family: 'Inter Tight', Arial, sans-serif;
+    background: var(--bg-alt); color: var(--text);
+    margin: 0; padding: 0; line-height: 1.6;
+  }
+
+  header.top {
+    background: var(--ink); color: #fff;
+    padding: 18px 36px; border-bottom: 4px solid var(--blue-strong);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  header .brand { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: -.01em; }
+  header .brand span { color: var(--blue-strong); }
+  header .back-link {
+    color: rgba(255,255,255,.8); font-size: .82rem;
+    background: rgba(255,255,255,.08); padding: 6px 14px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,.15);
+    text-decoration: none; transition: all .15s ease;
+  }
+  header .back-link:hover { background: var(--blue-strong); color: #fff; border-color: var(--blue-strong); }
+
+  .info-banner {
+    background: linear-gradient(135deg, var(--green-soft) 0%, var(--blue-soft) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 36px;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--ink);
+  }
+  .info-banner b { color: var(--green); }
+  .info-banner .check { color: var(--green); font-weight: 800; font-size: 1rem; }
+
+  .us-container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+  .us-header {
+    background: var(--blue);
+    color: white; padding: 18px; text-align: center;
+    font-weight: 700; font-size: 1.2rem; margin-bottom: 0;
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: .05em;
+    border-radius: 8px 8px 0 0;
+  }
+  .us-table {
+    width: 100%; border-collapse: collapse; margin: 0;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(14,14,20,.08);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+  }
+  .us-table td, .us-table th {
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    vertical-align: top; text-align: left;
+  }
+  .label {
+    background: var(--blue); color: white;
+    font-weight: 700; width: 220px;
+    font-family: 'Manrope', sans-serif;
+    font-size: .9rem;
+  }
+  .content { background: white; font-size: .92rem; }
+  .content b, .content strong { color: var(--ink); }
+  .link-ref { color: var(--blue-strong); text-decoration: underline; font-style: italic; }
+  .description-format { margin: 5px 0; }
+  .scenario-title {
+    font-weight: 700; margin-top: 14px;
+    color: var(--ink);
+    font-family: 'Manrope', sans-serif;
+  }
+  .scenario-title .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 100px;
+    font-size: 11px; margin-left: 8px;
+    font-family: 'Manrope', sans-serif; font-weight: 700;
+  }
+  .badge-original { background: var(--blue); color: white; }
+  .badge-agregado { background: var(--green); color: white; }
+  .scenario-content {
+    margin: 6px 0 12px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: .85rem;
+    background: #f8f9fa;
+    padding: 12px 14px;
+    border-left: 4px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+    line-height: 1.7;
+  }
+  .scenario-content.scenario-nuevo {
+    border-left-color: var(--green);
+    background: var(--green-soft);
+  }
+  .br-item { margin: 6px 0; }
+  .out-scope-item { margin-bottom: 10px; }
+  .cobertura-info {
+    background: var(--green-soft); padding: 12px 16px;
+    margin-top: 14px; border-radius: 6px;
+    font-size: .85rem;
+    border-left: 4px solid var(--green);
+  }
+  .cobertura-info b { color: var(--green); }
+
+  footer.bottom {
+    background: var(--ink); color: rgba(255,255,255,.7);
+    padding: 30px 36px 20px; margin-top: 50px;
+    border-top: 4px solid var(--blue-strong);
+    font-size: .8rem; text-align: center;
+  }
+  footer.bottom a { color: #fff; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">QASL · Quality Automation <span>Shift Left</span></div>
+  <a href="REPORTE_ANALISIS_ESTATICO.html" class="back-link">← Volver al Reporte de Análisis Estático</a>
+</header>
+
+<div class="info-banner">
+  <span class="check">✓</span> <b>Historia de Usuario actualizada</b> tras el análisis estático ·
+  Cobertura proyectada: <b>100 %</b> · 5 nuevos Criterios de Aceptación incorporados
+</div>
+
+<div class="us-container">
+  <div class="us-header">HISTORIA DE USUARIO · HU_REG_01</div>
+  <table class="us-table">
+    <tr>
+      <th scope="row" class="label">ID</th>
+      <td class="content"><b>HU_REG_01</b></td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Nombre</th>
+      <td class="content">Registro de Nuevo Usuario</td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Épica</th>
+      <td class="content">
+        Módulo de Onboarding<br>
+        <span class="link-ref">Enlace a documentación de la Épica</span>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Prioridad</th>
+      <td class="content">Alta — MVP 1</td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Estado</th>
+      <td class="content"><b style="color: var(--green);">Aprobada</b> tras Análisis Estático — Lista para desarrollo</td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Descripción</th>
+      <td class="content">
+        <div class="description-format"><strong>Como</strong> visitante del sitio de comercio electrónico</div>
+        <div class="description-format"><strong>Quiero</strong> registrar una cuenta nueva con mi email, nombre y contraseña</div>
+        <div class="description-format"><strong>Para</strong> poder acceder a las funcionalidades de compra del sitio</div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Usuarios / Roles</th>
+      <td class="content">Visitante anónimo del sitio (sin sesión iniciada).</td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Reglas de Negocio</th>
+      <td class="content">
+        <div class="br-item"><strong>BR1:</strong> El email del usuario debe ser único en el sistema. No se permiten registros duplicados con el mismo email.</div>
+        <div class="br-item"><strong>BR2:</strong> El password debe tener un mínimo de 6 caracteres alfanuméricos.</div>
+        <div class="br-item"><strong>BR3:</strong> Los campos email, nombre y password son obligatorios para completar el registro.</div>
+        <div class="br-item"><strong>BR4:</strong> Tras un registro exitoso debe mostrarse un mensaje de confirmación visible para el usuario.</div>
+        <br>
+        <span class="link-ref">CU-XXX · Casos de uso relacionados</span>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Precondiciones</th>
+      <td class="content">
+        • Sitio público accesible en <code>https://automationexercise.com</code><br>
+        • Conexión a internet estable<br>
+        • Navegador soportado (Chromium, Firefox, WebKit)<br>
+        • JavaScript habilitado en el navegador
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Dependencias</th>
+      <td class="content">
+        • Endpoint público de registro (<code>POST /api/createAccount</code>) operativo<br>
+        • Validación de campos obligatorios en el frontend disponible<br>
+        • Base de datos de usuarios accesible con verificación de unicidad de email
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Estimaciones (VCR)</th>
+      <td class="content">
+        Story Points (SP): <strong>5</strong><br>
+        Valor (V 1–3): <strong>3</strong><br>
+        Costo (C 1–3): <strong>2</strong><br>
+        Probabilidad (P 1–3): <strong>2</strong><br>
+        Impacto (I 1–3): <strong>3</strong><br>
+        <strong>Riesgo (R) = P × I = 2 × 3 = 6</strong><br>
+        <strong>Total VCR = V + C + R = 3 + 2 + 6 = 11</strong><br>
+        <em>Decisión:</em> <strong style="color: var(--green);">VCR ≥ 9 → Automatizar y pasa a regresión</strong>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Escenarios de Prueba (Criterios de Aceptación)</th>
+      <td class="content">
+
+        <div class="scenario-title">E1: Acceso al formulario de registro <span class="badge badge-original">ORIGINAL</span></div>
+        <div class="scenario-content"><strong>DADO</strong> que soy un visitante en la página principal
+<strong>CUANDO</strong> hago click en el botón "Signup / Login"
+<strong>ENTONCES</strong> se muestra el formulario con los campos de registro</div>
+
+        <div class="scenario-title">E2: Registro con datos válidos <span class="badge badge-original">ORIGINAL</span></div>
+        <div class="scenario-content"><strong>DADO</strong> que estoy en el formulario de registro
+<strong>CUANDO</strong> ingreso un email, un nombre y una contraseña válidos y envío el formulario
+<strong>ENTONCES</strong> el sistema crea la cuenta correctamente</div>
+
+        <div class="scenario-title">E3: Email ya registrado · BR1 <span class="badge badge-agregado">AGREGADO POR ANÁLISIS ESTÁTICO</span></div>
+        <div class="scenario-content scenario-nuevo"><strong>DADO</strong> que estoy en el formulario de registro y ya existe un usuario registrado con el email 'usuario@ejemplo.com'
+<strong>CUANDO</strong> intento registrarme ingresando el mismo email 'usuario@ejemplo.com', un nombre y una contraseña válidos
+<strong>ENTONCES</strong> el sistema muestra un mensaje de error indicando que el email ya está registrado
+<strong>Y</strong> el sistema no crea una cuenta duplicada y mantiene el formulario visible para corregir el email</div>
+
+        <div class="scenario-title">E4: Contraseña insuficiente · BR2 <span class="badge badge-agregado">AGREGADO POR ANÁLISIS ESTÁTICO</span></div>
+        <div class="scenario-content scenario-nuevo"><strong>DADO</strong> que estoy en el formulario de registro
+<strong>CUANDO</strong> ingreso un email válido, un nombre válido y una contraseña con menos de 6 caracteres (ejemplo: '12abc') y envío el formulario
+<strong>ENTONCES</strong> el sistema muestra un mensaje de error indicando que la contraseña debe tener mínimo 6 caracteres alfanuméricos
+<strong>Y</strong> el sistema no crea la cuenta y mantiene el formulario visible para corregir la contraseña</div>
+
+        <div class="scenario-title">E5: Campos obligatorios vacíos · BR3 <span class="badge badge-agregado">AGREGADO POR ANÁLISIS ESTÁTICO</span></div>
+        <div class="scenario-content scenario-nuevo"><strong>DADO</strong> que estoy en el formulario de registro
+<strong>CUANDO</strong> dejo uno o más campos obligatorios (email, nombre o password) vacíos e intento enviar el formulario
+<strong>ENTONCES</strong> el sistema muestra mensajes de error indicando qué campos obligatorios faltan por completar
+<strong>Y</strong> el sistema no crea la cuenta y mantiene el formulario visible con los campos marcados como requeridos</div>
+
+        <div class="scenario-title">E6: Mensaje de confirmación visible · BR4 positivo <span class="badge badge-agregado">AGREGADO POR ANÁLISIS ESTÁTICO</span></div>
+        <div class="scenario-content scenario-nuevo"><strong>DADO</strong> que estoy en el formulario de registro
+<strong>CUANDO</strong> ingreso un email único, un nombre y una contraseña válidos y envío el formulario
+<strong>ENTONCES</strong> el sistema muestra un mensaje de confirmación visible indicando que el registro fue exitoso
+<strong>Y</strong> el mensaje de confirmación contiene información clara sobre el éxito de la operación</div>
+
+        <div class="scenario-title">E7: Sin mensaje de confirmación al fallar · BR4 negativo <span class="badge badge-agregado">AGREGADO POR ANÁLISIS ESTÁTICO</span></div>
+        <div class="scenario-content scenario-nuevo"><strong>DADO</strong> que estoy en el formulario de registro
+<strong>CUANDO</strong> ingreso datos inválidos (email duplicado o contraseña menor a 6 caracteres) y envío el formulario
+<strong>ENTONCES</strong> el sistema NO muestra el mensaje de confirmación de registro exitoso
+<strong>Y</strong> el sistema muestra mensajes de error específicos en lugar del mensaje de confirmación</div>
+
+        <div class="cobertura-info">
+          <b>✓ Cobertura tras el análisis: 100 %</b> · 4 Reglas de Negocio cubiertas con criterios positivos y negativos · 7 escenarios totales (2 originales + 5 agregados por el motor)
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Dentro del Alcance</th>
+      <td class="content">
+        • Formulario de registro con campos email, nombre y password<br>
+        • Creación de cuenta con datos válidos<br>
+        • Mensaje de confirmación al usuario
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Fuera del Alcance</th>
+      <td class="content">
+        <div class="out-scope-item">• Login del usuario tras el registro<br>&nbsp;&nbsp;&nbsp;&nbsp;◦ Cubierto por: <span class="link-ref">HU_LOG_01 — Login de Usuario</span></div>
+        <div class="out-scope-item">• Recuperación de contraseña<br>&nbsp;&nbsp;&nbsp;&nbsp;◦ Cubierto por: <span class="link-ref">HU_REG_02 — Recuperar Password</span></div>
+        <div class="out-scope-item">• Login con cuentas sociales (Google, Facebook)<br>&nbsp;&nbsp;&nbsp;&nbsp;◦ No incluido en MVP 1</div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Referencias normativas</th>
+      <td class="content">
+        <span class="link-ref">ISO/IEC/IEEE 29119-3:2021 · Test Documentation</span><br>
+        <span class="link-ref">ISO/IEC/IEEE 29148:2018 · Requirements Engineering</span><br>
+        <span class="link-ref">ISTQB CTFL v4.0 (2023) · Certified Tester Foundation Level</span><br>
+        <span class="link-ref">OWASP Top 10:2021 · Web Application Security Risks</span>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" class="label">Notas / Comentarios</th>
+      <td class="content">
+        <b>Historia actualizada por el motor de Análisis Estático del marco QASL.</b>
+        Borrador inicial del Analista Funcional + 5 escenarios sugeridos automáticamente
+        para cerrar las brechas de cobertura detectadas (3 de severidad Alta sobre BR1, BR2,
+        BR3 y 2 de severidad Media sobre BR4). Cobertura proyectada del 25 % al 100 %.
+        Lista para revisión final del Analista Funcional y pase a desarrollo.
+      </td>
+    </tr>
+  </table>
+</div>
+
+<footer class="bottom">
+  <p>
+    QASL · Quality Automation Shift Left · Capa 0 Pruebas Estáticas · Elyer Gregorio Maldonado · 2026
+    <br><a href="REPORTE_ANALISIS_ESTATICO.html">Ver Reporte de Análisis Estático</a> ·
+    <a href="PRESENTACION-PROPUESTA-AUTOMATION-UPM.html">Volver a la presentación principal</a>
+  </p>
+</footer>
+
+</body>
+</html>

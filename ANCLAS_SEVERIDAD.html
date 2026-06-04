@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anclas de Severidad de Defectos · QA Shift-Left Methodology</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:        #1B5BB8;
+    --blue-dark:   #134591;
+    --blue-soft:   #E8F0FB;
+    --blue-line:   #B8D0EE;
+    --ink:         #0E0E14;
+    --text:        #1F1F28;
+    --muted:       #6B6B78;
+    --bg:          #FFFFFF;
+    --bg-alt:      #FAFAFC;
+    --raised:      #F2F4F8;
+    --border:      #E2E5EC;
+    --green:       #1F7A3A;
+    --green-soft:  #E6F4EA;
+    --green-line:  #B4DCC2;
+    --orange:      #C2540C;
+    --orange-soft: #FCEDD6;
+    --orange-line: #F0C390;
+    --red:         #C81E2C;
+    --red-soft:    #FCE6E8;
+    --red-line:    #F0B4BA;
+    --yellow:      #B07900;
+    --yellow-soft: #FBF1D6;
+    --yellow-line: #E8C77A;
+    --font-d:      'Manrope', system-ui, sans-serif;
+    --font-b:      'Inter Tight', system-ui, sans-serif;
+    --font-m:      'JetBrains Mono', monospace;
+  }
+  html, body { background: var(--bg-alt); color: var(--text); font-family: var(--font-b); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-d); color: var(--ink); letter-spacing: -.011em; }
+  a { color: var(--blue); text-decoration: none; font-weight: 500; }
+  a:hover { color: var(--blue-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+  header.top {
+    background: var(--ink); color: #fff;
+    padding: 20px 36px; border-bottom: 4px solid var(--blue);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  header .brand { font-family: var(--font-d); font-weight: 800; font-size: 1rem; letter-spacing: -.01em; }
+  header .brand span { color: var(--blue); }
+  header .back-link {
+    color: rgba(255,255,255,.8); font-size: .82rem;
+    background: rgba(255,255,255,.08); padding: 6px 14px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,.15); transition: all .15s ease;
+  }
+  header .back-link:hover { background: var(--blue); color: #fff; border-color: var(--blue); text-decoration: none; }
+
+  .hero {
+    background: linear-gradient(135deg, #FAFAFC 0%, var(--blue-soft) 100%);
+    padding: 56px 36px 48px; border-bottom: 1px solid var(--border);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--blue-line); color: var(--blue);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  .hero h1 { font-size: 2.2rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 14px; letter-spacing: -.025em; }
+  .hero p.subtitle { font-size: 1rem; color: var(--text); max-width: 800px; line-height: 1.7; }
+  .hero-meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px; margin-top: 28px; padding-top: 22px;
+    border-top: 1px solid var(--blue-line);
+    font-size: .82rem; color: var(--muted);
+  }
+  .hero-meta .item { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 2px solid var(--blue); }
+  .hero-meta b { color: var(--ink); font-size: .9rem; font-family: var(--font-d); font-weight: 600; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 36px 32px; }
+  section.block { margin-bottom: 44px; }
+
+  .sec-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--blue); font-size: .68rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .sec-eyebrow::before { content: ''; width: 22px; height: 1.5px; background: var(--blue); }
+  h2.sec-title {
+    font-size: 1.5rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border); letter-spacing: -.02em;
+  }
+  p.sec-lead { color: var(--text); font-size: .98rem; line-height: 1.75; margin-bottom: 18px; }
+  p.sec-lead b { color: var(--ink); font-weight: 600; }
+
+  .norm-callout {
+    background: linear-gradient(135deg, var(--blue-soft) 0%, #fff 100%);
+    border: 1px solid var(--blue-line); border-left: 5px solid var(--blue);
+    border-radius: 8px; padding: 22px 26px; margin: 24px 0;
+    box-shadow: 0 2px 8px rgba(27, 91, 184, .05); position: relative;
+  }
+  .norm-callout::before {
+    content: 'NORMA APLICADA';
+    position: absolute; top: -10px; left: 18px;
+    background: var(--blue); color: #fff;
+    font-family: var(--font-d); font-size: .65rem; font-weight: 800;
+    padding: 4px 12px; border-radius: 100px; letter-spacing: .12em;
+  }
+  .norm-callout h4 { color: var(--blue-dark); font-size: 1.02rem; margin-top: 4px; margin-bottom: 8px; font-family: var(--font-d); font-weight: 700; }
+  .norm-callout p { color: var(--text); font-size: .92rem; line-height: 1.7; }
+  .norm-callout b { color: var(--ink); font-weight: 600; }
+
+  .rule-box {
+    background: linear-gradient(135deg, var(--green-soft) 0%, #fff 100%);
+    border: 1px solid var(--green-line); border-left: 5px solid var(--green);
+    border-radius: 8px; padding: 18px 22px; margin: 20px 0;
+  }
+  .rule-box .tag {
+    display: inline-block; background: var(--green); color: #fff;
+    font-family: var(--font-d); font-size: .65rem; font-weight: 800;
+    padding: 3px 10px; border-radius: 100px;
+    letter-spacing: .12em; margin-bottom: 8px;
+  }
+  .rule-box p { color: var(--text); font-size: .92rem; }
+  .rule-box b { color: var(--ink); }
+
+  .quote-box {
+    background: #fff;
+    border: 1px solid var(--border); border-left: 5px solid var(--ink);
+    border-radius: 8px; padding: 22px 26px; margin: 20px 0;
+    font-style: italic; color: var(--text); font-size: .94rem; line-height: 1.75;
+    position: relative;
+  }
+  .quote-box::before {
+    content: '\201C';
+    position: absolute; top: 4px; left: 14px;
+    font-family: Georgia, serif; font-size: 2.6rem; color: var(--blue);
+    line-height: 1; font-style: normal;
+  }
+  .quote-box .src { display: block; margin-top: 10px; font-style: normal; font-size: .78rem; color: var(--muted); }
+  .quote-box .src b { color: var(--ink); font-weight: 700; }
+
+  table.data {
+    width: 100%; border-collapse: collapse;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(14,14,20,.05);
+    margin: 16px 0; font-size: .9rem;
+  }
+  table.data thead { background: var(--ink); }
+  table.data th {
+    padding: 12px 16px; text-align: left;
+    color: #fff; font-weight: 700; font-size: .74rem;
+    letter-spacing: .08em; text-transform: uppercase;
+    font-family: var(--font-d); border-bottom: 2px solid var(--blue);
+  }
+  table.data td {
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
+    color: var(--text); vertical-align: top; line-height: 1.6;
+  }
+  table.data tr:nth-child(even) td { background: var(--bg-alt); }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data b, table.data strong { color: var(--ink); font-weight: 700; }
+
+  .sev-pill {
+    display: inline-block; padding: 5px 12px;
+    font-family: var(--font-d); font-weight: 700; font-size: .78rem;
+    border-radius: 100px; letter-spacing: .02em;
+    border: 1.5px solid;
+  }
+  .sev-pill.bloqueante { background: var(--red-soft);    color: var(--red);    border-color: var(--red-line); }
+  .sev-pill.alta       { background: var(--orange-soft); color: var(--orange); border-color: var(--orange-line); }
+  .sev-pill.media      { background: var(--yellow-soft); color: var(--yellow); border-color: var(--yellow-line); }
+  .sev-pill.baja       { background: var(--green-soft);  color: var(--green);  border-color: var(--green-line); }
+
+  footer.bottom {
+    background: var(--ink); color: rgba(255,255,255,.7);
+    padding: 36px 36px 24px; margin-top: 60px;
+    border-top: 4px solid var(--blue); font-size: .82rem;
+  }
+  footer.bottom .inner { max-width: 1100px; margin: 0 auto; }
+  footer.bottom h4 { color: #fff; font-size: .8rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .14em; }
+  footer.bottom a { color: #fff; }
+  footer.bottom .copy {
+    margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    text-align: center; font-size: .74rem; color: rgba(255,255,255,.4);
+  }
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 1.6rem; }
+    main { padding: 32px 20px; }
+    table.data { font-size: .82rem; }
+    table.data th, table.data td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">QASL · Quality Automation <span>Shift Left</span></div>
+  <a href="PRESENTACION-PROPUESTA-AUTOMATION-UPM.html" class="back-link">&larr; Volver a la presentaci&oacute;n</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Ancla metodol&oacute;gica &middot; Clasificaci&oacute;n de defectos</span>
+    <h1>Anclas de Severidad de Defectos</h1>
+    <p class="subtitle">
+      Gu&iacute;a de decisi&oacute;n para clasificar el <b>impacto t&eacute;cnico</b> de
+      un defecto sobre el sistema bajo prueba. La Severidad es un atributo
+      <b>t&eacute;cnico y objetivo</b> que define el equipo de Aseguramiento de
+      Calidad con criterios observables del sistema. Es independiente de la Prioridad
+      (urgencia comercial), que la decide el Due&ntilde;o de Producto seg&uacute;n
+      el contexto de negocio.
+    </p>
+    <div class="hero-meta">
+      <div class="item"><b>Autor</b>Elyer Gregorio Maldonado &middot; Senior QA Automation</div>
+      <div class="item"><b>Marco metodol&oacute;gico</b>QA Shift-Left Methodology</div>
+      <div class="item"><b>Norma principal</b>IEEE Std 1044-2009 &middot; ISO/IEC 25010:2011</div>
+      <div class="item"><b>Recurso p&uacute;blico</b><a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">e-gregorio.github.io/qa-shiftleft-methodology</a></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section class="block">
+    <div class="sec-eyebrow">Prop&oacute;sito</div>
+    <h2 class="sec-title">&iquest;Qu&eacute; es la Severidad de un defecto?</h2>
+    <p class="sec-lead">
+      La <b>Severidad</b> es el grado de impacto que un defecto produce sobre el
+      desarrollo o la operaci&oacute;n del sistema. Es un atributo <b>t&eacute;cnico
+      y objetivo</b>: se determina observando qu&eacute; puede o no hacer el usuario,
+      qu&eacute; funci&oacute;n se ve afectada y si existe alternativa.
+    </p>
+
+    <div class="rule-box">
+      <span class="tag">REGLA PR&Aacute;CTICA</span>
+      <p>
+        Para decidir la Severidad, el equipo de Aseguramiento de Calidad se hace una
+        sola pregunta: <b>&iquest;el usuario puede completar la tarea?</b>
+        <br>&middot; <b>No, sin alternativa</b> &rarr; Bloqueante
+        <br>&middot; <b>No, pero hay alternativa</b> &rarr; Alta
+        <br>&middot; <b>S&iacute;, pero con degradaci&oacute;n</b> &rarr; Media
+        <br>&middot; <b>S&iacute;, sin impacto operativo</b> &rarr; Baja
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Norma principal</div>
+    <h2 class="sec-title">Definici&oacute;n formal seg&uacute;n IEEE Std 1044-2009</h2>
+    <p class="sec-lead">
+      La <b>IEEE Std 1044-2009 &middot; Standard Classification for Software Anomalies</b>
+      es la norma internacional espec&iacute;fica para clasificar anomal&iacute;as
+      (defectos) de software. Define la <b>Severidad</b> como uno de los atributos
+      obligatorios de todo reporte de anomal&iacute;a, junto con S&iacute;ntoma,
+      Causa, Tipo y Prioridad.
+    </p>
+
+    <div class="quote-box">
+      Severity: The highest failure impact that the defect could (or did) cause, as
+      determined by (from the perspective of) the organization responsible for software
+      engineering. Severity reflects what the defect could cause to happen, while
+      Priority reflects what is most important to be addressed first.
+      <span class="src"><b>IEEE Std 1044-2009</b> &middot; Section 5.4 &middot; Defect Severity attribute</span>
+    </div>
+
+    <p class="sec-lead" style="margin-top: 18px;">
+      Traducci&oacute;n: <i>la Severidad es el m&aacute;ximo impacto de falla que el
+      defecto pudo (o pudiera) causar, determinado desde la perspectiva de la
+      organizaci&oacute;n responsable de la ingenier&iacute;a de software. La
+      Severidad refleja qu&eacute; podr&iacute;a causar el defecto si se manifestara,
+      mientras que la Prioridad refleja qu&eacute; tan importante es atenderlo
+      primero.</i>
+    </p>
+
+    <div class="norm-callout" style="margin-top: 26px;">
+      <h4>Por qu&eacute; importa esta cita</h4>
+      <p>
+        La norma <b>IEEE 1044-2009</b> separa expl&iacute;citamente Severidad de
+        Prioridad &mdash; son dos atributos independientes que responden a preguntas
+        distintas. La Severidad responde &iquest;qu&eacute; tan grave es el da&ntilde;o?
+        La Prioridad responde &iquest;cu&aacute;ndo lo arreglamos? Esta distinci&oacute;n
+        es el fundamento del modelo de anclas que usamos en este documento.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cuadro 1</div>
+    <h2 class="sec-title">Las 4 anclas de Severidad &middot; Criterio y ejemplo</h2>
+    <p class="sec-lead">
+      Cada nivel viene con su <b>criterio de decisi&oacute;n</b> (la pregunta que el
+      Aseguramiento de Calidad responde para asignar el nivel) y un <b>ejemplo real
+      del proyecto</b> sobre el m&oacute;dulo CBD (Gesti&oacute;n de Rodales,
+      Compartimentos, Unidades Operativas) del Sistema Zendra.
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr>
+          <th style="width:14%;">Severidad</th>
+          <th style="width:36%;">Criterio de decisi&oacute;n</th>
+          <th>Ejemplo concreto en el proyecto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="sev-pill bloqueante">Bloqueante</span></td>
+          <td>
+            <b>Impide continuar, sin alternativa.</b><br>
+            El defecto bloquea la operaci&oacute;n del flujo o del sistema completo.
+            No existe forma de evitarlo ni de seguir trabajando.
+          </td>
+          <td>
+            El bot&oacute;n <i>Guardar Rodal</i> no responde al hacer clic. El usuario
+            no puede crear ning&uacute;n Rodal nuevo, no hay otro camino para
+            registrar el dato.
+          </td>
+        </tr>
+        <tr>
+          <td><span class="sev-pill alta">Alta</span></td>
+          <td>
+            <b>Funci&oacute;n central rota, con alternativa.</b><br>
+            Una funcionalidad importante falla, pero el usuario puede completar la
+            tarea por otro camino (m&aacute;s lento o menos &oacute;ptimo).
+          </td>
+          <td>
+            El filtro de Rodales por Compartimento no funciona. El usuario puede
+            buscar manualmente uno por uno, pero pierde tiempo y la operaci&oacute;n
+            se degrada.
+          </td>
+        </tr>
+        <tr>
+          <td><span class="sev-pill media">Media</span></td>
+          <td>
+            <b>Funciona con degradaci&oacute;n o incumple requisito no funcional.</b><br>
+            La funcionalidad opera pero con problemas: lentitud, cabecera ausente,
+            mensaje confuso, incumplimiento de un Acuerdo de Nivel de Servicio (SLA)
+            firmado.
+          </td>
+          <td>
+            La pantalla de listado de Rodales tarda 6 segundos en cargar. El umbral
+            firmado en el SLA es de 2 segundos para p95. La funci&oacute;n carga,
+            pero incumple el contrato.
+          </td>
+        </tr>
+        <tr>
+          <td><span class="sev-pill baja">Baja</span></td>
+          <td>
+            <b>Cosm&eacute;tico, no afecta la operaci&oacute;n.</b><br>
+            Defectos visuales menores, errores de ortograf&iacute;a, alineaci&oacute;n
+            de elementos, espaciado. El usuario completa la tarea sin notarlo.
+          </td>
+          <td>
+            El t&iacute;tulo de la columna dice "Compatrimento" en lugar de
+            "Compartimento". El listado se ve y funciona perfectamente.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cuadro 2</div>
+    <h2 class="sec-title">Mapeo Severidad &rarr; ISO/IEC 25010:2011 (Calidad del Producto)</h2>
+    <p class="sec-lead">
+      Cada nivel de Severidad puede mapearse a qu&eacute; <b>caracter&iacute;stica
+      de calidad del producto</b> rompe. La norma <b>ISO/IEC 25010:2011</b> define
+      8 caracter&iacute;sticas; los defectos suelen afectar a una o m&aacute;s
+      seg&uacute;n su naturaleza. Esta tabla ayuda al Aseguramiento de Calidad a
+      justificar el nivel de Severidad citando una norma internacional.
+    </p>
+
+    <table class="data">
+      <thead>
+        <tr>
+          <th style="width:18%;">Severidad</th>
+          <th style="width:38%;">Caracter&iacute;stica de calidad afectada (ISO/IEC 25010)</th>
+          <th>Justificaci&oacute;n del mapeo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="sev-pill bloqueante">Bloqueante</span></td>
+          <td>
+            <b>Adecuaci&oacute;n Funcional</b> + <b>Confiabilidad</b>
+            <br><span style="font-size: .82rem; color: var(--muted);">(Functional Suitability + Reliability)</span>
+          </td>
+          <td>El sistema no cumple su funci&oacute;n principal y la operaci&oacute;n se interrumpe.</td>
+        </tr>
+        <tr>
+          <td><span class="sev-pill alta">Alta</span></td>
+          <td>
+            <b>Adecuaci&oacute;n Funcional</b> (degradada)
+            <br><span style="font-size: .82rem; color: var(--muted);">(Functional Suitability)</span>
+          </td>
+          <td>La funci&oacute;n se entrega pero de forma incompleta o por un camino no &oacute;ptimo.</td>
+        </tr>
+        <tr>
+          <td><span class="sev-pill media">Media</span></td>
+          <td>
+            <b>Eficiencia de Rendimiento</b> o <b>Usabilidad</b> o <b>Seguridad</b>
+            <br><span style="font-size: .82rem; color: var(--muted);">(Performance Efficiency / Usability / Security)</span>
+          </td>
+          <td>Incumple un umbral firmado o degrada la experiencia, sin romper la funcionalidad.</td>
+        </tr>
+        <tr>
+          <td><span class="sev-pill baja">Baja</span></td>
+          <td>
+            <b>Usabilidad</b> (subatributo Est&eacute;tica)
+            <br><span style="font-size: .82rem; color: var(--muted);">(Usability &middot; User Interface Aesthetics)</span>
+          </td>
+          <td>Defecto visual que no afecta ninguna otra caracter&iacute;stica de calidad.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="norm-callout" style="margin-top: 20px;">
+      <h4>Por qu&eacute; este mapeo aporta valor a la propuesta</h4>
+      <p>
+        Anclar cada nivel de Severidad a una caracter&iacute;stica de calidad de
+        <b>ISO/IEC 25010:2011</b> convierte la clasificaci&oacute;n en un proceso
+        <b>auditable y trazable</b>. Cada defecto reportado puede acompa&ntilde;arse
+        con la cita normativa exacta de qu&eacute; caracter&iacute;stica de calidad
+        afecta: <i>"Severidad Media &mdash; rompe la caracter&iacute;stica de
+        Eficiencia de Rendimiento (ISO/IEC 25010:2011, secci&oacute;n 5.2) al incumplir
+        el umbral firmado de 2 segundos en p95"</i>. Esto facilita la comunicaci&oacute;n
+        entre Aseguramiento de Calidad, Desarrollo y Negocio, y deja constancia
+        formal en el reporte de defecto.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Reglas operativas</div>
+    <h2 class="sec-title">C&oacute;mo se asigna la Severidad en el d&iacute;a a d&iacute;a</h2>
+
+    <table class="data">
+      <thead>
+        <tr><th style="width:38%;">Regla</th><th>Por qu&eacute;</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>La asigna el Aseguramiento de Calidad</b></td>
+          <td>Es un atributo t&eacute;cnico objetivo. No la decide Desarrollo (juez y parte) ni el Due&ntilde;o de Producto (ese asigna la Prioridad).</td>
+        </tr>
+        <tr>
+          <td><b>Se basa en criterios t&eacute;cnicos observables</b></td>
+          <td>La Severidad se determina mirando qu&eacute; ocurre en el sistema (si el usuario puede o no completar la tarea, si hay alternativa, si incumple un umbral firmado). Cuando se requiere ajustar la urgencia del fix por contexto de negocio, se modifica la Prioridad, no la Severidad.</td>
+        </tr>
+        <tr>
+          <td><b>Se registra siempre en el work item</b></td>
+          <td>Es un atributo obligatorio del Defect Report seg&uacute;n IEEE 1044-2009 e ISO/IEC/IEEE 29119-3. Sin Severidad asignada, el reporte est&aacute; incompleto.</td>
+        </tr>
+        <tr>
+          <td><b>Es independiente de la Prioridad</b></td>
+          <td>Un defecto puede ser Severidad Baja + Prioridad P1 (error ortogr&aacute;fico visible en el logo del cliente), o Severidad Alta + Prioridad P3 (falla grave en una funci&oacute;n que se usa una vez al a&ntilde;o).</td>
+        </tr>
+        <tr>
+          <td><b>Se justifica citando ISO/IEC 25010</b></td>
+          <td>Cada nivel de Severidad mapea a una caracter&iacute;stica de calidad de la norma. Eso hace la asignaci&oacute;n auditable y defendible ante arquitectos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="sec-eyebrow">Cierre</div>
+    <h2 class="sec-title">Marco normativo completo</h2>
+
+    <div class="norm-callout">
+      <h4>Las 4 normas que respaldan las anclas de Severidad</h4>
+      <p>
+        Esta gu&iacute;a est&aacute; alineada a las siguientes normas y est&aacute;ndares
+        internacionales, ordenados por especificidad para el atributo Severidad:
+        <br><br>
+        &middot; <b>IEEE Std 1044-2009</b> &middot; <i>Standard Classification for
+        Software Anomalies</i>. Norma espec&iacute;fica que define los atributos de
+        clasificaci&oacute;n de defectos. Es la cita formal del concepto de Severidad.
+        <br>&middot; <b>ISO/IEC 25010:2011</b> &middot; <i>Systems and software Quality
+        Requirements and Evaluation (SQuaRE) &mdash; System and software quality models</i>.
+        Define las 8 caracter&iacute;sticas de calidad del producto que se usan para
+        mapear cada nivel de Severidad.
+        <br>&middot; <b>ISTQB v4 Foundation 2023</b> &middot; Junta Internacional de
+        Certificaci&oacute;n de Pruebas de Software. Define Severity como el grado de
+        impacto de un defecto sobre el sistema o componente.
+        <br>&middot; <b>ISO/IEC/IEEE 29119-3:2021</b> &middot; <i>Software and systems
+        engineering &mdash; Software testing &mdash; Part 3: Test documentation</i>.
+        Lista Severidad como atributo obligatorio del Defect Report.
+        <br><br>
+        Metodolog&iacute;a completa p&uacute;blica en
+        <a href="https://e-gregorio.github.io/qa-shiftleft-methodology/" target="_blank">https://e-gregorio.github.io/qa-shiftleft-methodology/</a>.
+        Documento complementario:
+        <a href="ANCLAS_SEVERIDAD_PRIORIDAD.html">Anclas de Severidad y Prioridad &middot; Matriz y Tipo de defecto</a>.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="inner">
+    <h4>QA Shift-Left Methodology</h4>
+    <p>
+      Documento operativo del marco QASL, parte de la propuesta de automatizaci&oacute;n
+      QASL Framework para Practia &times; UPM Forestal Oriental.
+      <a href="PRESENTACION-PROPUESTA-AUTOMATION-UPM.html">Volver a la presentaci&oacute;n principal</a>.
+    </p>
+    <div class="copy">
+      QASL &middot; Quality Automation Shift Left &middot; Elyer Gregorio Maldonado &middot; 2026
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
